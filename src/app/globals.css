@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-abyss: #0b131e;
+  --color-navy-surface: #121d2c;
+  --color-navy-elevated: #18273a;
+  --color-parchment: #f2efe9;
+  --color-parchment-tint: #e6e0d4;
+  --color-gold: #d6a55b;
+  --color-gold-soft: #e6c286;
+  --color-copper: #c47b52;
+  --color-ink: #0b131e;
+  --color-ink-muted: #3e4a59;
+  --color-ivory: #f2efe9;
+  --color-ivory-muted: #aeb8c5;
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: #0b131e;
+  color: #f2efe9;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0b131e;
+  color: #f2efe9;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Browser Surface Theming */
+::selection {
+  background-color: #d6a55b;
+  color: #0b131e;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #d6a55b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0b131e;
+}
+::-webkit-scrollbar-thumb {
+  background: #24364d;
+  border-radius: 999px;
+  border: 2px solid #0b131e;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d6a55b;
+}
+
+/* Editorial Typography Utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Book Perspective Stage */
+.book-stage {
+  perspective: 1600px;
+}
+
+.book-3d {
+  transform-style: preserve-3d;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Rotating Editorial Graphic Seal */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* Kinetic Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle paper page edges texture */
+.book-page-edges {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f3ede1 0px,
+    #f3ede1 2px,
+    #dfd6c3 2px,
+    #dfd6c3 3px
+  );
+}
+
+/* =====================================================================
+   EDITORIAL GEOMETRIC PATTERNS (Islamic Octagram & Book Endpaper Lattice)
+   ===================================================================== */
+
+/* Dark surface: fine antique-gold Rub el Hizb / 8-point star lattice */
+.bg-pattern-islamic-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D6A55B' stroke-width='0.75' stroke-opacity='0.14'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='14' stroke-opacity='0.1'/%3E%3Cpath d='M0 48H14M82 48H96M48 0V14M48 82V96' stroke-opacity='0.16'/%3E%3Ccircle cx='0' cy='0' r='10' stroke-opacity='0.1'/%3E%3Ccircle cx='96' cy='0' r='10' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='96' r='10' stroke-opacity='0.1'/%3E%3Ccircle cx='96' cy='96' r='10' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Elevated dark surface: refined diagonal diamond lattice with gold nodes */
+.bg-pattern-diamond-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D6A55B' stroke-width='0.7' stroke-opacity='0.11'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23D6A55B' fill-opacity='0.16' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23D6A55B' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='64' cy='0' r='2' fill='%23D6A55B' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='0' cy='64' r='2' fill='%23D6A55B' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='64' cy='64' r='2' fill='%23D6A55B' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Light parchment surface: blind-embossed book endpaper geometric lattice */
+.bg-pattern-parchment-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%230B131E' stroke-width='0.75' stroke-opacity='0.075'%3E%3Cpath d='M44 4L84 44L44 84L4 44Z'/%3E%3Crect x='24' y='24' width='40' height='40' stroke-opacity='0.055'/%3E%3Ccircle cx='44' cy='44' r='5' stroke='%23C47B52' stroke-opacity='0.18'/%3E%3Cpath d='M44 0V8M44 80V88M0 44H8M80 44H88' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 88px 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-marquee {
+    animation: none;
+  }
 }
