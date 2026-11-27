@@ -4,17 +4,19 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 /**
- * Per-letter playful editorial hover morph (inspired by studio typography toys).
- * Hovering a letter briefly lifts it into expressive italic gold serif.
+ * Per-letter playful riso hover morph.
+ * Hovering each letter lifts it into expressive Fraunces italic with a playful tilt & coral/mustard pop.
  */
 export function EditorialHoverText({
   text,
   className = "",
   accentFirstLetter = false,
+  hoverColor = "text-coral",
 }: {
   text: string;
   className?: string;
   accentFirstLetter?: boolean;
+  hoverColor?: "text-coral" | "text-mustard" | "text-teal";
 }) {
   const [activeChars, setActiveChars] = useState<Record<number, boolean>>({});
   const timersRef = useRef<Record<number, number>>({});
@@ -61,6 +63,8 @@ export function EditorialHoverText({
             const globalIdx = startOffset + charIdx;
             const isActive = Boolean(activeChars[globalIdx]);
             const isFirst = accentFirstLetter && globalIdx === 0;
+            const tiltClass =
+              globalIdx % 2 === 0 ? "-rotate-6" : "rotate-6";
             return (
               <span
                 key={globalIdx}
@@ -68,9 +72,9 @@ export function EditorialHoverText({
                 onMouseEnter={() => triggerChar(globalIdx)}
                 className={`inline-block transition-all duration-200 will-change-transform ${
                   isActive
-                    ? "italic text-gold -translate-y-1 scale-[1.06]"
+                    ? `italic ${hoverColor} -translate-y-1.5 scale-[1.09] ${tiltClass}`
                     : isFirst
-                      ? "italic text-gold"
+                      ? `italic ${hoverColor}`
                       : ""
                 }`}
               >
@@ -79,7 +83,7 @@ export function EditorialHoverText({
             );
           })}
           {wordIdx < wordsWithOffsets.length - 1 && (
-            <span className="inline-block w-[0.19em]" aria-hidden="true" />
+            <span className="inline-block w-[0.21em]" aria-hidden="true" />
           )}
         </span>
       ))}
@@ -88,13 +92,13 @@ export function EditorialHoverText({
 }
 
 /**
- * Magnetic CTA button using Framer Motion values outside React render loop.
+ * Tactile riso-print magnetic CTA button with ink border & offset press feel.
  */
 export function MagneticButton({
   children,
   onClick,
   href,
-  variant = "gold",
+  variant = "coral",
   className = "",
   wrapperClassName = "",
   type = "button",
@@ -104,7 +108,16 @@ export function MagneticButton({
   children: ReactNode;
   onClick?: () => void;
   href?: string;
-  variant?: "gold" | "outline-dark" | "outline-light" | "ink";
+  variant?:
+    | "coral"
+    | "teal"
+    | "mustard"
+    | "outline-ink"
+    | "outline-cream"
+    | "gold"
+    | "outline-dark"
+    | "outline-light"
+    | "ink";
   className?: string;
   wrapperClassName?: string;
   type?: "button" | "submit";
@@ -114,16 +127,16 @@ export function MagneticButton({
   const ref = useRef<HTMLDivElement>(null);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 220, damping: 18, mass: 0.4 });
-  const y = useSpring(rawY, { stiffness: 220, damping: 18, mass: 0.4 });
+  const x = useSpring(rawX, { stiffness: 240, damping: 18, mass: 0.35 });
+  const y = useSpring(rawY, { stiffness: 240, damping: 18, mass: 0.35 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (disabled || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
-    rawX.set(dx * 0.18);
-    rawY.set(dy * 0.18);
+    rawX.set(dx * 0.16);
+    rawY.set(dy * 0.16);
   };
 
   const handleMouseLeave = () => {
@@ -131,16 +144,29 @@ export function MagneticButton({
     rawY.set(0);
   };
 
-  const variantClasses = {
-    gold: "bg-gold text-abyss hover:bg-gold-soft font-semibold shadow-[0_12px_30px_-10px_rgba(214,165,91,0.45)]",
+  const variantClasses: Record<string, string> = {
+    coral:
+      "bg-coral text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#1D2B29] hover:bg-coral-deep hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[5px_5px_0_#1D2B29] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1D2B29]",
+    teal:
+      "bg-teal text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#1D2B29] hover:bg-teal-deep hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[5px_5px_0_#1D2B29] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1D2B29]",
+    mustard:
+      "bg-mustard text-ink border-2 border-ink font-semibold shadow-[4px_4px_0_#1D2B29] hover:bg-mustard-soft hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[5px_5px_0_#1D2B29] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1D2B29]",
+    "outline-ink":
+      "bg-cream text-ink border-2 border-ink font-semibold shadow-[3px_3px_0_#13625C] hover:bg-mustard active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#13625C]",
+    "outline-cream":
+      "bg-transparent text-cream border-2 border-cream/85 font-semibold shadow-[3px_3px_0_rgba(243,180,60,0.85)] hover:bg-cream hover:text-teal-deep active:translate-x-[2px] active:translate-y-[2px]",
+    // Legacy aliases mapped cleanly to Riso palette
+    gold:
+      "bg-mustard text-ink border-2 border-ink font-semibold shadow-[4px_4px_0_#1D2B29] hover:bg-mustard-soft active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1D2B29]",
     "outline-dark":
-      "border border-ivory/25 text-ivory hover:border-gold hover:text-gold bg-transparent",
+      "bg-transparent text-cream border-2 border-cream/80 font-semibold shadow-[3px_3px_0_#F3B43C] hover:bg-cream hover:text-teal-deep",
     "outline-light":
-      "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-parchment bg-transparent",
-    ink: "bg-abyss text-ivory hover:bg-navy-elevated font-semibold shadow-[0_12px_30px_-12px_rgba(11,19,30,0.45)]",
-  }[variant];
+      "bg-cream text-ink border-2 border-ink font-semibold shadow-[3px_3px_0_#13625C] hover:bg-mustard",
+    ink:
+      "bg-ink text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#EE5A3C] hover:bg-teal-deep active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#EE5A3C]",
+  };
 
-  const baseClass = `inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm tracking-wide transition-colors duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${variantClasses} ${className}`;
+  const baseClass = `inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm tracking-wide transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${variantClasses[variant]} ${className}`;
 
   const defaultWrapper = className.includes("w-full")
     ? "block w-full"
@@ -174,70 +200,73 @@ export function MagneticButton({
 }
 
 /**
- * Graphic print-house circular editorial seal that rotates slowly.
+ * Playful 16-point scalloped riso-print rotating stamp seal.
  */
 export function RotatingSeal({
-  text = "EDISI HARDCOVER · METODE 3-JANGKAR · USTADZ IMAT · ",
+  text = "EDISI HARDCOVER · 3-JANGKAR · USTADZ IMAT · ",
   centerLabel = "IV",
-  size = 112,
-  tone = "gold",
+  size = 114,
+  tone = "coral",
 }: {
   text?: string;
   centerLabel?: string;
   size?: number;
-  tone?: "gold" | "ink";
+  tone?: "coral" | "mustard" | "teal" | "gold" | "ink";
 }) {
   const pathId = useId();
-  const strokeColor = tone === "gold" ? "#D6A55B" : "#0B131E";
-  const textColor = tone === "gold" ? "#E6C286" : "#0B131E";
-  const bgFill =
-    tone === "gold" ? "rgba(11, 19, 30, 0.82)" : "rgba(242, 239, 233, 0.92)";
+
+  const palette = {
+    coral: { bg: "#EE5A3C", stroke: "#1D2B29", text: "#FFF8EA" },
+    mustard: { bg: "#F3B43C", stroke: "#1D2B29", text: "#1D2B29" },
+    teal: { bg: "#13625C", stroke: "#1D2B29", text: "#FFF8EA" },
+    gold: { bg: "#F3B43C", stroke: "#1D2B29", text: "#1D2B29" },
+    ink: { bg: "#1D2B29", stroke: "#FFF8EA", text: "#F3B43C" },
+  }[tone];
+
+  // 16-point scalloped starburst path centered at (60,60)
+  const scallopPath =
+    "M60 3 L67 9 L76 5 L81 13 L91 12 L94 21 L104 23 L104 33 L113 38 L110 47 L117 55 L112 63 L117 72 L109 78 L111 88 L102 92 L101 102 L91 103 L87 112 L77 110 L71 117 L62 112 L54 117 L47 110 L37 112 L33 103 L23 102 L22 92 L13 88 L15 78 L7 72 L12 63 L7 55 L14 47 L11 38 L20 33 L20 23 L30 21 L33 12 L43 13 L48 5 L57 9 Z";
 
   return (
     <div
       style={{ width: size, height: size }}
-      className="relative select-none pointer-events-none"
+      className="relative select-none pointer-events-none drop-shadow-[3px_4px_0_rgba(29,43,41,0.3)]"
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 120 120"
-        className="w-full h-full animate-spin-slow drop-shadow-sm"
-      >
+      <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
         <defs>
           <path
             id={pathId}
-            d="M 60, 60 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"
+            d="M 60, 60 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
           />
         </defs>
-        <circle
-          cx="60"
-          cy="60"
-          r="56"
-          fill={bgFill}
-          stroke={strokeColor}
-          strokeWidth="1"
-          strokeOpacity="0.55"
+        <path
+          d={scallopPath}
+          fill={palette.bg}
+          stroke={palette.stroke}
+          strokeWidth="1.75"
+          strokeLinejoin="round"
         />
         <circle
           cx="60"
           cy="60"
-          r="30"
+          r="25"
           fill="none"
-          stroke={strokeColor}
-          strokeWidth="0.75"
-          strokeOpacity="0.4"
+          stroke={palette.text}
+          strokeWidth="1"
+          strokeOpacity="0.65"
           strokeDasharray="2 3"
         />
         <text
-          fill={textColor}
-          fontSize="6"
-          letterSpacing="1.2"
-          className="font-mono uppercase font-medium"
+          fill={palette.text}
+          fontSize="5.8"
+          letterSpacing="1.15"
+          className="font-mono uppercase font-semibold"
         >
           <textPath
             href={`#${pathId}`}
             startOffset="0%"
-            textLength="256"
+            textLength="228"
             lengthAdjust="spacing"
           >
             {text}
@@ -246,8 +275,8 @@ export function RotatingSeal({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="font-editorial italic text-xl leading-none"
-          style={{ color: textColor }}
+          className="font-editorial italic font-bold text-2xl leading-none"
+          style={{ color: palette.text }}
         >
           {centerLabel}
         </span>
@@ -257,26 +286,64 @@ export function RotatingSeal({
 }
 
 /**
- * Kinetic editorial ribbon with geometric diamond separators.
+ * Playful tilted riso sticker tag for callouts & ratings.
+ */
+export function RisoSticker({
+  children,
+  tone = "mustard",
+  tilt = "-rotate-2",
+  className = "",
+}: {
+  children: ReactNode;
+  tone?: "mustard" | "coral" | "teal" | "cream";
+  tilt?: string;
+  className?: string;
+}) {
+  const toneClass = {
+    mustard: "bg-mustard text-ink border-ink",
+    coral: "bg-coral text-cream border-ink",
+    teal: "bg-teal text-cream border-ink",
+    cream: "bg-cream text-ink border-ink",
+  }[tone];
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-[3px_3px_0_#1D2B29] ${toneClass} ${tilt} ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/**
+ * Kinetic riso print marquee ribbon.
  */
 export function KineticMarquee({ items }: { items: string[] }) {
   const repeated = [...items, ...items, ...items, ...items];
   return (
     <div
-      className="relative w-full overflow-hidden border-y border-ivory/12 bg-navy-surface py-3.5 select-none"
+      className="relative w-full overflow-hidden border-y-2 border-ink bg-mustard bg-halftone-mustard py-3.5 select-none"
       aria-label="Sorotan metode buku"
     >
-      <div className="animate-marquee items-center gap-8">
+      <div className="animate-marquee items-center gap-7">
         {repeated.map((label, idx) => (
           <span
             key={`${label}-${idx}`}
-            className="inline-flex items-center gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.22em] text-ivory-muted"
+            className="inline-flex items-center gap-7 whitespace-nowrap font-editorial text-lg font-semibold italic tracking-tight text-ink sm:text-xl"
           >
             <span>{label}</span>
-            <span
-              className="inline-block h-1.5 w-1.5 rotate-45 bg-gold/80"
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
               aria-hidden="true"
-            />
+              className="shrink-0"
+            >
+              <path
+                d="M8 0L10 6L16 8L10 10L8 16L6 10L0 8L6 6Z"
+                fill={idx % 2 === 0 ? "#EE5A3C" : "#13625C"}
+              />
+            </svg>
           </span>
         ))}
       </div>
@@ -285,31 +352,31 @@ export function KineticMarquee({ items }: { items: string[] }) {
 }
 
 /**
- * Graphic designer print crop marks placed in corners of specimen blocks.
+ * Riso print registration corner crosshairs & offset ticks.
  */
 export function CropMarks({
-  tone = "light",
+  tone = "dark",
 }: {
   tone?: "light" | "dark";
 }) {
-  const color = tone === "light" ? "border-ivory/25" : "border-ink/25";
+  const color = tone === "light" ? "border-cream/40" : "border-ink/35";
   return (
     <>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l ${color}`}
+        className={`pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 border-t-2 border-l-2 ${color}`}
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r ${color}`}
+        className={`pointer-events-none absolute top-3 right-3 h-3.5 w-3.5 border-t-2 border-r-2 ${color}`}
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l ${color}`}
+        className={`pointer-events-none absolute bottom-3 left-3 h-3.5 w-3.5 border-b-2 border-l-2 ${color}`}
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r ${color}`}
+        className={`pointer-events-none absolute bottom-3 right-3 h-3.5 w-3.5 border-b-2 border-r-2 ${color}`}
       />
     </>
   );

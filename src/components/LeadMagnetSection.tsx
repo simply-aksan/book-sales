@@ -8,7 +8,11 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { SITE_CONFIG, FEATURED_BOOK } from "@/data/site-content";
-import { CropMarks, MagneticButton } from "@/components/CreativePrimitives";
+import {
+  CropMarks,
+  MagneticButton,
+  RisoSticker,
+} from "@/components/CreativePrimitives";
 
 export function LeadMagnetSection() {
   const [contact, setContact] = useState("");
@@ -38,42 +42,44 @@ export function LeadMagnetSection() {
     <section
       id="bab-gratis"
       data-nav-tone="light"
-      className="relative bg-parchment bg-pattern-parchment-lattice py-16 text-ink sm:py-24 lg:py-28"
+      className="relative bg-paper bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-ink/15 bg-abyss p-8 text-ivory sm:p-12 lg:p-14 shadow-[0_32px_70px_-30px_rgba(11,19,30,0.55)]">
+        <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-coral bg-halftone-coral p-8 text-cream sm:p-12 lg:p-14 shadow-[8px_8px_0_#1D2B29]">
           <CropMarks tone="light" />
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-navy-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-                <FilePdf size={15} weight="regular" />
-                <span>Cuplikan Gratis · 24 Halaman PDF</span>
-              </div>
+              <RisoSticker tone="mustard" tilt="-rotate-2">
+                <FilePdf size={14} weight="bold" />
+                <span>Gratis · 24 Halaman PDF</span>
+              </RisoSticker>
 
-              <h2 className="mt-5 font-editorial text-4xl leading-[1.04] tracking-[-0.02em] text-ivory sm:text-5xl">
+              <h2 className="mt-5 font-editorial font-bold text-4xl leading-[1.04] tracking-[-0.02em] text-cream sm:text-5xl">
                 Belum yakin langsung beli? Baca{" "}
-                <span className="italic text-gold">Bab 1 lengkapnya</span> dulu.
+                <span className="italic text-mustard">Bab 1 lengkapnya</span>{" "}
+                dulu.
               </h2>
 
-              <p className="mt-4 text-sm leading-relaxed text-ivory-muted max-w-[44ch]">
-                Kami kirimkan cuplikan Bab 1 plus lembar peta Rotasi Muroja&apos;ah
-                7-3-1 langsung ke WhatsApp atau email Anda—gratis, tanpa spam.
+              <p className="mt-4 text-sm leading-relaxed text-cream/90 max-w-[44ch]">
+                Kami kirimkan cuplikan Bab 1 plus lembar peta Rotasi
+                Muroja&apos;ah 7-3-1 langsung ke WhatsApp atau email Anda—gratis,
+                tanpa spam.
               </p>
             </div>
 
             <div className="lg:col-span-6">
               {submitted ? (
-                <div className="rounded-2xl border border-gold/35 bg-navy-surface p-6 space-y-4">
-                  <div className="flex items-center gap-3 text-gold">
-                    <CheckCircle size={24} weight="fill" />
-                    <span className="font-editorial text-2xl text-ivory">
+                <div className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1D2B29]">
+                  <div className="flex items-center gap-3 text-teal">
+                    <CheckCircle size={26} weight="fill" />
+                    <span className="font-editorial font-bold text-2xl text-ink">
                       Siap Dikirim, {name}!
                     </span>
                   </div>
-                  <p className="text-sm leading-relaxed text-ivory-muted">
+                  <p className="text-sm leading-relaxed text-ink-muted">
                     Permintaan cuplikan PDF untuk{" "}
-                    <span className="text-ivory font-medium">{contact}</span>{" "}
+                    <span className="text-ink font-semibold">{contact}</span>{" "}
                     telah tercatat. Anda juga bisa langsung mengambil file-nya
                     lewat tombol WhatsApp di bawah ini.
                   </p>
@@ -82,7 +88,7 @@ export function LeadMagnetSection() {
                       href={sampleWaLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-wider text-abyss hover:bg-gold-soft"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mustard px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink shadow-[3px_3px_0_#1D2B29] hover:bg-mustard-soft"
                     >
                       <WhatsappLogo size={17} weight="fill" />
                       <span>Ambil via WhatsApp</span>
@@ -94,7 +100,7 @@ export function LeadMagnetSection() {
                         setContact("");
                         setName("");
                       }}
-                      className="rounded-full border border-ivory/20 px-4 py-3 text-xs text-ivory-muted hover:text-ivory"
+                      className="rounded-full border-2 border-ink/30 px-4 py-3 text-xs font-semibold text-ink hover:border-ink"
                     >
                       Kirim ke kontak lain
                     </button>
@@ -103,13 +109,13 @@ export function LeadMagnetSection() {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-2xl border border-ivory/12 bg-navy-surface p-6 space-y-4"
+                  className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1D2B29]"
                   noValidate
                 >
                   <div className="space-y-1.5">
                     <label
                       htmlFor="lead-name"
-                      className="block text-xs font-medium uppercase tracking-wider text-ivory-muted"
+                      className="block text-xs font-semibold uppercase tracking-wider text-ink-muted"
                     >
                       Nama Panggilan
                     </label>
@@ -119,14 +125,14 @@ export function LeadMagnetSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Contoh: Ibu Rina / Mas Farhan"
-                      className="w-full rounded-xl border border-ivory/15 bg-abyss px-4 py-3 text-base sm:text-sm text-ivory placeholder:text-ivory-muted/50 focus:border-gold focus:outline-none"
+                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="lead-contact"
-                      className="block text-xs font-medium uppercase tracking-wider text-ivory-muted"
+                      className="block text-xs font-semibold uppercase tracking-wider text-ink-muted"
                     >
                       Nomor WhatsApp atau Email
                     </label>
@@ -136,15 +142,17 @@ export function LeadMagnetSection() {
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="0812xxxx atau nama@email.com"
-                      className="w-full rounded-xl border border-ivory/15 bg-abyss px-4 py-3 text-base sm:text-sm text-ivory placeholder:text-ivory-muted/50 focus:border-gold focus:outline-none"
+                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none"
                     />
                   </div>
 
-                  {error && <p className="text-xs text-copper">{error}</p>}
+                  {error && (
+                    <p className="text-xs font-medium text-coral-deep">{error}</p>
+                  )}
 
                   <MagneticButton
                     type="submit"
-                    variant="gold"
+                    variant="teal"
                     className="w-full"
                   >
                     <PaperPlaneTilt size={17} weight="fill" />

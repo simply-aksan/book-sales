@@ -12,7 +12,7 @@ export interface BookItem {
   originalPrice: number;
   rating: number;
   reviewCount: number;
-  coverTone: "navy" | "emerald" | "burgundy" | "obsidian";
+  coverTone: "teal" | "coral" | "mustard" | "cream";
   accentHex: string;
   spineLabel: string;
   tagline: string;
@@ -105,7 +105,7 @@ export const FEATURED_BOOK: BookItem = {
   originalPrice: 185000,
   rating: 4.9,
   reviewCount: 418,
-  coverTone: "navy",
+  coverTone: "teal",
   accentHex: "#D6A55B",
   spineLabel: "JEJAK AYAT — USTADZ IMAT",
   tagline:
@@ -136,7 +136,7 @@ export const OTHER_BOOKS: BookItem[] = [
     originalPrice: 98000,
     rating: 4.8,
     reviewCount: 164,
-    coverTone: "emerald",
+    coverTone: "mustard",
     accentHex: "#D6A55B",
     spineLabel: "JURNAL MUTABA'AH — USTADZ IMAT",
     tagline:
@@ -164,7 +164,7 @@ export const OTHER_BOOKS: BookItem[] = [
     originalPrice: 145000,
     rating: 4.9,
     reviewCount: 237,
-    coverTone: "burgundy",
+    coverTone: "coral",
     accentHex: "#E2B572",
     spineLabel: "SENI MUROJA'AH — USTADZ IMAT",
     tagline:
@@ -192,7 +192,7 @@ export const OTHER_BOOKS: BookItem[] = [
     originalPrice: 135000,
     rating: 4.9,
     reviewCount: 92,
-    coverTone: "obsidian",
+    coverTone: "cream",
     accentHex: "#D6A55B",
     spineLabel: "PETA MUTASYABIHAT — USTADZ IMAT",
     tagline:
