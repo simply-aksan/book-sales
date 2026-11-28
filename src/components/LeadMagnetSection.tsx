@@ -35,7 +35,7 @@ export function LeadMagnetSection() {
   };
 
   const sampleWaLink = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Assalamu'alaikum, saya ${name || "calon pembaca"} ingin meminta cuplikan PDF Bab 1 buku ${FEATURED_BOOK.title} (Metode 3-Jangkar).`
+    `Assalamu'alaikum, saya ${name || "calon pembaca"} ingin meminta cuplikan PDF Bab 1 buku ${FEATURED_BOOK.title} (${SITE_CONFIG.brandName}).`
   )}`;
 
   return (
@@ -45,33 +45,33 @@ export function LeadMagnetSection() {
       className="relative bg-paper bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-coral bg-halftone-coral p-8 text-cream sm:p-12 lg:p-14 shadow-[8px_8px_0_#1D2B29]">
+        <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-crimson bg-halftone-red p-8 text-cream sm:p-12 lg:p-14 shadow-[8px_8px_0_#1E1415]">
           <CropMarks tone="light" />
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <RisoSticker tone="mustard" tilt="-rotate-2">
+              <RisoSticker tone="gold" tilt="-rotate-2">
                 <FilePdf size={14} weight="bold" />
                 <span>Gratis · 24 Halaman PDF</span>
               </RisoSticker>
 
               <h2 className="mt-5 font-editorial font-bold text-4xl leading-[1.04] tracking-[-0.02em] text-cream sm:text-5xl">
                 Belum yakin langsung beli? Baca{" "}
-                <span className="italic text-mustard">Bab 1 lengkapnya</span>{" "}
+                <span className="italic text-gold">Bab 1 lengkapnya</span>{" "}
                 dulu.
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-cream/90 max-w-[44ch]">
-                Kami kirimkan cuplikan Bab 1 plus lembar peta Rotasi
-                Muroja&apos;ah 7-3-1 langsung ke WhatsApp atau email Anda—gratis,
-                tanpa spam.
+                Kami kirimkan cuplikan Bab 1 buku {FEATURED_BOOK.title} plus
+                lembar peta Rotasi Muroja&apos;ah 7-3-1 langsung ke WhatsApp atau
+                email Anda—gratis.
               </p>
             </div>
 
             <div className="lg:col-span-6">
               {submitted ? (
-                <div className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1D2B29]">
-                  <div className="flex items-center gap-3 text-teal">
+                <div className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1E1415]">
+                  <div className="flex items-center gap-3 text-crimson">
                     <CheckCircle size={26} weight="fill" />
                     <span className="font-editorial font-bold text-2xl text-ink">
                       Siap Dikirim, {name}!
@@ -88,7 +88,7 @@ export function LeadMagnetSection() {
                       href={sampleWaLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mustard px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink shadow-[3px_3px_0_#1D2B29] hover:bg-mustard-soft"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink shadow-[3px_3px_0_#1E1415] hover:bg-gold-soft"
                     >
                       <WhatsappLogo size={17} weight="fill" />
                       <span>Ambil via WhatsApp</span>
@@ -100,7 +100,7 @@ export function LeadMagnetSection() {
                         setContact("");
                         setName("");
                       }}
-                      className="rounded-full border-2 border-ink/30 px-4 py-3 text-xs font-semibold text-ink hover:border-ink"
+                      className="rounded-full border-2 border-ink/30 px-4 py-3 text-xs font-semibold text-ink hover:border-ink cursor-pointer"
                     >
                       Kirim ke kontak lain
                     </button>
@@ -109,7 +109,7 @@ export function LeadMagnetSection() {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1D2B29]"
+                  className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1E1415]"
                   noValidate
                 >
                   <div className="space-y-1.5">
@@ -125,7 +125,7 @@ export function LeadMagnetSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Contoh: Ibu Rina / Mas Farhan"
-                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none"
+                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                     />
                   </div>
 
@@ -142,7 +142,7 @@ export function LeadMagnetSection() {
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="0812xxxx atau nama@email.com"
-                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none"
+                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                     />
                   </div>
 
@@ -152,7 +152,7 @@ export function LeadMagnetSection() {
 
                   <MagneticButton
                     type="submit"
-                    variant="teal"
+                    variant="red-deep"
                     className="w-full"
                   >
                     <PaperPlaneTilt size={17} weight="fill" />

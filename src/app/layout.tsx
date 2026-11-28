@@ -27,42 +27,42 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F4EBD6",
+  themeColor: "#C8282B",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: `${FEATURED_BOOK.title} — ${FEATURED_BOOK.subtitle} | ${SITE_CONFIG.brandName}`,
+    default: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline} | Buku & Pelatihan Tahfidz`,
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description: FEATURED_BOOK.tagline,
   keywords: [
+    "IMAT Academy",
+    "Ayat Learning",
     "buku metode tahfidz",
-    "cara mudah menghafal al-quran",
+    "pelatihan menghafal al-quran",
     "Ustadz Imat",
-    "Jejak Ayat",
-    "metode 3 jangkar tahfidz",
-    "murojaah al-quran",
+    "bundling buku pelatihan tahfidz",
   ],
   openGraph: {
     type: "website",
     locale: "id_ID",
-    siteName: `${SITE_CONFIG.brandName} · ${SITE_CONFIG.publisherName}`,
-    title: `${FEATURED_BOOK.title} — ${FEATURED_BOOK.subtitle}`,
+    siteName: `${SITE_CONFIG.brandName} · ${SITE_CONFIG.brandSubline}`,
+    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline}`,
     description: FEATURED_BOOK.tagline,
     images: [
       {
         url: "/images/author-study.jpg",
         width: 1200,
         height: 900,
-        alt: `${FEATURED_BOOK.title} karya ${SITE_CONFIG.brandName}`,
+        alt: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${FEATURED_BOOK.title} — ${SITE_CONFIG.brandName}`,
+    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline}`,
     description: FEATURED_BOOK.tagline,
     images: ["/images/author-study.jpg"],
   },

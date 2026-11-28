@@ -6,14 +6,18 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   BookBookmark,
+  FacebookLogo,
+  GraduationCap,
+  InstagramLogo,
   MicrophoneStage,
   Quotes,
   ShoppingBagOpen,
 } from "@phosphor-icons/react";
 import {
   AUTHOR_PROFILE,
-  FEATURED_BOOK,
+  FLAGSHIP_BOOKS,
   OTHER_BOOKS,
+  SITE_CONFIG,
   formatRupiah,
 } from "@/data/site-content";
 import { useCheckout } from "@/components/CheckoutContext";
@@ -27,15 +31,15 @@ import {
 import { InteractiveBook3D } from "@/components/InteractiveBook3D";
 
 const MILESTONE_PILL_STYLES = [
-  "bg-coral text-cream",
-  "bg-teal text-cream",
-  "bg-mustard text-ink",
+  "bg-crimson text-cream",
+  "bg-red-deep text-cream",
+  "bg-gold text-ink",
   "bg-ink text-cream",
 ];
 
 export function AuthorPageClient() {
   const { openCheckout } = useCheckout();
-  const allBooks = [FEATURED_BOOK, ...OTHER_BOOKS];
+  const allBooks = [...FLAGSHIP_BOOKS, ...OTHER_BOOKS];
 
   return (
     <div className="overflow-x-clip">
@@ -55,7 +59,7 @@ export function AuthorPageClient() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="relative lg:col-span-5"
             >
-              <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-cream p-3 shadow-[8px_8px_0_#13625C] sm:-rotate-1">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-cream p-3 shadow-[8px_8px_0_#C8282B] sm:-rotate-1">
                 <CropMarks tone="dark" />
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-ink/20">
                   <Image
@@ -68,15 +72,15 @@ export function AuthorPageClient() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
                   />
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xl border-2 border-ink bg-mustard px-4 py-2.5 shadow-[3px_3px_0_#1D2B29]">
+                  <div className="absolute bottom-3 left-3 right-3 rounded-xl border-2 border-ink bg-gold px-4 py-2.5 shadow-[3px_3px_0_#1E1415]">
                     <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
-                      Ruang Penulis · Slot Foto Resmi
+                      {AUTHOR_PROFILE.birthInfo}
                     </div>
-                    <p className="mt-0.5 text-xs text-ink/85">
-                      Visual editorial sementara—siap diganti dengan potret resmi{" "}
-                      {AUTHOR_PROFILE.shortName}.
+                    <p className="mt-0.5 text-xs font-medium text-ink/90">
+                      Pendiri &amp; Pembina Yayasan Islam An Naajiyah &amp;
+                      Yayasan Al Ashr Bina Mandiri
                     </p>
                   </div>
                 </div>
@@ -84,10 +88,10 @@ export function AuthorPageClient() {
 
               <div className="hidden sm:block absolute -bottom-7 -right-5 z-10">
                 <RotatingSeal
-                  text="BIOGRAFI PENULIS · 14 TAHUN · TAHFIDZ · "
-                  centerLabel="UI"
+                  text="IMAT RUHIMAT · PENDIDIK · PENULIS · "
+                  centerLabel="IA"
                   size={108}
-                  tone="coral"
+                  tone="crimson"
                 />
               </div>
             </motion.div>
@@ -99,58 +103,74 @@ export function AuthorPageClient() {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7 lg:pl-6"
             >
-              <RisoSticker tone="teal" tilt="-rotate-1">
+              <RisoSticker tone="red-deep" tilt="-rotate-1">
                 <span>{AUTHOR_PROFILE.role}</span>
               </RisoSticker>
 
-              <h1 className="mt-5 font-editorial font-bold text-5xl leading-[1.0] tracking-[-0.02em] text-ink sm:text-6xl">
+              <h1 className="mt-5 font-editorial font-bold text-4xl leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">
                 <EditorialHoverText
                   text={AUTHOR_PROFILE.fullName}
                   accentFirstLetter
-                  hoverColor="text-coral"
+                  hoverColor="text-crimson"
                 />
               </h1>
 
-              <p className="mt-5 font-editorial italic text-2xl leading-snug text-teal sm:text-3xl max-w-[34ch]">
-                {AUTHOR_PROFILE.headline}
+              <p className="mt-5 font-editorial italic text-2xl leading-snug text-crimson sm:text-3xl max-w-[36ch]">
+                &ldquo;{AUTHOR_PROFILE.headline}&rdquo;
               </p>
 
-              <p className="mt-6 text-base leading-relaxed text-ink-muted max-w-[58ch]">
+              <p className="mt-5 text-base leading-relaxed text-ink-muted max-w-[58ch]">
                 {AUTHOR_PROFILE.leadParagraph}
               </p>
 
-              {/* Playful Riso Metrics Grid */}
-              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {AUTHOR_PROFILE.metrics.map((metric, idx) => (
-                  <div
-                    key={metric.label}
-                    className={`rounded-2xl border-2 border-ink bg-cream p-4 shadow-[4px_4px_0_#1D2B29] ${
-                      idx % 2 === 0 ? "sm:-rotate-1" : "sm:rotate-1"
-                    }`}
-                  >
-                    <div
-                      className={`font-editorial font-bold text-3xl tabular-nums ${
-                        idx % 2 === 0 ? "text-coral" : "text-teal"
-                      }`}
+              {/* Social Links Pills */}
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 py-2 text-xs font-semibold text-ink shadow-[2px_2px_0_#C8282B] hover:bg-gold transition-colors"
+                >
+                  <InstagramLogo size={16} weight="bold" className="text-crimson" />
+                  <span>{SITE_CONFIG.instagramHandle}</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 py-2 text-xs font-semibold text-ink shadow-[2px_2px_0_#7E1418] hover:bg-gold transition-colors"
+                >
+                  <FacebookLogo size={16} weight="bold" className="text-red-deep" />
+                  <span>{SITE_CONFIG.facebookName}</span>
+                </a>
+              </div>
+
+              {/* 6 Real Work Experience Tags */}
+              <div className="mt-6">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2">
+                  Pengalaman Kerja &amp; Amanah
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {AUTHOR_PROFILE.workRoles.map((role) => (
+                    <span
+                      key={role}
+                      className="rounded-lg border border-ink/25 bg-paper-deep px-3 py-1 text-xs font-semibold text-ink"
                     >
-                      {metric.value}
-                    </div>
-                    <div className="mt-1 text-xs font-medium text-ink-muted">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
+                      {role}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <MagneticButton
-                  variant="coral"
+                  variant="crimson"
                   href="#karya-penulis"
                   className="w-full sm:w-auto"
                   wrapperClassName="block w-full sm:inline-block sm:w-auto"
                 >
                   <BookBookmark size={18} weight="bold" />
-                  <span>Lihat Daftar Karya</span>
+                  <span>Lihat Karya Tulis &amp; Buku</span>
                 </MagneticButton>
                 <MagneticButton
                   variant="outline-ink"
@@ -159,7 +179,7 @@ export function AuthorPageClient() {
                   wrapperClassName="block w-full sm:inline-block sm:w-auto"
                 >
                   <MicrophoneStage size={18} weight="bold" />
-                  <span>Undang Bedah Buku / Kajian</span>
+                  <span>Undang Pelatihan / Kajian</span>
                 </MagneticButton>
               </div>
             </motion.div>
@@ -168,22 +188,22 @@ export function AuthorPageClient() {
       </section>
 
       {/* =================================================================
-          2. BIOGRAPHY ESSAY & VISION QUOTE (Deep Teal Editorial)
+          2. BIOGRAPHY ESSAY & COMMITMENT (Deep Maroon Editorial)
          ================================================================= */}
       <section
         data-nav-tone="dark"
-        className="border-y-2 border-ink bg-teal-deep bg-halftone-teal py-16 text-cream sm:py-24 lg:py-32"
+        className="border-y-2 border-ink bg-red-deep bg-halftone-red py-16 text-cream sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             {/* Left Sticky Pull Quote */}
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
-                <Quotes size={36} weight="fill" className="text-mustard" />
+                <Quotes size={36} weight="fill" className="text-gold" />
                 <blockquote className="mt-4 font-editorial italic text-3xl leading-[1.2] text-cream sm:text-4xl">
                   &ldquo;{AUTHOR_PROFILE.quote}&rdquo;
                 </blockquote>
-                <div className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mustard">
+                <div className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                   — {AUTHOR_PROFILE.fullName}
                 </div>
               </div>
@@ -192,16 +212,16 @@ export function AuthorPageClient() {
             {/* Right Long-Form Biography */}
             <div className="lg:col-span-7">
               <h2 className="font-editorial font-bold text-4xl text-cream sm:text-5xl leading-tight">
-                Perjalanan lahirnya{" "}
-                <span className="italic text-mustard">Metode 3-Jangkar</span>
+                Komitmen &amp;{" "}
+                <span className="italic text-gold">Orientasi Pengabdian</span>
               </h2>
-              <div className="mt-7 space-y-6 text-base leading-[1.85] text-cream/90 max-w-[64ch]">
+              <div className="mt-7 space-y-6 text-base leading-[1.85] text-cream/92 max-w-[64ch]">
                 {AUTHOR_PROFILE.biographyParagraphs.map((para, idx) => (
                   <p
                     key={idx}
                     className={
                       idx === 0
-                        ? "first-letter:float-left first-letter:mr-3 first-letter:font-editorial first-letter:font-bold first-letter:text-5xl first-letter:leading-[0.82] first-letter:text-mustard"
+                        ? "first-letter:float-left first-letter:mr-3 first-letter:font-editorial first-letter:font-bold first-letter:text-5xl first-letter:leading-[0.82] first-letter:text-gold"
                         : ""
                     }
                   >
@@ -215,85 +235,112 @@ export function AuthorPageClient() {
       </section>
 
       {/* =================================================================
-          3. MILESTONES TIMELINE & SPEAKING TOPICS (Warm Paper)
+          3. PENDIDIKAN FORMAL, REKAM JEJAK & FOKUS PENGABDIAN (Warm Paper)
          ================================================================= */}
       <section
         data-nav-tone="light"
-        className="bg-paper bg-halftone-paper py-16 text-ink sm:py-24 lg:py-32"
+        className="bg-paper bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
-            {/* Timeline */}
-            <div className="lg:col-span-7">
-              <h2 className="font-editorial font-bold text-4xl text-ink sm:text-5xl">
-                Rekam jejak <span className="italic text-coral">pengabdian</span>
-              </h2>
-
-              <div className="mt-10 divide-y-2 divide-ink/15 border-y-2 border-ink/20">
-                {AUTHOR_PROFILE.milestones.map((item, idx) => (
-                  <div
-                    key={item.year}
-                    className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:items-start"
-                  >
-                    <div className="sm:col-span-3">
-                      <span
-                        className={`inline-block rounded-full border-2 border-ink px-3.5 py-1 font-mono text-xs font-semibold tabular-nums shadow-[2px_2px_0_#1D2B29] ${
-                          MILESTONE_PILL_STYLES[idx % MILESTONE_PILL_STYLES.length]
-                        }`}
-                      >
-                        {item.year}
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+            {/* Left: Pendidikan Formal (6 items) + Fokus Pengabdian (7 items) */}
+            <div className="space-y-12 lg:col-span-5">
+              <div className="rounded-3xl border-2 border-ink bg-cream p-7 shadow-[6px_6px_0_#C8282B]">
+                <div className="flex items-center gap-2.5 text-crimson">
+                  <GraduationCap size={24} weight="bold" />
+                  <h2 className="font-editorial font-bold text-3xl text-ink">
+                    Riwayat Pendidikan Formal
+                  </h2>
+                </div>
+                <ol className="mt-6 space-y-3.5 text-sm text-ink">
+                  {AUTHOR_PROFILE.education.map((edu, idx) => (
+                    <li key={edu} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-gold font-mono text-[11px] font-bold text-ink">
+                        {idx + 1}
                       </span>
-                    </div>
-                    <div className="sm:col-span-9">
-                      <h3 className="font-editorial font-bold text-2xl text-ink">
-                        {item.title}
-                      </h3>
-                      <div className="mt-1 font-mono text-xs font-semibold uppercase tracking-wider text-teal">
-                        {item.institution}
-                      </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                      <span className="leading-relaxed">{edu}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-            </div>
 
-            {/* Speaking & Workshop Card */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-2xl border-2 border-ink bg-cream p-8 sm:p-10 shadow-[6px_6px_0_#EE5A3C]">
-                <CropMarks tone="dark" />
-                <MicrophoneStage size={32} weight="bold" className="text-coral" />
-                <h3 className="mt-4 font-editorial font-bold text-3xl text-ink leading-snug">
-                  Undangan Bedah Buku &amp; Pelatihan Lembaga
+              <div className="rounded-3xl border-2 border-ink bg-cream p-7 shadow-[6px_6px_0_#7E1418]">
+                <h3 className="font-editorial font-bold text-2xl text-ink">
+                  Fokus Pengabdian &amp; Pengembangan Keilmuan
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  Tersedia untuk masjid, sekolah Islam terpadu, pesantren,
-                  kampus, maupun komunitas pekerja yang ingin mengadakan sesi
-                  praktik langsung.
-                </p>
-
-                <ul className="mt-6 space-y-3 border-t-2 border-ink/12 pt-6 text-sm text-ink">
-                  {AUTHOR_PROFILE.speakingTopics.map((topic) => (
-                    <li key={topic} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-coral"
-                      />
-                      <span>{topic}</span>
+                <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
+                  {AUTHOR_PROFILE.focusAreas.map((area, idx) => (
+                    <li key={area} className="flex items-start gap-2.5">
+                      <span className="font-mono text-xs font-bold text-crimson mt-0.5">
+                        0{idx + 1}
+                      </span>
+                      <span>{area}</span>
                     </li>
                   ))}
                 </ul>
+              </div>
+            </div>
 
-                <div className="mt-8">
-                  <Link
-                    href="/kontak"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-coral px-6 py-3.5 text-sm font-semibold text-cream shadow-[4px_4px_0_#1D2B29] transition-all hover:bg-coral-deep active:translate-x-[1px] active:translate-y-[1px]"
-                  >
-                    <span>Ajukan Jadwal Kajian / Bedah Buku</span>
-                    <ArrowRight size={16} weight="bold" />
-                  </Link>
+            {/* Right: Pengalaman & Rekam Jejak Profesional (5 items) + 5 Kategori Karya */}
+            <div className="space-y-12 lg:col-span-7">
+              <div>
+                <h2 className="font-editorial font-bold text-4xl text-ink sm:text-5xl">
+                  Rekam jejak{" "}
+                  <span className="italic text-crimson">profesional</span>
+                </h2>
+
+                <div className="mt-8 divide-y-2 divide-ink/15 border-y-2 border-ink/20">
+                  {AUTHOR_PROFILE.professionalTrack.map((item, idx) => (
+                    <div
+                      key={item.title}
+                      className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:items-start"
+                    >
+                      <div className="sm:col-span-2">
+                        <span
+                          className={`inline-block rounded-full border-2 border-ink px-3 py-1 font-mono text-xs font-semibold tabular-nums shadow-[2px_2px_0_#1E1415] ${
+                            MILESTONE_PILL_STYLES[
+                              idx % MILESTONE_PILL_STYLES.length
+                            ]
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <div className="sm:col-span-10">
+                        <h3 className="font-editorial font-bold text-2xl text-ink">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 5 Bidang Karya Tulis */}
+              <div className="relative rounded-3xl border-2 border-ink bg-gold p-7 sm:p-8 shadow-[6px_6px_0_#1E1415]">
+                <CropMarks tone="dark" />
+                <h3 className="font-editorial font-bold text-3xl text-ink">
+                  Karya Tulis &amp; Buku (5 Bidang)
+                </h3>
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {AUTHOR_PROFILE.bookCategories.map((cat) => (
+                    <div
+                      key={cat.category}
+                      className="rounded-xl border-2 border-ink bg-cream p-4"
+                    >
+                      <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-crimson">
+                        {cat.category}
+                      </div>
+                      <ul className="mt-2 space-y-1 text-xs font-medium text-ink">
+                        {cat.items.map((bookName) => (
+                          <li key={bookName}>• {bookName}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -307,19 +354,21 @@ export function AuthorPageClient() {
       <section
         id="karya-penulis"
         data-nav-tone="light"
-        className="border-t-2 border-ink bg-cream bg-halftone-paper py-16 text-ink sm:py-24 lg:py-32"
+        className="border-t-2 border-ink bg-cream bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="font-editorial font-bold text-4xl text-ink sm:text-5xl">
-              Bibliografi lengkap{" "}
-              <span className="italic text-coral">{AUTHOR_PROFILE.shortName}</span>
+              Etalase karya{" "}
+              <span className="italic text-crimson">
+                {AUTHOR_PROFILE.shortName}
+              </span>
             </h2>
             <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep underline decoration-coral decoration-2 underline-offset-4 hover:text-coral"
+              href="/karya-lain"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-deep underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson"
             >
-              <span>Kembali ke halaman buku utama</span>
+              <span>Buka katalog lengkap Karya Lainnya</span>
               <ArrowRight size={15} weight="bold" />
             </Link>
           </div>
@@ -328,7 +377,7 @@ export function AuthorPageClient() {
             {allBooks.map((book) => (
               <div
                 key={book.id}
-                className="flex flex-col items-center gap-6 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[5px_5px_0_#1D2B29] sm:flex-row sm:items-start sm:p-8"
+                className="flex flex-col items-center gap-6 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[5px_5px_0_#1E1415] sm:flex-row sm:items-start sm:p-8"
               >
                 <div className="shrink-0">
                   <InteractiveBook3D
@@ -341,8 +390,8 @@ export function AuthorPageClient() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between text-center sm:text-left">
                   <div>
-                    <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-teal">
-                      {book.seriesTag} · {book.edition}
+                    <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-crimson">
+                      {book.seriesTag}
                     </div>
                     <h3 className="mt-1.5 font-editorial font-bold text-3xl text-ink">
                       {book.title}
@@ -356,7 +405,7 @@ export function AuthorPageClient() {
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-4 border-t-2 border-ink/12 pt-4 sm:justify-between">
-                    <span className="font-mono text-base font-bold text-coral tabular-nums">
+                    <span className="font-mono text-base font-bold text-crimson tabular-nums">
                       {formatRupiah(book.price)}
                     </span>
                     <button
@@ -366,15 +415,25 @@ export function AuthorPageClient() {
                           id: book.id,
                           name: book.title,
                           subtitle: book.subtitle,
-                          price: book.price,
-                          originalPrice: book.originalPrice,
+                          bookOnlyPrice: book.price,
+                          bookOnlyOriginalPrice: book.originalPrice,
+                          supportsTrainingBundle: book.supportsTrainingBundle,
+                          onlineBundlePrice: book.onlineBundlePrice,
+                          offlineBundlePrice: book.offlineBundlePrice,
+                          defaultMode: book.supportsTrainingBundle
+                            ? "training-online"
+                            : "book-only",
                           quantityLabel: `1 Eks. ${book.title}`,
                         })
                       }
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mustard px-4 py-2 text-xs font-semibold text-ink shadow-[3px_3px_0_#1D2B29] transition-all hover:bg-mustard-soft active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-4 py-2 text-xs font-semibold text-ink shadow-[3px_3px_0_#1E1415] transition-all hover:bg-gold-soft active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
                     >
                       <ShoppingBagOpen size={14} weight="bold" />
-                      <span>Pesan Edisi Ini</span>
+                      <span>
+                        {book.supportsTrainingBundle
+                          ? "Pesan / Training"
+                          : "Beli Buku Saja"}
+                      </span>
                     </button>
                   </div>
                 </div>

@@ -1,33 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* ===== Riso Print Playful palette ===== */
-  --color-paper: #f4ebd6;
-  --color-paper-deep: #e9dcbc;
-  --color-cream: #fff8ea;
-  --color-teal: #13625c;
-  --color-teal-deep: #0d3f3b;
-  --color-teal-soft: #c4ddd6;
-  --color-coral: #ee5a3c;
-  --color-coral-deep: #c8432a;
-  --color-coral-soft: #f8c6b6;
-  --color-mustard: #f3b43c;
-  --color-mustard-soft: #f8d48a;
-  --color-ink: #1d2b29;
-  --color-ink-muted: #4f5d5a;
-  --color-cream-muted: #b8d2cb;
+  /* ===== Dominant Red Riso Print Playful Palette ===== */
+  --color-crimson: #c8282b;
+  --color-red-deep: #7e1418;
+  --color-red-pop: #e03a3e;
+  --color-red-soft: #f8d8d5;
+  --color-paper: #faf3e8;
+  --color-paper-deep: #f0e3d0;
+  --color-cream: #fffbf4;
+  --color-ink: #1e1415;
+  --color-ink-muted: #594446;
+  --color-cream-muted: #f4d6d2;
+  --color-gold: #f2b63d;
+  --color-gold-soft: #fbe1a6;
 
-  /* ===== Legacy aliases (older components keep working on the new palette) ===== */
-  --color-abyss: #0d3f3b;
-  --color-navy-surface: #124a46;
-  --color-navy-elevated: #18605a;
-  --color-parchment: #f4ebd6;
-  --color-parchment-tint: #e9dcbc;
-  --color-gold: #f3b43c;
-  --color-gold-soft: #f8d48a;
-  --color-copper: #c8432a;
-  --color-ivory: #fff8ea;
-  --color-ivory-muted: #b8d2cb;
+  /* ===== Backwards-compatible aliases mapped to Red Riso ===== */
+  --color-teal: #7e1418;
+  --color-teal-deep: #5e0e12;
+  --color-teal-soft: #f8d8d5;
+  --color-coral: #c8282b;
+  --color-coral-deep: #a31d21;
+  --color-coral-soft: #f8d8d5;
+  --color-mustard: #f2b63d;
+  --color-mustard-soft: #fbe1a6;
+  --color-abyss: #7e1418;
+  --color-navy-surface: #94191e;
+  --color-navy-elevated: #a81f24;
+  --color-parchment: #faf3e8;
+  --color-parchment-tint: #f0e3d0;
+  --color-copper: #a31d21;
+  --color-ivory: #fffbf4;
+  --color-ivory-muted: #f4d6d2;
 
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -40,14 +44,14 @@
 }
 
 html {
-  background-color: #f4ebd6;
-  color: #1d2b29;
+  background-color: #faf3e8;
+  color: #1e1415;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #f4ebd6;
-  color: #1d2b29;
+  background-color: #faf3e8;
+  color: #1e1415;
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -55,10 +59,10 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== Browser surfaces ===== */
+/* ===== Browser Surfaces ===== */
 ::selection {
-  background-color: #f3b43c;
-  color: #1d2b29;
+  background-color: #f2b63d;
+  color: #1e1415;
 }
 
 a,
@@ -71,7 +75,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #ee5a3c;
+  outline: 2px solid #c8282b;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -80,15 +84,15 @@ select:focus-visible {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4ebd6;
+  background: #faf3e8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #13625c;
+  background: #c8282b;
   border-radius: 999px;
-  border: 2px solid #f4ebd6;
+  border: 2px solid #faf3e8;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ee5a3c;
+  background: #7e1418;
 }
 
 /* ===== Typography ===== */
@@ -102,47 +106,41 @@ select:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* Riso misregistration: a second ink layer printed slightly off */
-.riso-shadow-coral {
-  text-shadow: 0.045em 0.04em 0 rgba(238, 90, 60, 0.85);
+/* Riso misregistration shadows */
+.riso-shadow-red {
+  text-shadow: 0.045em 0.04em 0 rgba(126, 20, 24, 0.55);
 }
-.riso-shadow-teal {
-  text-shadow: 0.045em 0.04em 0 rgba(19, 98, 92, 0.45);
+.riso-shadow-gold {
+  text-shadow: 0.045em 0.04em 0 rgba(242, 182, 61, 0.9);
 }
-.riso-shadow-mustard {
-  text-shadow: 0.045em 0.04em 0 rgba(243, 180, 60, 0.95);
+.riso-shadow-ink {
+  text-shadow: 0.045em 0.04em 0 rgba(30, 20, 21, 0.75);
 }
 
-/* ===== Print-world textures (halftone screens) ===== */
+/* ===== Print-world Halftone Dot Screens ===== */
+.bg-halftone-red {
+  background-image: radial-gradient(
+    rgba(255, 251, 244, 0.12) 1.2px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+}
 .bg-halftone-paper {
-  background-image: radial-gradient(rgba(29, 43, 41, 0.13) 1.15px, transparent 1.45px);
+  background-image: radial-gradient(
+    rgba(126, 20, 24, 0.11) 1.15px,
+    transparent 1.45px
+  );
   background-size: 14px 14px;
 }
-.bg-halftone-teal {
-  background-image: radial-gradient(rgba(255, 248, 234, 0.1) 1.2px, transparent 1.5px);
-  background-size: 15px 15px;
-}
-.bg-halftone-mustard {
-  background-image: radial-gradient(rgba(29, 43, 41, 0.14) 1.2px, transparent 1.5px);
-  background-size: 13px 13px;
-}
-.bg-halftone-coral {
-  background-image: radial-gradient(rgba(255, 248, 234, 0.14) 1.2px, transparent 1.5px);
+.bg-halftone-gold {
+  background-image: radial-gradient(
+    rgba(30, 20, 21, 0.13) 1.2px,
+    transparent 1.5px
+  );
   background-size: 13px 13px;
 }
 
-/* Legacy pattern class names now map onto the riso halftone screens */
-.bg-pattern-islamic-dark,
-.bg-pattern-diamond-dark {
-  background-image: radial-gradient(rgba(255, 248, 234, 0.09) 1.2px, transparent 1.5px);
-  background-size: 15px 15px;
-}
-.bg-pattern-parchment-lattice {
-  background-image: radial-gradient(rgba(29, 43, 41, 0.1) 1.15px, transparent 1.45px);
-  background-size: 14px 14px;
-}
-
-/* ===== 3D book ===== */
+/* ===== 3D Book ===== */
 .book-stage {
   perspective: 1600px;
 }
@@ -159,10 +157,10 @@ select:focus-visible {
 .book-page-edges {
   background-image: repeating-linear-gradient(
     90deg,
-    #fbf3e1 0px,
-    #fbf3e1 2px,
-    #e4d6b6 2px,
-    #e4d6b6 3px
+    #fbf3e4 0px,
+    #fbf3e4 2px,
+    #e5d6be 2px,
+    #e5d6be 3px
   );
 }
 
@@ -192,13 +190,7 @@ select:focus-visible {
   width: max-content;
   animation: marquee-scroll 38s linear infinite;
 }
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 44s linear infinite reverse;
-}
-.animate-marquee:hover,
-.animate-marquee-reverse:hover {
+.animate-marquee:hover {
   animation-play-state: paused;
 }
 
@@ -225,7 +217,6 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-slow,
   .animate-marquee,
-  .animate-marquee-reverse,
   .animate-float-a,
   .animate-float-b {
     animation: none;

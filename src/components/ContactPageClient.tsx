@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
   Buildings,
   CheckCircle,
-  EnvelopeSimple,
+  FacebookLogo,
   InstagramLogo,
   MapPin,
   MicrophoneStage,
@@ -23,9 +23,9 @@ import {
 } from "@/components/CreativePrimitives";
 
 const TOPICS = [
-  "Pemesanan Grosir Pesantren / Lembaga",
-  "Undangan Bedah Buku & Pelatihan Tahfidz",
-  "Kemitraan Reseller / Toko Buku",
+  "Pemesanan Grosir Sekolah / TPA / Rumah Tahfizh",
+  "Undangan Training Online / Offline Metode Ayat",
+  "Kemitraan Pengadaan Buku Sekolah (Aqidah & Akhlak)",
   "Pertanyaan Pembaca & Pengiriman",
 ] as const;
 
@@ -66,25 +66,25 @@ export function ContactPageClient() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           {/* Left Direct Channels & Context */}
           <div className="lg:col-span-5">
-            <RisoSticker tone="coral" tilt="-rotate-2">
-              <span>Hubungi Tim &amp; Penerbit</span>
+            <RisoSticker tone="crimson" tilt="-rotate-2">
+              <span>Hubungi Tim {SITE_CONFIG.brandName}</span>
             </RisoSticker>
 
             <h1 className="mt-5 font-editorial font-bold text-5xl leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl">
               <EditorialHoverText
                 text="Mari berdiskusi"
                 accentFirstLetter
-                hoverColor="text-teal"
+                hoverColor="text-crimson"
               />{" "}
-              <span className="italic text-coral riso-shadow-mustard">
+              <span className="italic text-crimson riso-shadow-gold">
                 secara langsung.
               </span>
             </h1>
 
             <p className="mt-5 text-base leading-relaxed text-ink-muted max-w-[44ch]">
-              Untuk pemesanan paket grosir sekolah/pesantren, undangan bedah
-              buku bersama {SITE_CONFIG.brandName}, atau bantuan seputar
-              pengiriman pesanan Anda.
+              Untuk pemesanan buku satuan maupun grosir sekolah, TPA, Rumah
+              Tahfizh, atau penjadwalan Training Online &amp; Offline{" "}
+              {SITE_CONFIG.brandSubline}.
             </p>
 
             {/* Quick Use-Case Notes */}
@@ -93,15 +93,15 @@ export function ContactPageClient() {
                 <Buildings
                   size={20}
                   weight="bold"
-                  className="mt-0.5 shrink-0 text-teal"
+                  className="mt-0.5 shrink-0 text-red-deep"
                 />
                 <div>
                   <div className="text-sm font-semibold text-ink">
-                    Pengadaan Pesantren &amp; Sekolah
+                    Pengadaan Sekolah Islam, TPA &amp; Rumah Tahfizh
                   </div>
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                    Tersedia harga khusus mulai dari 10 eksemplar lengkap dengan
-                    faktur resmi dan slide materi pengajar.
+                    Melayani pengadaan Metode Ayat (Juz 30 &amp; 29) serta buku
+                    kurikulum Aqidah SD &amp; Adab Akhlak SMP.
                   </p>
                 </div>
               </div>
@@ -109,52 +109,82 @@ export function ContactPageClient() {
                 <MicrophoneStage
                   size={20}
                   weight="bold"
-                  className="mt-0.5 shrink-0 text-coral"
+                  className="mt-0.5 shrink-0 text-crimson"
                 />
                 <div>
                   <div className="text-sm font-semibold text-ink">
-                    Jadwal Bedah Buku &amp; Workshop
+                    Jadwal Training Online &amp; Offline
                   </div>
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
                     Sertakan perkiraan tanggal, kota, dan jumlah peserta agar
-                    tim kami segera mengonfirmasi ketersediaan jadwal.
+                    tim kami segera mengonfirmasi jadwal pelatihan.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Direct Contact Channels */}
-            <div className="mt-8 space-y-4 text-sm">
+            {/* Direct Contact & Real Social Channels */}
+            <div className="mt-8 space-y-3.5 text-sm">
               <a
                 href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-2xl border-2 border-ink bg-teal px-5 py-4 text-cream shadow-[4px_4px_0_#1D2B29] transition-transform hover:-translate-y-0.5"
+                className="flex items-center justify-between rounded-2xl border-2 border-ink bg-red-deep px-5 py-4 text-cream shadow-[4px_4px_0_#1E1415] transition-transform hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3">
-                  <WhatsappLogo size={24} weight="fill" className="text-mustard" />
+                  <WhatsappLogo size={24} weight="fill" className="text-gold" />
                   <div>
                     <div className="text-xs text-cream-muted">
-                      WhatsApp Admin Penerbit
+                      WhatsApp Pemesanan Resmi
                     </div>
                     <div className="font-mono text-sm font-semibold text-cream">
                       {SITE_CONFIG.whatsappDisplay}
                     </div>
                   </div>
                 </div>
-                <ArrowUpRight size={18} weight="bold" className="text-mustard" />
+                <ArrowUpRight size={18} weight="bold" className="text-gold" />
               </a>
 
-              <div className="flex items-center gap-3 px-2 text-ink-muted">
-                <EnvelopeSimple size={18} weight="bold" className="text-coral" />
-                <span>{SITE_CONFIG.email}</span>
-              </div>
-              <div className="flex items-center gap-3 px-2 text-ink-muted">
-                <InstagramLogo size={18} weight="bold" className="text-teal" />
-                <span>{SITE_CONFIG.instagram}</span>
-              </div>
-              <div className="flex items-center gap-3 px-2 text-ink-muted">
-                <MapPin size={18} weight="bold" className="text-coral" />
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between rounded-xl border-2 border-ink/20 bg-cream px-4 py-3 text-ink hover:border-ink transition-colors"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <InstagramLogo
+                    size={18}
+                    weight="bold"
+                    className="text-crimson"
+                  />
+                  <span>Instagram: {SITE_CONFIG.instagramHandle}</span>
+                </span>
+                <ArrowUpRight size={15} weight="bold" className="text-crimson" />
+              </a>
+
+              <a
+                href={SITE_CONFIG.facebookUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between rounded-xl border-2 border-ink/20 bg-cream px-4 py-3 text-ink hover:border-ink transition-colors"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <FacebookLogo
+                    size={18}
+                    weight="bold"
+                    className="text-red-deep"
+                  />
+                  <span>Facebook: {SITE_CONFIG.facebookName}</span>
+                </span>
+                <ArrowUpRight size={15} weight="bold" className="text-red-deep" />
+              </a>
+
+              <div className="flex items-start gap-3 px-2 pt-1 text-ink-muted">
+                <MapPin
+                  size={18}
+                  weight="bold"
+                  className="mt-0.5 shrink-0 text-crimson"
+                />
                 <span>{SITE_CONFIG.location}</span>
               </div>
             </div>
@@ -162,7 +192,7 @@ export function ContactPageClient() {
 
           {/* Right Interactive Form on Cream Riso Card */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-3xl border-2 border-ink bg-cream p-7 text-ink sm:p-11 shadow-[8px_8px_0_#13625C]">
+            <div className="relative rounded-3xl border-2 border-ink bg-cream p-7 text-ink sm:p-11 shadow-[8px_8px_0_#C8282B]">
               <CropMarks tone="dark" />
 
               <h2 className="font-editorial font-bold text-3xl text-ink sm:text-4xl">
@@ -170,12 +200,13 @@ export function ContactPageClient() {
               </h2>
               <p className="mt-2 text-sm text-ink-muted">
                 Pilih keperluan di bawah ini—pesan akan langsung tersusun rapi
-                dan siap dikirim melalui WhatsApp.
+                dan siap dikirim ke WhatsApp{" "}
+                <strong>{SITE_CONFIG.whatsappDisplay}</strong>.
               </p>
 
               {submittedUrl ? (
-                <div className="mt-8 rounded-2xl border-2 border-ink bg-mustard-soft/65 p-6 space-y-4 shadow-[4px_4px_0_#1D2B29]">
-                  <div className="flex items-center gap-3 text-teal-deep">
+                <div className="mt-8 rounded-2xl border-2 border-ink bg-gold-soft/75 p-6 space-y-4 shadow-[4px_4px_0_#1E1415]">
+                  <div className="flex items-center gap-3 text-red-deep">
                     <CheckCircle size={26} weight="fill" />
                     <span className="font-editorial font-bold text-2xl text-ink">
                       Pesan Siap Dikirim
@@ -191,15 +222,19 @@ export function ContactPageClient() {
                       href={submittedUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-coral px-6 py-3.5 text-sm font-semibold text-cream shadow-[3px_3px_0_#1D2B29] hover:bg-coral-deep"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-crimson px-6 py-3.5 text-sm font-semibold text-cream shadow-[3px_3px_0_#1E1415] hover:bg-coral-deep"
                     >
-                      <WhatsappLogo size={18} weight="fill" className="text-mustard" />
+                      <WhatsappLogo
+                        size={18}
+                        weight="fill"
+                        className="text-gold"
+                      />
                       <span>Buka WhatsApp Sekarang</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => setSubmittedUrl(null)}
-                      className="rounded-full border-2 border-ink/30 bg-cream px-5 py-3.5 text-xs font-semibold text-ink hover:border-ink"
+                      className="rounded-full border-2 border-ink/30 bg-cream px-5 py-3.5 text-xs font-semibold text-ink hover:border-ink cursor-pointer"
                     >
                       Ubah Pesan
                     </button>
@@ -211,7 +246,6 @@ export function ContactPageClient() {
                   className="mt-7 space-y-5"
                   noValidate
                 >
-                  {/* Topic Selector Pills */}
                   <div className="space-y-2">
                     <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                       Topik Keperluan
@@ -226,7 +260,7 @@ export function ContactPageClient() {
                             onClick={() => setTopic(item)}
                             className={`rounded-full border-2 px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                               active
-                                ? "border-ink bg-teal text-cream shadow-[2px_2px_0_#1D2B29]"
+                                ? "border-ink bg-crimson text-cream shadow-[2px_2px_0_#1E1415]"
                                 : "border-ink/25 bg-paper text-ink hover:border-ink"
                             }`}
                           >
@@ -251,7 +285,7 @@ export function ContactPageClient() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Nama Anda"
-                        className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none"
+                        className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                       />
                     </div>
 
@@ -260,15 +294,15 @@ export function ContactPageClient() {
                         htmlFor="ct-inst"
                         className="block text-xs font-semibold uppercase tracking-wider text-ink-muted"
                       >
-                        Pesantren / Instansi (Opsional)
+                        Sekolah / TPA / Rumah Tahfizh (Opsional)
                       </label>
                       <input
                         id="ct-inst"
                         type="text"
                         value={institution}
                         onChange={(e) => setInstitution(e.target.value)}
-                        placeholder="Contoh: Rumah Qur'an Al-Fajr"
-                        className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none"
+                        placeholder="Contoh: Rumah Tahfizh Al-Fajr"
+                        className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                       />
                     </div>
                   </div>
@@ -285,8 +319,8 @@ export function ContactPageClient() {
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tuliskan jumlah pesanan grosir, rencana jadwal kajian, atau pertanyaan Anda..."
-                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-teal focus:outline-none resize-none"
+                      placeholder="Tuliskan jumlah pesanan buku, rencana jadwal training, atau pertanyaan Anda..."
+                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none resize-none"
                     />
                   </div>
 
@@ -294,8 +328,16 @@ export function ContactPageClient() {
                     <p className="text-xs font-medium text-coral-deep">{error}</p>
                   )}
 
-                  <MagneticButton type="submit" variant="coral" className="w-full">
-                    <WhatsappLogo size={18} weight="fill" className="text-mustard" />
+                  <MagneticButton
+                    type="submit"
+                    variant="crimson"
+                    className="w-full"
+                  >
+                    <WhatsappLogo
+                      size={18}
+                      weight="fill"
+                      className="text-gold"
+                    />
                     <span>Susun &amp; Kirim Pesan ke WhatsApp</span>
                   </MagneticButton>
                 </form>

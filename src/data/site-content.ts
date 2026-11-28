@@ -10,9 +10,12 @@ export interface BookItem {
   format: string;
   price: number;
   originalPrice: number;
+  supportsTrainingBundle: boolean;
+  onlineBundlePrice?: number;
+  offlineBundlePrice?: number;
   rating: number;
   reviewCount: number;
-  coverTone: "teal" | "coral" | "mustard" | "cream";
+  coverTone: "crimson" | "maroon" | "cream" | "charcoal";
   accentHex: string;
   spineLabel: string;
   tagline: string;
@@ -23,14 +26,38 @@ export interface BookItem {
     author: string;
   };
   badge?: string;
+  frontImage?: string;
+  backImage?: string;
+  spineImage?: string;
+  imageFit?: "cover" | "contain";
 }
 
-export interface MethodPillar {
+export interface BookVariant {
   id: string;
-  side: "left" | "right";
+  label: string;
+  shortLabel: string;
+  price: number;
+  frontImage: string;
+  backImage: string;
+}
+
+export interface StandaloneSeries {
+  id: string;
   title: string;
+  subtitle: string;
+  category: string;
   description: string;
-  detail: string;
+  format: string;
+  variants: BookVariant[];
+}
+
+export interface AdditionalWork {
+  id: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  priceNote: string;
+  price?: number;
 }
 
 export interface ChapterPreview {
@@ -42,18 +69,6 @@ export interface ChapterPreview {
   excerptHeading: string;
   excerptParagraphs: string[];
   keyTakeaway: string;
-}
-
-export interface PricingTier {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: number;
-  originalPrice: number;
-  quantityLabel: string;
-  recommended?: boolean;
-  perks: string[];
-  ctaLabel: string;
 }
 
 export interface TestimonialItem {
@@ -74,420 +89,622 @@ export interface AuthorMilestone {
 }
 
 export const SITE_CONFIG = {
-  brandName: "USTADZ IMAT",
-  brandMonogram: "UI",
-  siteUrl: "https://ustadzimat-tahfidz.vercel.app",
-  publisherName: "Pustaka Tadabbur Nusantara",
-  whatsappNumber: "6281234567890", // Ganti dengan nomor WA admin/penulis asli saat produksi
-  whatsappDisplay: "+62 812-3456-7890",
-  email: "salam@pustakatahfidz-demo.id",
-  location: "Bandung, Jawa Barat — Indonesia",
-  instagram: "@ustadzimat.tahfidz",
-  youtube: "Kajian Tahfidz Ustadz Imat",
+  brandName: "IMAT ACADEMY",
+  brandSubline: "Ayat Learning",
+  brandMonogram: "IA",
+  siteUrl: "https://imatacademy-ayatlearning.vercel.app",
+  publisherName: "IMAT Academy · Pustaka Kun 'Aaliman & MKM",
+  whatsappNumber: "6282211100438",
+  whatsappDisplay: "0822-1110-0438",
+  // Ganti dengan link invite resmi Grup WhatsApp Peserta Pelatihan dari admin pelatihan
+  trainingWhatsappGroupUrl:
+    "https://chat.whatsapp.com/IMATAyatLearningDemoGroup",
+  email: "salam@imatacademy.id",
+  location: "Jl. Pos Giro III No. 15, Kel. Serpong, Kota Tangerang Selatan",
+  instagramHandle: "@imatruhimat_official",
+  instagramUrl: "https://www.instagram.com/imatruhimat_official/",
+  facebookName: "Imat Abuwafa",
+  facebookUrl: "https://web.facebook.com/imat.abuwafa",
   analytics: {
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID ?? "",
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
   },
-  isDemoMode: true,
+  isDemoMode: false,
 } as const;
 
-export const FEATURED_BOOK: BookItem = {
-  id: "jejak-ayat-3-jangkar",
-  slug: "jejak-ayat-metode-3-jangkar",
-  title: "Jejak Ayat",
-  subtitle: "Metode 3-Jangkar Menghafal Al-Qur'an Tanpa Beban",
-  seriesTag: "Karya Utama · Edisi Hardcover",
-  edition: "Cetakan IV · 2026",
-  isbn: "978-623-8412-09-4",
-  pages: 268,
-  format: "Hardcover Linen · 15 × 23 cm · Kertas Bookpaper 72gsm",
-  price: 139000,
-  originalPrice: 185000,
-  rating: 4.9,
-  reviewCount: 418,
-  coverTone: "teal",
-  accentHex: "#D6A55B",
-  spineLabel: "JEJAK AYAT — USTADZ IMAT",
-  tagline:
-    "Panduan memetakan ayat dan merawat hafalan secara tenang—cukup 20 menit sehari.",
-  shortDescription:
-    "Dirangkum dari 14 tahun membimbing santri hingga pekerja penuh waktu agar hafalan menetap lebih lama.",
-  backSynopsis:
-    "Banyak penghafal berhenti di tengah jalan bukan karena lemah ingatan, melainkan karena tidak memiliki peta untuk menambatkan ayat-ayat yang baru dihafal. Dalam Jejak Ayat, Ustadz Imat merangkum Metode 3-Jangkar: Jangkar Visual halaman, Jangkar Makna kata kunci, dan Jangkar Ritme muroja'ah harian.",
-  backQuote: {
-    text: "Buku tahfidz yang akhirnya berbicara dengan bahasa manusia modern tanpa kehilangan adab dan kedalaman sanad.",
-    author: "KH. M. Luthfi Hakim, Pengasuh Ma'had Tahfidz Darul Ilmi",
+export const FLAGSHIP_BOOKS: BookItem[] = [
+  {
+    id: "metode-ayat-juz-30",
+    slug: "buku-tahfizh-metode-ayat-juz-30",
+    title: "Buku Tahfizh Metode Ayat",
+    subtitle: "Juz 30 · Hafal Ayatnya, Faham Artinya",
+    seriesTag: "Buku Utama 01 · Juz 30",
+    edition: "Edisi Resmi · Metode Ayat",
+    isbn: "978-602-74490-0-8",
+    pages: 210,
+    format: "Hardcover · Terjemah Perkata & Mutaba'ah",
+    price: 60000,
+    originalPrice: 75000,
+    supportsTrainingBundle: true,
+    onlineBundlePrice: 120000,
+    offlineBundlePrice: 150000,
+    rating: 4.9,
+    reviewCount: 418,
+    coverTone: "crimson",
+    accentHex: "#F2B63D",
+    spineLabel: "BUKU TAHFIZH METODE AYAT JUZ 30 — IMAT RUHIMAT",
+    tagline:
+      "Dilengkapi Terjemah Perkata, Tajwid Praktis, Mutaba'ah, Dzikir Pagi Petang, dan Dzikir Setelah Sholat Fardhu.",
+    shortDescription:
+      "Panduan menghafal Al-Qur'an Juz 30 secara sistematis dengan kriteria guru, kriteria siswa, dan penilaian hafalan per ayat.",
+    backSynopsis:
+      "Buku ini disusun untuk memudahkan pemula maupun lanjutan dalam menghafal Al-Qur'an sekaligus memahami artinya—dilengkapi kolom penilaian di setiap ayatnya agar guru dan orang tua mudah mengevaluasi hafalan.",
+    backQuote: {
+      text: "Buku ini dilengkapi dengan kolom penilaian di setiap ayatnya agar lebih mudah bagi guru dalam menilai bacaan anak.",
+      author: "Ust. Abdullah Anwar, Lc.",
+    },
+    badge: "Juz 30",
+    frontImage: "/images/cover-juz30-front.jpg",
+    spineImage: "/images/cover-juz30-spine.jpg",
+    backImage: "/images/cover-juz30-back.jpg",
+    imageFit: "cover",
   },
-  badge: "Terlaris 2026",
+  {
+    id: "metode-ayat-juz-29",
+    slug: "buku-tahfizh-metode-ayat-juz-29",
+    title: "Buku Tahfizh Metode Ayat",
+    subtitle: "Juz 29 · Cara Mudah Belajar Menghafal Al-Qur'an",
+    seriesTag: "Buku Utama 02 · Juz 29",
+    edition: "Edisi Resmi · Metode Ayat",
+    isbn: "978-602-74490-1-5",
+    pages: 224,
+    format: "Hardcover · Terjemah Perkata & Mutaba'ah",
+    price: 60000,
+    originalPrice: 75000,
+    supportsTrainingBundle: true,
+    onlineBundlePrice: 120000,
+    offlineBundlePrice: 150000,
+    rating: 4.9,
+    reviewCount: 274,
+    coverTone: "maroon",
+    accentHex: "#F2B63D",
+    spineLabel: "BUKU TAHFIZH METODE AYAT JUZ 29 — IMAT RUHIMAT",
+    tagline:
+      "Seri lanjutan Metode Ayat untuk Juz 29 dengan sistem penilaian ayat per ayat, terjemah perkata, dan lembar mutaba'ah.",
+    shortDescription:
+      "Memudahkan santri, sekolah Islam, TPA, dan Rumah Tahfizh melanjutkan hafalan Juz 29 dengan standar metode yang sama.",
+    backSynopsis:
+      "Melanjutkan keberhasilan Juz 30, seri Juz 29 ini menjaga konsistensi hafalan per ayat, pemahaman arti perkata, serta evaluasi muroja'ah terukur.",
+    backQuote: {
+      text: "Sangat memudahkan para pelajar untuk menghafal Al-Qur'an dan mengontrol bacaannya dengan baik dan benar.",
+      author: "Ustadz Abu Ya'la Kurnaedi, Lc.",
+    },
+    badge: "Juz 29",
+  },
+];
+
+export const FEATURED_BOOK: BookItem = FLAGSHIP_BOOKS[0];
+
+export const FLAGSHIP_DUO_BUNDLE = {
+  id: "metode-ayat-duo",
+  name: "Paket Lengkap 2 Buku (Juz 30 + Juz 29)",
+  subtitle: "Buku Tahfizh Metode Ayat Juz 30 & Juz 29",
+  bookOnlyPrice: 120000,
+  onlineBundlePrice: 180000,
+  offlineBundlePrice: 210000,
+  quantityLabel: "2 Eks. Buku Tahfizh Metode Ayat",
 };
 
+export const BOOK_ADVANTAGES = [
+  {
+    number: "01",
+    title: "Kriteria Guru & Kriteria Siswa",
+    description:
+      "Dilengkapi kriteria guru yang ideal serta kriteria siswa yang siap dan mampu menghafal Al-Qur'an.",
+  },
+  {
+    number: "02",
+    title: "Petunjuk Penggunaan & Metode Mengajar",
+    description:
+      "Panduan praktis penggunaan buku dan metode mengajar sistematis—mudah diterapkan di sekolah, TPA, Rumah Tahfizh, maupun privat.",
+  },
+  {
+    number: "03",
+    title: "Kriteria Penilaian Terukur",
+    description:
+      "Tersedia kriteria penilaian hafalan secara objektif dan terukur per ayat (tafshil ayat per ayat).",
+  },
+];
+
+export const TARGET_AUDIENCE = [
+  "Sekolah Islam",
+  "TPA & TPQ",
+  "Rumah Tahfizh",
+  "Guru Privat",
+];
+
+export const TRAINING_TIERS = [
+  {
+    id: "book-only",
+    badge: "Opsi 01 · Mandiri",
+    title: "Buku Tahfizh Metode Ayat",
+    subtitle: "Beli buku fisik saja untuk dipelajari secara mandiri.",
+    price: 60000,
+    perks: [
+      "1 Eksemplar Buku Tahfizh Metode Ayat (Juz 30 atau Juz 29)",
+      "Terjemah Perkata, Tajwid Praktis, & Lembar Mutaba'ah",
+      "Dzikir Pagi Petang & Dzikir Setelah Sholat Fardhu",
+      "Konfirmasi pengiriman langsung ke WhatsApp Admin",
+    ],
+    ctaLabel: "Beli Buku Saja",
+    mode: "book-only" as const,
+  },
+  {
+    id: "training-online",
+    badge: "Opsi 02 · Terfavorit · Grup WA",
+    title: "Buku + Training Online",
+    subtitle: "Buku fisik + pelatihan online interaktif memahami Metode Ayat.",
+    price: 120000,
+    recommended: true,
+    perks: [
+      "1 Eksemplar Buku Tahfizh Metode Ayat",
+      "Sesi Training Online bedah modul & teknik mengajar",
+      "Masuk Grup WhatsApp Peserta untuk koordinasi jadwal",
+      "Bimbingan praktik & evaluasi bersama tim IMAT Academy",
+    ],
+    ctaLabel: "Ambil Training Online",
+    mode: "training-online" as const,
+  },
+  {
+    id: "training-offline",
+    badge: "Opsi 03 · Tatap Muka · Grup WA",
+    title: "Buku + Training Offline",
+    subtitle: "Buku fisik + pelatihan tatap muka langsung bersama pembimbing.",
+    price: 150000,
+    perks: [
+      "1 Eksemplar Buku Tahfizh Metode Ayat",
+      "Sesi Training Offline praktik langsung & simulasi mengajar",
+      "Masuk Grup WhatsApp Peserta untuk info lokasi & jadwal",
+      "Cocok untuk guru tahfizh, pengajar TPA, dan Rumah Tahfizh",
+    ],
+    ctaLabel: "Ambil Training Offline",
+    mode: "training-offline" as const,
+  },
+];
+
+export const STANDALONE_SERIES: StandaloneSeries[] = [
+  {
+    id: "andai-ini-ramadhan-terakhirku",
+    title: "Andai Ini Ramadhan Terakhirku",
+    subtitle: "Bidang Motivasi & Spiritualitas",
+    category: "Motivasi & Spiritualitas",
+    description:
+      "Refleksi mendalam untuk menyalakan kesungguhan ibadah dan memaknai setiap detik Ramadhan seolah menjadi kesempatan terakhir kita.",
+    format: "Softcover · Penerbit Pustaka Kun 'Aaliman",
+    variants: [
+      {
+        id: "airtk-reguler",
+        label: "Edisi Reguler",
+        shortLabel: "Edisi Reguler",
+        price: 35000,
+        frontImage: "/images/airtk%20-%20depan.jpeg",
+        backImage: "/images/airtk%20-%20belakang.jpeg",
+      },
+    ],
+  },
+  {
+    id: "adab-akhlak-smp",
+    title: "Buku Adab & Akhlak",
+    subtitle: "Untuk SMP / MTs Kelas 7, 8 & 9",
+    category: "Pendidikan Akhlak SMP/MTs",
+    description:
+      "Kurikulum terstruktur pembinaan adab dan akhlak remaja muslim untuk jenjang SMP/MTs (Mustawa Awal, Tsani, dan Tsalis).",
+    format: "Softcover · Penerbit Pustaka Kun 'Aaliman",
+    variants: [
+      {
+        id: "akhlak-7",
+        label: "Kelas 7 (Mustawa Awal)",
+        shortLabel: "Kelas 7",
+        price: 42000,
+        frontImage: "/images/akhlak%207%20-%20depan.jpeg",
+        backImage: "/images/akhlak%207%20-%20belakang.jpeg",
+      },
+      {
+        id: "akhlak-8",
+        label: "Kelas 8 (Mustawa Tsani)",
+        shortLabel: "Kelas 8",
+        price: 45000,
+        frontImage: "/images/akhlak%208%20-%20depan.jpeg",
+        backImage: "/images/akhlak%208%20-%20belakang.jpeg",
+      },
+      {
+        id: "akhlak-9",
+        label: "Kelas 9 (Mustawa Tsalis)",
+        shortLabel: "Kelas 9",
+        price: 45000,
+        frontImage: "/images/akhlak%209%20-%20depan.jpeg",
+        backImage: "/images/akhlak%209%20-%20belakang.jpeg",
+      },
+    ],
+  },
+  {
+    id: "aqidah-sd-mi",
+    title: "Buku Aqidah Islami",
+    subtitle: "Untuk SD / MI Kelas 1 s.d. 6",
+    category: "Pendidikan Aqidah SD/MI",
+    description:
+      "Panduan tauhid dan aqidah shahihah berjenjang untuk anak usia Sekolah Dasar & Madrasah Ibtidaiyah dari Kelas 1 hingga Kelas 6.",
+    format: "Softcover · Penerbit Pustaka Kun 'Aaliman",
+    variants: [
+      {
+        id: "aqidah-1",
+        label: "Kelas 1 SD/MI",
+        shortLabel: "Kls 1",
+        price: 33000,
+        frontImage: "/images/aqidah%20kls%201%20-%20depan.jpeg",
+        backImage: "/images/aqidah%20kls%201%20-%20belakang.jpeg",
+      },
+      {
+        id: "aqidah-2",
+        label: "Kelas 2 SD/MI",
+        shortLabel: "Kls 2",
+        price: 33000,
+        frontImage: "/images/aqidah%20kls%202%20-%20depan.jpeg",
+        backImage: "/images/aqidah%20kls%202%20-%20belakang.jpeg",
+      },
+      {
+        id: "aqidah-3",
+        label: "Kelas 3 SD/MI",
+        shortLabel: "Kls 3",
+        price: 35000,
+        frontImage: "/images/aqidah%20kls%203%20-%20depan.jpeg",
+        backImage: "/images/aqidah%20kls%203%20-%20belakang.jpeg",
+      },
+      {
+        id: "aqidah-4",
+        label: "Kelas 4 SD/MI",
+        shortLabel: "Kls 4",
+        price: 40000,
+        frontImage: "/images/aqidah%20kls%204%20-%20depan.jpeg",
+        backImage: "/images/aqidah%20kls%204%20-%20belakang.jpeg",
+      },
+      {
+        id: "aqidah-5",
+        label: "Kelas 5 SD/MI",
+        shortLabel: "Kls 5",
+        price: 40000,
+        frontImage: "/images/aqidah%20kls%205%20-%20depan.jpeg",
+        backImage: "/images/aqidah%20kls%205%20-%20belakang.jpeg",
+      },
+      {
+        id: "aqidah-6",
+        label: "Kelas 6 SD/MI",
+        shortLabel: "Kls 6",
+        price: 41000,
+        frontImage: "/images/aqidah%20kls%206%20-%20depan.jpeg",
+        backImage: "/images/aqidah%20kls%206%20-%20belakang.jpeg",
+      },
+    ],
+  },
+];
+
+export const ADDITIONAL_WORKS: AdditionalWork[] = [
+  {
+    id: "fikih-wudhu-nabi",
+    category: "Pendidikan Ibadah",
+    title: "Fikih Praktis Wudhu Nabi",
+    subtitle: "Kaifiyat & Bacaannya Menurut Al-Qur'an & As-Sunnah",
+    priceNote: "Rp33.000",
+    price: 33000,
+  },
+  {
+    id: "akhlak-sd-mi",
+    category: "Pendidikan Akhlak SD/MI",
+    title: "Buku Akhlak Islami untuk SD Kelas 1–6",
+    subtitle:
+      "Kls 1 (Rp45rb) · Kls 2–3 (Rp60rb) · Kls 4 (Rp70rb) · Kls 5 (Rp80rb) · Kls 6 (Rp105rb)",
+    priceNote: "Mulai Rp45.000",
+    price: 45000,
+  },
+  {
+    id: "doa-harian-shalat",
+    category: "Pendidikan Ibadah",
+    title: "Buku Doa Harian dan Bacaan Shalat",
+    subtitle: "Tuntunan doa sehari-hari & bacaan shalat sesuai tuntunan sunnah",
+    priceNote: "Hubungi Admin",
+  },
+];
+
+// Compact summary list used in Author Bibliography
 export const OTHER_BOOKS: BookItem[] = [
   {
-    id: "jurnal-mutabaah-90-hari",
-    slug: "jurnal-mutabaah-90-hari",
-    title: "Jurnal Mutaba'ah 90 Hari",
-    subtitle: "Buku Kerja Harian Pendamping Metode 3-Jangkar",
-    seriesTag: "Seri Pendamping",
-    edition: "Cetakan II · 2026",
-    isbn: "978-623-8412-14-8",
-    pages: 192,
-    format: "Softcover Lay-Flat · 14 × 21 cm · Kertas Ivory 90gsm",
-    price: 79000,
-    originalPrice: 98000,
-    rating: 4.8,
-    reviewCount: 164,
-    coverTone: "mustard",
-    accentHex: "#D6A55B",
-    spineLabel: "JURNAL MUTABA'AH — USTADZ IMAT",
+    id: "andai-ini-ramadhan-terakhirku",
+    slug: "andai-ini-ramadhan-terakhirku",
+    title: "Andai Ini Ramadhan Terakhirku",
+    subtitle: "Bidang Motivasi & Spiritualitas",
+    seriesTag: "Motivasi & Spiritualitas",
+    edition: "Pustaka Kun 'Aaliman",
+    isbn: "-",
+    pages: 160,
+    format: "Softcover",
+    price: 35000,
+    originalPrice: 45000,
+    supportsTrainingBundle: false,
+    rating: 4.9,
+    reviewCount: 120,
+    coverTone: "charcoal",
+    accentHex: "#F2B63D",
+    spineLabel: "ANDAI INI RAMADHAN TERAKHIRKU",
     tagline:
-      "Lembar pencatatan target ziadah, peta kekuatan hafalan per ruku', dan evaluasi pekanan yang tenang.",
+      "Refleksi ibadah untuk menyambut dan mengisi Ramadhan dengan kesungguhan terbaik.",
     shortDescription:
-      "Dirancang dengan jilid lay-flat agar terbuka rata di samping mushaf saat setoran maupun muroja'ah mandiri.",
+      "Karya bidang motivasi dan spiritualitas karya Ust. Imat Ruhimat, M.M.",
     backSynopsis:
-      "Hafalan yang tidak dicatat mudah menguap. Jurnal ini membantu Anda memetakan ayat-ayat mutasyabihat dan menjaga ritme 90 hari pertama hingga menjadi kebiasaan.",
+      "Mengajak setiap muslim mempersiapkan diri sebaik-baiknya sebelum Ramadhan berlalu.",
     backQuote: {
-      text: "Sederhana, tidak membuat terintimidasi, dan langsung terasa manfaatnya sejak pekan pertama.",
-      author: "dr. Nadia Rahmawati, Pembaca Bandung",
+      text: "Menggugah hati agar tidak menyia-nyiakan bulan penuh ampunan.",
+      author: "Pembaca IMAT Academy",
     },
+    frontImage: "/images/airtk%20-%20depan.jpeg",
+    backImage: "/images/airtk%20-%20belakang.jpeg",
+    imageFit: "contain",
   },
   {
-    id: "seni-murojaah-sibuk",
-    slug: "seni-murojaah-di-tengah-kesibukan",
-    title: "Seni Muroja'ah",
-    subtitle: "Merawat Hafalan di Tengah Jadwal Kerja & Keluarga",
-    seriesTag: "Seri Praktis",
-    edition: "Cetakan III · 2025",
-    isbn: "978-623-8412-03-2",
-    pages: 214,
-    format: "Hardcover Matte · 14 × 21 cm · Bookpaper",
-    price: 115000,
-    originalPrice: 145000,
+    id: "adab-akhlak-smp-7",
+    slug: "buku-adab-akhlak-smp",
+    title: "Buku Adab & Akhlak SMP/MTs",
+    subtitle: "Tersedia untuk Kelas 7, 8 & 9",
+    seriesTag: "Pendidikan Akhlak · Kls 7–9",
+    edition: "Pustaka Kun 'Aaliman",
+    isbn: "-",
+    pages: 140,
+    format: "Softcover · Kurikulum SMP/MTs",
+    price: 42000,
+    originalPrice: 50000,
+    supportsTrainingBundle: false,
     rating: 4.9,
-    reviewCount: 237,
-    coverTone: "coral",
-    accentHex: "#E2B572",
-    spineLabel: "SENI MUROJA'AH — USTADZ IMAT",
-    tagline:
-      "Strategi 3 blok waktu mikro—subuh, perjalanan, dan menjelang tidur—untuk menjaga hafalan tetap mutqin.",
-    shortDescription:
-      "Ditulis khusus bagi alumni pesantren, orang tua, dan profesional yang ingin menyalakan kembali hafalan lama.",
-    backSynopsis:
-      "Menghafal itu satu bab; menjaga hafalan seumur hidup adalah seni tersendiri. Buku ini membedah sistem rotasi juz realistis tanpa harus mengorbankan amanah harian.",
-    backQuote: {
-      text: "Menjawab keresahan terbesar para alumni tahfidz yang kini bekerja penuh waktu.",
-      author: "H. Ridwan Fauzi, Ketua Komunitas Tahfidz Pekerja",
-    },
-  },
-  {
-    id: "peta-mutasyabihat-juz-30-29",
-    slug: "peta-mutasyabihat-juz-amma-tabarak",
-    title: "Peta Mutasyabihat",
-    subtitle: "Kunci Membedakan Ayat Serupa di Juz 29 & 30",
-    seriesTag: "Seri Referensi",
-    edition: "Cetakan I · 2026",
-    isbn: "978-623-8412-21-6",
-    pages: 176,
-    format: "Hardcover Linen · 15 × 23 cm · Dua Warna",
-    price: 109000,
-    originalPrice: 135000,
-    rating: 4.9,
-    reviewCount: 92,
+    reviewCount: 96,
     coverTone: "cream",
-    accentHex: "#D6A55B",
-    spineLabel: "PETA MUTASYABIHAT — USTADZ IMAT",
+    accentHex: "#C8282B",
+    spineLabel: "BUKU ADAB & AKHLAK SMP/MTs",
     tagline:
-      "Bagan perbandingan visual ayat-ayat mirip agar tidak lagi tertukar saat menjadi imam maupun setoran.",
+      "Buku pegangan pendidikan adab dan akhlak berjenjang untuk pelajar SMP/MTs kelas 7–9.",
     shortDescription:
-      "Dilengkapi diagram pembanding dua warna dan jembatan ingatan yang langsung mudah dipraktikkan.",
+      "Disusun sistematis sesuai tingkatan Mustawa Awal, Tsani, dan Tsalis.",
     backSynopsis:
-      "Kesalahan paling sering saat membaca hafalan terjadi di persimpangan ayat serupa. Peta ini memvisualisasikan letak perbedaannya secara jernih.",
+      "Membentuk karakter Islami pelajar remaja berdasarkan Al-Qur'an dan As-Sunnah.",
     backQuote: {
-      text: "Referensi wajib di rak setiap halaqah tahfidz pemula hingga lanjutan.",
-      author: "Ustadzah Siti Maryam, Pembina Rumah Qur'an Al-Fajr",
+      text: "Sangat membantu guru dan orang tua membina adab siswa SMP.",
+      author: "Pengajar Mitra IMAT Academy",
     },
-  },
-];
-
-export const HERO_ENDORSEMENTS = [
-  {
-    quote:
-      "Sistematis, tenang, dan langsung bisa dipraktikkan oleh siapa pun—baik santri muda maupun orang tua yang baru mulai di usia 40-an.",
-    author: "KH. M. Luthfi Hakim",
-    role: "Pengasuh Ma'had Tahfidz Darul Ilmi",
+    frontImage: "/images/akhlak%207%20-%20depan.jpeg",
+    backImage: "/images/akhlak%207%20-%20belakang.jpeg",
+    imageFit: "contain",
   },
   {
-    quote:
-      "Untuk pertama kalinya saya melihat metode tahfidz disusun dengan kejelasan visual dan struktur kognitif seindah buku editorial.",
-    author: "Dr. Ahmad Syafi'i, Lc.",
-    role: "Peneliti Pendidikan Qur'ani, UIN",
-  },
-];
-
-export const METHOD_PILLARS: MethodPillar[] = [
-  {
-    id: "jangkar-visual",
-    side: "left",
-    title: "Jangkar Peta Halaman",
-    description:
-      "Membagi satu halaman mushaf menjadi tiga zona visual agar letak ayat terekam kuat.",
-    detail: "Bab 02",
-  },
-  {
-    id: "jangkar-makna",
-    side: "left",
-    title: "Kunci Kata & Alur Kisah",
-    description:
-      "Merangkai setiap ruku' lewat 3–5 kata kunci agar sambungan antar-ayat mengalir alami.",
-    detail: "Bab 03",
-  },
-  {
-    id: "jangkar-ritme",
-    side: "left",
-    title: "Ritme 20 Menit Harian",
-    description:
-      "Tiga sesi mikro harian yang konsisten dan ramah bagi jadwal kerja maupun keluarga.",
-    detail: "Bab 04",
-  },
-  {
-    id: "anti-tertukar",
-    side: "right",
-    title: "Peta Ayat Mutasyabihat",
-    description:
-      "Tanda pembeda visual pada ayat-ayat serupa supaya tidak tertukar saat shalat.",
-    detail: "Bab 05",
-  },
-  {
-    id: "rotasi-murojaah",
-    side: "right",
-    title: "Rotasi Muroja'ah 7-3-1",
-    description:
-      "Jadwal ulang hari ke-1, ke-3, dan ke-7 untuk mengunci hafalan ke memori permanen.",
-    detail: "Bab 06",
-  },
-  {
-    id: "pendamping-keluarga",
-    side: "right",
-    title: "Panduan Halaqah Rumah",
-    description:
-      "Format setoran ringan bersama pasangan, anak, atau teman halaqah di rumah.",
-    detail: "Bab 07",
+    id: "aqidah-sd-1",
+    slug: "buku-aqidah-sd-mi",
+    title: "Buku Aqidah Islami SD/MI",
+    subtitle: "Tersedia Lengkap Kelas 1 s.d. 6",
+    seriesTag: "Pendidikan Aqidah · Kls 1–6",
+    edition: "Pustaka Kun 'Aaliman",
+    isbn: "-",
+    pages: 120,
+    format: "Softcover · Kurikulum SD/MI",
+    price: 33000,
+    originalPrice: 40000,
+    supportsTrainingBundle: false,
+    rating: 4.9,
+    reviewCount: 150,
+    coverTone: "crimson",
+    accentHex: "#F2B63D",
+    spineLabel: "BUKU AQIDAH SD/MI",
+    tagline:
+      "Materi pelajaran Aqidah Islam yang ringkas, jelas, dan bertahap untuk siswa SD/MI kelas 1–6.",
+    shortDescription:
+      "Menanamkan dasar-dasar tauhid sejak usia sekolah dasar.",
+    backSynopsis:
+      "Kurikulum aqidah terstruktur untuk sekolah Islam dan madrasah ibtidaiyah.",
+    backQuote: {
+      text: "Bahasa yang mudah dipahami anak-anak tanpa mengurangi kedalaman makna.",
+      author: "Kepala Sekolah Mitra",
+    },
+    frontImage: "/images/aqidah%20kls%201%20-%20depan.jpeg",
+    backImage: "/images/aqidah%20kls%201%20-%20belakang.jpeg",
+    imageFit: "contain",
   },
 ];
 
 export const CHAPTER_PREVIEWS: ChapterPreview[] = [
   {
     id: "bab-1",
-    number: "BAB 01",
-    title: "Mengapa Hafalan Mudah Lepas—dan Cara Memperbaikinya",
-    pages: "Hal. 15–40",
+    number: "BAGIAN 01",
+    title: "Kriteria Guru & Kriteria Siswa Tahfizh",
+    pages: "Panduan Awal",
     summary:
-      "Membedah tiga kekeliruan paling umum penghafal mandiri: menghafal tanpa peta makna, terlalu cepat menambah halaman baru, dan tidak punya jadwal ulang terukur.",
-    excerptHeading: "Hafalan Bukan Lomba Cepat, Melainkan Seni Menambatkan",
+      "Menetapkan kesiapan pengajar ideal serta tolok ukur kesiapan siswa sebelum memulai setoran hafalan.",
+    excerptHeading: "Membangun Kesiapan Guru dan Murid Sejak Hari Pertama",
     excerptParagraphs: [
-      "Di kelas tahfidz dewasa yang saya ampu selama empat belas tahun, kalimat yang paling sering terdengar bukanlah 'saya tidak sempat menghafal', melainkan 'Ustadz, baru pekan lalu lancar, hari ini seperti hilang sama sekali.'",
-      "Ketika ditelusuri, hampir semua kasus hafalan yang cepat menguap berawal dari pola yang sama: mulut mengulang cepat, tetapi pikiran tidak sedang membangun jangkar. Ibarat meletakkan buku di ruangan gelap tanpa rak—begitu kita mencarinya lagi, kita tidak tahu dari sudut mana harus mengambil.",
-      "Metode 3-Jangkar membalik kebiasaan itu. Sebelum satu ayat pun diulang sepuluh kali, kita meluangkan dua menit untuk memetakan tiga hal: di mana posisi blok ayatnya, apa kata kunci pergeseran maknanya, dan bagaimana ia tersambung ke ayat sesudahnya.",
+      "Keberhasilan kelas tahfizh tidak hanya ditentukan oleh banyaknya waktu duduk menghafal, melainkan oleh keselarasan antara kesiapan guru pembimbing dan kondisi murid yang dibimbingnya.",
+      "Dalam Buku Tahfizh Metode Ayat, bagian pembuka merinci kriteria guru yang ideal—mulai dari keteladanan adab, ketelitian bacaan tajwid, hingga kesabaran membimbing—bersanding dengan kriteria kesiapan siswa.",
+      "Dengan patokan yang jelas sejak awal, sekolah Islam, TPA, maupun Rumah Tahfizh dapat menempatkan setiap peserta sesuai kapasitasnya secara tenang dan terukur.",
     ],
     keyTakeaway:
-      "Dua menit memetakan sebelum menghafal menghemat hingga 60% waktu pengulangan ulang di pekan berikutnya.",
+      "Kejelasan kriteria guru dan siswa mencegah kejenuhan serta menjaga mutu bacaan sejak ayat pertama.",
   },
   {
     id: "bab-2",
-    number: "BAB 02",
-    title: "Teknik Jangkar Visual: Membaca Halaman Seperti Peta",
-    pages: "Hal. 41–78",
+    number: "BAGIAN 02",
+    title: "Petunjuk Penggunaan Buku & Metode Mengajar",
+    pages: "Inti Metode",
     summary:
-      "Langkah demi langkah membagi satu halaman mushaf standar 15 baris menjadi tiga zona ingatan sehingga mata dan pikiran bekerja bersama.",
-    excerptHeading: "Tiga Zona dalam Satu Lembar Mushaf",
+      "Langkah demi langkah menerapkan Metode Ayat: Hafal Ayatnya, Faham Artinya di kelas maupun privat.",
+    excerptHeading: "Hafal Ayatnya, Faham Artinya dengan Terjemah Perkata",
     excerptParagraphs: [
-      "Perhatikan satu halaman mushaf pojok. Tanpa sadar, otak manusia jauh lebih kuat mengingat lokasi spasial daripada deretan bunyi panjang. Itu sebabnya kita mudah mengingat letak sebuah kedai di tikungan jalan, meski lupa nama jalannya.",
-      "Bagilah satu halaman menjadi tiga zona sederhana: Zona Pembuka (baris 1–5), Zona Inti (baris 6–10), dan Zona Penutup (baris 11–15). Fokuslah hanya menuntaskan satu zona per sesi, lalu ikat ujung baris ke-5 dengan awal baris ke-6 sebagai 'jembatan sambung'.",
-      "Setelah tiga zona tersambung, pejamkan mata sejenak dan bayangkan posisi awal tiap zona di halaman. Latihan 45 detik ini mengubah hafalan suara menjadi hafalan berlapis.",
+      "Salah satu kekuatan utama Metode Ayat adalah menyatukan kelancaran lisan dengan pemahaman makna. Setiap ayat dilengkapi terjemah perkata dan panduan tajwid praktis agar penghafal tidak sekadar mengulang bunyi.",
+      "Petunjuk mengajarnya disusun praktis sehingga mudah diterapkan oleh guru sekolah, pengajar TPA, pembina Rumah Tahfizh, maupun guru privat di rumah.",
+      "Untuk memperdalam praktik mengajar ini, peserta juga dapat mengikuti Training Online maupun Training Offline resmi bersama tim IMAT Academy.",
     ],
     keyTakeaway:
-      "Gunakan selalu satu edisi mushaf yang sama agar memori lokasi spasial tidak terpecah.",
+      "Memahami arti perkata membuat sambungan antar-ayat jauh lebih mudah diingat dan dihayati.",
   },
   {
     id: "bab-3",
-    number: "BAB 03",
-    title: "Rotasi 7-3-1: Menjaga Hafalan di Tengah Kesibukan",
-    pages: "Hal. 199–232",
+    number: "BAGIAN 03",
+    title: "Kriteria Penilaian, Mutaba'ah & Dzikir Harian",
+    pages: "Evaluasi",
     summary:
-      "Skema pengulangan berbasis kurva lupa yang realistis bagi karyawan, ibu rumah tangga, dan mahasiswa agar hafalan lama tidak terbengkalai.",
-    excerptHeading: "Jangan Menambah Baru Sebelum Mengikat yang Kemarin",
+      "Kolom penilaian tafshil ayat per ayat untuk guru dan orang tua, plus dzikir pagi petang.",
+    excerptHeading: "Data Hafalan Terukur Ayat per Ayat, Bukan Sekadar Surat",
     excerptParagraphs: [
-      "Aturan emas di buku ini sederhana: jika hari ini waktu Anda sempit, korbankan target hafalan baru—jangan pernah korbankan muroja'ah tiga hari terakhir.",
-      "Dalam Rotasi 7-3-1, setiap halaman baru mendapat pengawalan ketat selama 7 hari: diulang 3 kali pada hari pertama (subuh, dzuhur, malam), 1 kali penuh di hari ketiga, dan disetorkan utuh bersama rangkaian pekan sebelumnya di hari ketujuh.",
-      "Dengan ritme 20 menit sehari yang terukur, Anda tidak lagi dihantui rasa bersalah setiap kali jadwal kerja sedang padat. Hafalan tumbuh pelan, tetapi menancap kuat.",
+      "Sebagaimana disampaikan para asatidz penguji kitab ini, keunggulan nyata Buku Metode Ayat adalah adanya data hafalan secara tafshil—ayat per ayat—bukan sekadar centang per surat.",
+      "Dengan kolom penilaian objektif dan lembar mutaba'ah di tiap bagiannya, guru dapat memantau kelancaran setiap anak secara presisi, dan wali murid pun dapat ikut mengevaluasi hafalan putra-putrinya di rumah.",
+      "Buku ini juga dilengkapi Dzikir Pagi Petang dan Dzikir Setelah Sholat Fardhu sebagai amalan harian penuntut ilmu.",
     ],
     keyTakeaway:
-      "Konsistensi 20 menit setiap hari mengalahkan maraton 3 jam yang hanya bertahan dua pekan.",
+      "Penilaian ayat per ayat memudahkan guru dan orang tua memantau perkembangan hafalan secara objektif.",
   },
 ];
 
-export const PRICING_TIERS: PricingTier[] = [
-  {
-    id: "edisi-personal",
-    name: "Edisi Personal",
-    subtitle: "Cocok untuk mulai menghafal mandiri di rumah",
-    price: 139000,
-    originalPrice: 185000,
-    quantityLabel: "1 Eks. Hardcover Jejak Ayat",
-    perks: [
-      "1 Buku Hardcover Jejak Ayat (268 hal., Bookpaper)",
-      "Pembatas buku peta Rotasi Muroja'ah 7-3-1",
-      "Akses PDF Lembar Ceklis Hafalan 30 Juz",
-      "Packing aman bubble wrap + box kardus penerbit",
-    ],
-    ctaLabel: "Pesan Edisi Personal",
-  },
-  {
-    id: "paket-bundling-tuntas",
-    name: "Paket Bundling Tuntas",
-    subtitle: "Paling banyak dipilih pembaca & halaqah keluarga",
-    price: 198000,
-    originalPrice: 283000,
-    quantityLabel: "Jejak Ayat + Jurnal Mutaba'ah 90 Hari",
-    recommended: true,
-    perks: [
-      "1 Buku Hardcover Jejak Ayat (Edisi Utama)",
-      "1 Buku Jurnal Mutaba'ah 90 Hari (Lay-Flat)",
-      "Tanda tangan & doa tertulis langsung dari penulis",
-      "Akses rekaman 3 video bedah Metode 3-Jangkar",
-      "Prioritas pengiriman + garansi ganti baru jika rusak",
-    ],
-    ctaLabel: "Ambil Paket Bundling",
-  },
-  {
-    id: "paket-lembaga-pesantren",
-    name: "Paket Halaqah & Lembaga",
-    subtitle: "Khusus rumah tahfidz, sekolah, dan komunitas",
-    price: 990000,
-    originalPrice: 1480000,
-    quantityLabel: "10 Eks. Jejak Ayat (Hemat Rp490.000)",
-    perks: [
-      "10 Eksemplar Hardcover Jejak Ayat",
-      "Gratis 2 Jurnal Mutaba'ah untuk pembimbing",
-      "Slide presentasi metode (PDF) untuk pengajar",
-      "Konsultasi penjadwalan bedah buku / seminar online",
-    ],
-    ctaLabel: "Pesan Paket Lembaga",
-  },
-];
-
+// Transcribed directly from the real back cover of COVER METODE AYAT JUZ 30.jpg.jpeg
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t-1",
-    name: "Hendra Kusuma",
-    role: "Arsitek & Ayah 2 Anak",
-    city: "Bandung",
+    name: "Ust. Abdullah Anwar, Lc.",
+    role: "Komentar Para Ustadz · Sampul Belakang",
+    city: "Jakarta, 26 Maret 2016",
     rating: 5,
     quote:
-      "Saya sudah berkali-kali mulai menghafal Juz 30 dan selalu macet di An-Naba. Setelah membagi halaman jadi 3 zona seperti di Bab 2, Alhamdulillah dalam 5 pekan tuntas 1 juz dengan muroja'ah yang terasa ringan.",
+      "BUKU TAHFIZH METODE AYAT yang telah disusun oleh Al-Ustadz Imat Ruhimat adalah sebuah buku yang sangat bermanfaat bagi para pemula dan lanjutan dalam mempelajari Al-Qur'an, juga memudahkan para pembimbing untuk menilai kemampuan anak dalam menghafal, selain itu buku ini juga mengajak para wali untuk ikut perhatian kepada putra-putri mereka. Dilengkapi kolom penilaian di setiap ayatnya agar lebih mudah bagi guru dalam menilai bacaan anak.",
     featured: true,
   },
   {
     id: "t-2",
-    name: "Ustadzah Rahma Aulia",
-    role: "Koordinator Tahfidz SMPIT",
-    city: "Bekasi",
+    name: "Ustadz Abu Ya'la Kurnaedi, Lc.",
+    role: "Komentar Para Ustadz · Sampul Belakang",
+    city: "Tangerang Selatan, 27 Maret 2016",
     rating: 5,
     quote:
-      "Kami memesan 25 eksemplar untuk guru-guru tahfidz. Bagian pemetaan ayat mutasyabihat dan rotasi 7-3-1 sangat memudahkan santri kelas 7 yang baru beradaptasi dengan target hafalan.",
+      "BUKU TAHFIZH METODE AYAT yang disusun oleh Ustadz Imat Ruhimat S.Sos.I, MM sangatlah memudahkan para pelajar untuk menghafal Al-Qur'an dan mengontrol bacaannya dengan baik dan benar. Semoga bermanfaat untuk kaum muslimin dan menjadikan jerih payah penulis diterima di sisi Allah.",
   },
   {
     id: "t-3",
-    name: "dr. Farhan Malik",
-    role: "Dokter Umum",
-    city: "Yogyakarta",
+    name: "Ustadz Muhtarom Abu Abdil Aziz",
+    role: "Komentar Para Ustadz · Sampul Belakang",
+    city: "Tangerang Selatan, 02 April 2016",
     rating: 5,
     quote:
-      "Jadwal jaga rumah sakit sering tidak menentu. Protokol 20 menit mikro dari Ustadz Imat menyelamatkan ritme muroja'ah saya—tidak terasa menghakimi, justru menenangkan.",
-  },
-  {
-    id: "t-4",
-    name: "Dewi Kartika Sari",
-    role: "Ibu Rumah Tangga",
-    city: "Bogor",
-    rating: 5,
-    quote:
-      "Kualitas cetaknya luar biasa rapi, kertasnya enak di mata, dan bahasanya mengalir seperti sedang duduk langsung menyimak nasihat beliau di majelis.",
-  },
-  {
-    id: "t-5",
-    name: "Rizky Pratama",
-    role: "Mahasiswa Teknik",
-    city: "Surabaya",
-    rating: 5,
-    quote:
-      "Jangkar kata kunci membantu sekali saat saya lupa sambungan ayat di tengah shalat. Tidak lagi panik karena peta temanya langsung muncul di kepala.",
-  },
-  {
-    id: "t-6",
-    name: "H. Bambang Sutrisno",
-    role: "Pensiunan & Jamaah Majelis",
-    city: "Semarang",
-    rating: 5,
-    quote:
-      "Di usia 58 tahun saya sempat ragu masih sanggup menghafal. Buku ini membuktikan bahwa dengan peta yang benar, usia bukan penghalang untuk dekat dengan Al-Qur'an.",
+      "Buku yang ditulis oleh Ustadz Imat ini, menurut saya sangat membantu para guru untuk mengecek dan memperbaiki hafalan anak-anak didiknya, dan para orang tua yang akan mengevaluasi anak-anak mereka, karena ada data hafalan secara tafshil ayat per ayat bukan surat per surat.",
   },
 ];
 
 export const AUTHOR_PROFILE = {
-  fullName: "Ustadz Imat, Lc., Al-Hafidz",
-  shortName: "Ustadz Imat",
-  role: "Penulis, Pengajar Tahfidz & Perumus Metode 3-Jangkar",
-  headline: "Menjadikan Hafalan Al-Qur'an Terasa Dekat, Terukur, dan Menenteramkan.",
+  fullName: "Ust. Dr (cand) Imat Ruhimat, M.M.",
+  shortName: "Ust. Imat Ruhimat, M.M.",
+  birthInfo: "Tasikmalaya, 15 Agustus 1981",
+  role: "Pendidik, Akademisi, Penulis & Penggerak Pendidikan Islam",
+  headline:
+    "Berilmu, Beramal, Berdakwah, dan Memberikan Manfaat bagi Umat.",
   leadParagraph:
-    "Berangkat dari ruang-ruang halaqah sederhana di Bandung sejak 2012, Ustadz Imat mendedikasikan empat belas tahun terakhir untuk merancang metode menghafal Al-Qur'an yang ramah bagi santri muda, keluarga, hingga para pekerja penuh waktu.",
+    "Lahir di Tasikmalaya, 15 Agustus 1981. Beliau merupakan seorang pendidik, akademisi, penulis, serta penggerak pendidikan, sosial, dan dakwah Islam yang berlandaskan Al-Qur'an dan As-Sunnah dengan pemahaman Salafus Shalih.",
   biographyParagraphs: [
-    "Menyelesaikan hafalan 30 juz pada usia remaja tidak membuat perjalanan mengajar beliau serta-merta mudah. Justru ketika mulai membimbing kalangan dewasa, mahasiswa, dan pekerja kantoran, beliau menyadari satu kesenjangan besar: metode pesantren tradisional yang membutuhkan enam jam penuh per hari tidak selalu bisa diterapkan mentah-mentah oleh mereka yang hanya memiliki tiga puluh menit di sela kesibukan.",
-    "Dari ratusan catatan setoran, pola lupa yang berulang, serta diskusi panjang bersama para masyaikh dan praktisi pendidikan, lahirlah kerangka Metode 3-Jangkar—perpaduan adab talaqqi klasik dengan pemetaan visual-kognitif yang sistematis.",
-    "Kini, melalui rangkaian buku, pelatihan pembimbing tahfidz, dan kajian bedah metode di berbagai kota di Indonesia, beliau berharap setiap rumah tangga muslim memiliki panduan tertulis yang jernih untuk memulai dan merawat kedekatan dengan Al-Qur'an.",
+    "Dalam perjalanan pengabdiannya, beliau aktif mengembangkan dunia pendidikan melalui kegiatan mengajar di sekolah dan perguruan tinggi, mendirikan serta membina lembaga pendidikan Islam, dan menghasilkan karya tulis sebagai bagian dari kontribusi dalam pengembangan ilmu pengetahuan dan pendidikan umat.",
+    "Beliau juga merupakan Pendiri dan Pembina Yayasan Islam An Naajiyah serta Yayasan Al Ashr Bina Mandiri.",
+    "Bagi beliau, pendidikan bukan sekadar proses transfer ilmu pengetahuan, melainkan bagian dari ikhtiar membangun generasi yang beriman, berilmu, berakhlak, mandiri, dan bermanfaat bagi masyarakat. Melalui aktivitas pendidikan, penelitian, penulisan, serta pengembangan lembaga, beliau berupaya membangun ekosistem pendidikan Islam yang berkualitas, adaptif, komunikatif, dan kolaboratif.",
   ],
   quote:
-    "Menghafal Al-Qur'an bukan hak istimewa orang yang punya waktu luang semata—ia adalah hadiah bagi siapa saja yang mau berjalan pelan dengan peta yang benar.",
+    "Prinsip pengabdian: Berilmu, beramal, berdakwah, dan memberikan manfaat bagi umat.",
   metrics: [
-    { label: "Pengalaman Mengajar", value: "14 Tahun" },
-    { label: "Pembaca & Peserta Kajian", value: "12.400+" },
-    { label: "Karya Buku Terbit", value: "4 Judul" },
-    { label: "Lembaga Mitra Halaqah", value: "38 Kota" },
+    { label: "Kelahiran", value: "1981" },
+    { label: "Pendidikan", value: "S3 (Cand.)" },
+    { label: "Yayasan Dibina", value: "2 Lembaga" },
+    { label: "Bidang Karya", value: "5 Seri Buku" },
   ],
-  milestones: [
+  education: [
+    "Sekolah Dasar Negeri (SDN) Kadipaten",
+    "Madrasah Tsanawiyah (MTs) Panyusuhan 32",
+    "Madrasah Aliyah (MA) Persis Rancaekek 74",
+    "Sarjana (S1) — UIN Syarif Hidayatullah Jakarta",
+    "Magister (S2) — STIMMA IMMI",
+    "Program Doktoral (S3) — Universitas Muhammadiyah Jakarta (UMJ), sedang ditempuh",
+  ],
+  professionalTrack: [
     {
-      year: "2012",
-      title: "Merintis Halaqah Tahfidz Pekerja & Mahasiswa",
-      institution: "Masjid Al-Ikhlas, Bandung",
-      description:
-        "Memulai kelas malam beranggotakan 14 peserta lintas profesi—dari sinilah catatan awal pola hambatan menghafal di kalangan sibuk mulai dikumpulkan.",
+      title: "Pendidik dan Pengajar",
+      detail:
+        "Aktif mengajar di berbagai jenjang pendidikan sekolah dan perguruan tinggi.",
     },
     {
-      year: "2016",
-      title: "Menyusun Modul Perdana Pemetaan Halaman",
-      institution: "Lembaga Pembinaan Tahfidz Nusantara",
-      description:
-        "Menguji coba sistem pembagian 3 zona mushaf dan rotasi muroja'ah 7-3-1 kepada lebih dari 300 santri dewasa dengan tingkat retensi yang melonjak.",
+      title: "Pendiri Yayasan Islam An Naajiyah",
+      detail:
+        "Menginisiasi pendirian lembaga yang bergerak dalam bidang pendidikan, sosial, dan dakwah Islam.",
     },
     {
-      year: "2021",
-      title: "Pelatihan Pengajar & Bedah Metode Lintas Kota",
-      institution: "38 Kota di Jawa, Sumatra & Kalimantan",
-      description:
-        "Melatih ratusan guru tahfidz sekolah dan rumah Qur'an agar memiliki kurikulum pendampingan yang manusiawi dan terukur.",
+      title: "Pembina Yayasan Islam An Naajiyah",
+      detail:
+        "Berperan dalam pembinaan, pengembangan visi kelembagaan, peningkatan mutu pendidikan, serta penguatan tata kelola organisasi.",
     },
     {
-      year: "2025–2026",
-      title: "Penerbitan Seri Buku Jejak Ayat & Karya Pendamping",
-      institution: "Pustaka Tadabbur Nusantara",
-      description:
-        "Membukukan seluruh kerangka Metode 3-Jangkar ke dalam edisi hardcover cetak berkualitas editorial agar manfaatnya menjangkau pembaca lebih luas.",
+      title: "Pendiri dan Pembina Yayasan Al Ashr Bina Mandiri",
+      detail:
+        "Turut berkontribusi dalam pengembangan lembaga pendidikan dan pemberdayaan masyarakat.",
     },
-  ] as AuthorMilestone[],
+    {
+      title: "Pengembangan Pendidikan Islam",
+      detail:
+        "Berkontribusi dalam penyusunan konsep, kurikulum, bahan ajar, dan program pendidikan Al-Qur'an serta pendidikan karakter Islami.",
+    },
+  ],
+  workRoles: [
+    "Kepala Sekolah",
+    "Litbang",
+    "Konsultan Pendidikan",
+    "Guru dan Dosen",
+    "Mentor",
+    "Mendirikan Sekolah dan Pondok Pesantren",
+  ],
+  focusAreas: [
+    "Manajemen pendidikan Islam",
+    "Pengembangan sumber daya manusia pendidikan",
+    "Pendidikan tauhid dan aqidah Islam",
+    "Pendidikan Al-Qur'an dan tahfizh",
+    "Pembinaan akhlak dan karakter Islami",
+    "Pengembangan lembaga pendidikan, sosial, dan dakwah",
+    "Pengembangan kurikulum dan bahan ajar pendidikan Islam",
+  ],
+  bookCategories: [
+    {
+      category: "1. Bidang Tahfizh Al-Qur'an",
+      items: ["Buku Tahfizh Metode Ayat: Hafal Ayatnya, Faham Artinya (Juz 30 & Juz 29)"],
+    },
+    {
+      category: "2. Bidang Motivasi dan Spiritualitas",
+      items: ["Andai Ini Ramadhan Terakhirku"],
+    },
+    {
+      category: "3. Bidang Pendidikan Aqidah",
+      items: ["Buku Aqidah Islami untuk SD Kelas 1–6"],
+    },
+    {
+      category: "4. Bidang Pendidikan Akhlak",
+      items: [
+        "Buku Akhlak Islami untuk SD Kelas 1–6",
+        "Buku Adab dan Akhlak untuk SMP Kelas 7–9",
+      ],
+    },
+    {
+      category: "5. Bidang Pendidikan Ibadah",
+      items: [
+        "Buku Doa Harian dan Bacaan Shalat",
+        "Buku Praktis Wudhu Nabi",
+      ],
+    },
+  ],
   speakingTopics: [
-    "Bedah Buku & Workshop Praktik Langsung Metode 3-Jangkar (2–3 Jam)",
-    "Pelatihan Guru & Pembimbing Tahfidz Sekolah / Pesantren",
-    "Kajian Keluarga: Membangun Halaqah 20 Menit di Rumah",
-    "Seminar Korporat & Komunitas: Merawat Hafalan di Tengah Kesibukan",
+    "Training Online & Offline Metode Ayat (Sekolah, TPA, Rumah Tahfizh)",
+    "Pelatihan Guru & Pembimbing Tahfizh (Kriteria Guru, Siswa & Penilaian)",
+    "Pengembangan Manajemen & Kurikulum Sekolah Islam / Pondok Pesantren",
+    "Kajian Motivasi Spiritualitas & Pembinaan Karakter Islami",
   ],
 };
 
@@ -502,6 +719,7 @@ export function formatRupiah(amount: number): string {
 export function buildWhatsAppOrderUrl(params: {
   orderCode: string;
   itemName: string;
+  purchaseMode: "book-only" | "training-online" | "training-offline";
   quantity: number;
   totalPrice: number;
   customerName: string;
@@ -511,12 +729,20 @@ export function buildWhatsAppOrderUrl(params: {
   notes?: string;
   utmSource?: string;
 }): string {
+  const modeLabel =
+    params.purchaseMode === "training-online"
+      ? "Bundling Buku + Training Online (Masuk Grup WA Pelatihan)"
+      : params.purchaseMode === "training-offline"
+        ? "Bundling Buku + Training Offline (Masuk Grup WA Pelatihan)"
+        : "Beli Buku Saja (Mandiri)";
+
   const lines = [
     `Assalamu'alaikum Admin ${SITE_CONFIG.brandName},`,
-    `Saya ingin mengonfirmasi pesanan buku dari website:`,
+    `Saya ingin mengonfirmasi pesanan dari website ${SITE_CONFIG.brandSubline}:`,
     ``,
     `*Kode Pesanan:* ${params.orderCode}`,
-    `*Produk/Paket:* ${params.itemName}`,
+    `*Produk:* ${params.itemName}`,
+    `*Pilihan Paket:* ${modeLabel}`,
     `*Jumlah:* ${params.quantity} paket`,
     `*Total Pembayaran:* ${formatRupiah(params.totalPrice)}`,
     `*Metode Pembayaran:* ${params.paymentMethod}`,
@@ -533,7 +759,7 @@ export function buildWhatsAppOrderUrl(params: {
     lines.push(`*Sumber:* ${params.utmSource}`);
   }
 
-  lines.push(``, `Mohon dibantu proses pengirimannya. Terima kasih.`);
+  lines.push(``, `Mohon dibantu prosesnya. Terima kasih.`);
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

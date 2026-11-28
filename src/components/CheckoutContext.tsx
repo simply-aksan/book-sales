@@ -8,14 +8,23 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { PRICING_TIERS } from "@/data/site-content";
+import { FLAGSHIP_BOOKS } from "@/data/site-content";
+
+export type PurchaseMode =
+  | "book-only"
+  | "training-online"
+  | "training-offline";
 
 export interface CheckoutItemPayload {
   id: string;
   name: string;
   subtitle: string;
-  price: number;
-  originalPrice?: number;
+  bookOnlyPrice: number;
+  bookOnlyOriginalPrice?: number;
+  supportsTrainingBundle: boolean;
+  onlineBundlePrice?: number;
+  offlineBundlePrice?: number;
+  defaultMode?: PurchaseMode;
   quantityLabel?: string;
 }
 
@@ -28,13 +37,19 @@ interface CheckoutContextValue {
   closeCheckout: () => void;
 }
 
+const DEFAULT_BOOK = FLAGSHIP_BOOKS[0];
+
 const DEFAULT_ITEM: CheckoutItemPayload = {
-  id: PRICING_TIERS[1].id,
-  name: PRICING_TIERS[1].name,
-  subtitle: PRICING_TIERS[1].quantityLabel,
-  price: PRICING_TIERS[1].price,
-  originalPrice: PRICING_TIERS[1].originalPrice,
-  quantityLabel: PRICING_TIERS[1].quantityLabel,
+  id: DEFAULT_BOOK.id,
+  name: DEFAULT_BOOK.title,
+  subtitle: DEFAULT_BOOK.subtitle,
+  bookOnlyPrice: DEFAULT_BOOK.price,
+  bookOnlyOriginalPrice: DEFAULT_BOOK.originalPrice,
+  supportsTrainingBundle: true,
+  onlineBundlePrice: DEFAULT_BOOK.onlineBundlePrice,
+  offlineBundlePrice: DEFAULT_BOOK.offlineBundlePrice,
+  defaultMode: "training-online",
+  quantityLabel: "1 Eks. Hardcover",
 };
 
 const CheckoutContext = createContext<CheckoutContextValue | null>(null);
@@ -47,10 +62,10 @@ function readCurrentUtm(): string {
     const campaign = params.get("utm_campaign");
     const combined = [source, campaign].filter(Boolean).join(" / ");
     if (combined) {
-      window.sessionStorage.setItem("uz_imat_utm", combined);
+      window.sessionStorage.setItem("imat_academy_utm", combined);
       return combined;
     }
-    return window.sessionStorage.getItem("uz_imat_utm") ?? "";
+    return window.sessionStorage.getItem("imat_academy_utm") ?? "";
   } catch {
     return "";
   }
@@ -64,7 +79,6 @@ export function CheckoutProvider({ children }: { children: ReactNode }) {
   const [utmSource, setUtmSource] = useState("");
 
   useEffect(() => {
-    // Persist incoming UTM tags on initial visit without triggering React state updates
     readCurrentUtm();
   }, []);
 

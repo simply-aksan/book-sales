@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  EnvelopeSimple,
+  FacebookLogo,
   InstagramLogo,
   MapPin,
   WhatsappLogo,
@@ -12,70 +12,65 @@ import { SITE_CONFIG } from "@/data/site-content";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-ink bg-teal-deep bg-halftone-teal text-cream">
+    <footer className="border-t-2 border-ink bg-red-deep bg-halftone-red text-cream">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-mustard font-editorial italic font-bold text-lg text-ink shadow-[2px_2px_0_#EE5A3C]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-gold font-editorial italic font-bold text-lg text-ink shadow-[2px_2px_0_#C8282B]">
                 {SITE_CONFIG.brandMonogram}
               </span>
               <div>
                 <div className="font-editorial font-bold text-2xl tracking-wide text-cream">
                   {SITE_CONFIG.brandName}
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-cream-muted">
-                  {SITE_CONFIG.publisherName}
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                  {SITE_CONFIG.brandSubline}
                 </div>
               </div>
             </div>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-cream-muted">
-              Ruang resmi publikasi karya tulis, panduan metode menghafal
-              Al-Qur&apos;an, dan pemesanan langsung edisi cetak bersama{" "}
-              {SITE_CONFIG.brandName}.
+              Pusat resmi{" "}
+              <strong className="text-cream">
+                Buku Panduan Menghafal Al-Qur&apos;an Metode Ayat
+              </strong>{" "}
+              dan pelatihan tahfizh terarah bersama Ust. Dr (cand) Imat Ruhimat,
+              M.M.
             </p>
-            {SITE_CONFIG.isDemoMode && (
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-mustard/45 bg-teal px-3.5 py-1.5 font-mono text-[11px] text-mustard-soft">
-                <span className="h-2 w-2 rounded-full bg-coral" />
-                <span>
-                  Prototipe Demo · Data terpusat di src/data/site-content.ts
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Navigation Column */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-mustard">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Navigasi
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-cream-muted">
               <li>
-                <Link href="/" className="hover:text-mustard transition-colors">
-                  Buku &amp; Metode 3-Jangkar
+                <Link href="/" className="hover:text-gold transition-colors">
+                  Beranda · Metode Ayat
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#intip-isi"
-                  className="hover:text-mustard transition-colors"
+                  href="/#opsi-pembelian"
+                  className="hover:text-gold transition-colors"
                 >
-                  Intip Isi Buku
+                  Harga &amp; Paket Training
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#penawaran"
-                  className="hover:text-mustard transition-colors"
+                  href="/karya-lain"
+                  className="hover:text-gold transition-colors"
                 >
-                  Paket Harga &amp; Pemesanan
+                  Karya Lainnya
                 </Link>
               </li>
               <li>
                 <Link
                   href="/penulis"
-                  className="hover:text-mustard transition-colors"
+                  className="hover:text-gold transition-colors"
                 >
                   Biografi Penulis
                 </Link>
@@ -83,57 +78,73 @@ export function Footer() {
               <li>
                 <Link
                   href="/kontak"
-                  className="hover:text-mustard transition-colors"
+                  className="hover:text-gold transition-colors"
                 >
-                  Kontak &amp; Pemesanan Lembaga
+                  Kontak &amp; Lembaga
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Column */}
+          {/* Contact & Real Socials Column */}
           <div className="lg:col-span-4">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-mustard">
-              Layanan Pembaca &amp; Undangan
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              Pemesanan &amp; Media Sosial
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-cream-muted">
               <li className="flex items-start gap-2.5">
                 <WhatsappLogo
                   size={18}
                   weight="fill"
-                  className="mt-0.5 shrink-0 text-mustard"
+                  className="mt-0.5 shrink-0 text-gold"
                 />
                 <a
                   href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-mustard transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-gold transition-colors"
                 >
                   <span>{SITE_CONFIG.whatsappDisplay}</span>
                   <ArrowUpRight size={14} weight="bold" />
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <EnvelopeSimple
-                  size={18}
-                  weight="regular"
-                  className="mt-0.5 shrink-0 text-coral"
-                />
-                <span>{SITE_CONFIG.email}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
                 <InstagramLogo
                   size={18}
                   weight="regular"
-                  className="mt-0.5 shrink-0 text-mustard"
+                  className="mt-0.5 shrink-0 text-gold"
                 />
-                <span>{SITE_CONFIG.instagram}</span>
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-gold transition-colors"
+                >
+                  <span>{SITE_CONFIG.instagramHandle}</span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <FacebookLogo
+                  size={18}
+                  weight="regular"
+                  className="mt-0.5 shrink-0 text-gold"
+                />
+                <a
+                  href={SITE_CONFIG.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-gold transition-colors"
+                >
+                  <span>Facebook: {SITE_CONFIG.facebookName}</span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
                   size={18}
                   weight="regular"
-                  className="mt-0.5 shrink-0 text-coral"
+                  className="mt-0.5 shrink-0 text-gold"
                 />
                 <span>{SITE_CONFIG.location}</span>
               </li>
@@ -146,7 +157,7 @@ export function Footer() {
             © 2026 {SITE_CONFIG.publisherName}. Hak cipta dilindungi.
           </p>
           <p className="font-mono text-[11px] tracking-wider text-cream-muted/85">
-            Riso Print Editorial · Book Marketing &amp; Author Experience
+            {SITE_CONFIG.brandName} · {SITE_CONFIG.brandSubline}
           </p>
         </div>
       </div>
