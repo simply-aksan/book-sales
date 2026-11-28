@@ -12,13 +12,13 @@ import { SITE_CONFIG } from "@/data/site-content";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-ink bg-red-deep bg-halftone-red text-cream">
+    <footer className="border-t border-cream/15 bg-red-deep bg-halftone-red text-cream">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-gold font-editorial italic font-bold text-lg text-ink shadow-[2px_2px_0_#C8282B]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 bg-gold font-editorial italic font-bold text-lg text-ink shadow-md">
                 {SITE_CONFIG.brandMonogram}
               </span>
               <div>
@@ -48,7 +48,15 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-cream-muted">
               <li>
                 <Link href="/" className="hover:text-gold transition-colors">
-                  Beranda · Metode Ayat
+                  Beranda · Metode Ayat Juz 30
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#video-penjelasan"
+                  className="hover:text-gold transition-colors"
+                >
+                  Video Penjelasan
                 </Link>
               </li>
               <li>

@@ -100,8 +100,8 @@ export function ContactPageClient() {
                     Pengadaan Sekolah Islam, TPA &amp; Rumah Tahfizh
                   </div>
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                    Melayani pengadaan Metode Ayat (Juz 30 &amp; 29) serta buku
-                    kurikulum Aqidah SD &amp; Adab Akhlak SMP.
+                    Melayani pengadaan Metode Ayat Juz 30 serta buku kurikulum
+                    Aqidah SD &amp; Adab Akhlak SMP.
                   </p>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export function ContactPageClient() {
                 href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-2xl border-2 border-ink bg-red-deep px-5 py-4 text-cream shadow-[4px_4px_0_#1E1415] transition-transform hover:-translate-y-0.5"
+                className="flex items-center justify-between rounded-2xl border border-ink/15 bg-red-deep px-5 py-4 text-cream shadow-[0_14px_32px_-14px_rgba(30,20,21,0.34)] transition-transform hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3">
                   <WhatsappLogo size={24} weight="fill" className="text-gold" />
@@ -192,7 +192,7 @@ export function ContactPageClient() {
 
           {/* Right Interactive Form on Cream Riso Card */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-3xl border-2 border-ink bg-cream p-7 text-ink sm:p-11 shadow-[8px_8px_0_#C8282B]">
+            <div className="relative rounded-3xl border border-ink/15 bg-cream p-7 text-ink sm:p-11 shadow-[0_20px_48px_-18px_rgba(30,20,21,0.18)]">
               <CropMarks tone="dark" />
 
               <h2 className="font-editorial font-bold text-3xl text-ink sm:text-4xl">

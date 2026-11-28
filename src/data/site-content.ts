@@ -32,23 +32,24 @@ export interface BookItem {
   imageFit?: "cover" | "contain";
 }
 
-export interface BookVariant {
+export type CatalogCategory =
+  | "Semua"
+  | "Motivasi & Spiritualitas"
+  | "Adab & Akhlak SMP/MTs"
+  | "Aqidah SD/MI";
+
+export interface CatalogBookItem {
   id: string;
-  label: string;
-  shortLabel: string;
+  title: string;
+  gradeLabel: string;
+  subtitle: string;
+  category: Exclude<CatalogCategory, "Semua">;
+  description: string;
+  format: string;
   price: number;
   frontImage: string;
   backImage: string;
-}
-
-export interface StandaloneSeries {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  description: string;
-  format: string;
-  variants: BookVariant[];
+  accentColor: string;
 }
 
 export interface AdditionalWork {
@@ -58,34 +59,6 @@ export interface AdditionalWork {
   subtitle: string;
   priceNote: string;
   price?: number;
-}
-
-export interface ChapterPreview {
-  id: string;
-  number: string;
-  title: string;
-  pages: string;
-  summary: string;
-  excerptHeading: string;
-  excerptParagraphs: string[];
-  keyTakeaway: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  role: string;
-  city: string;
-  rating: number;
-  quote: string;
-  featured?: boolean;
-}
-
-export interface AuthorMilestone {
-  year: string;
-  title: string;
-  institution: string;
-  description: string;
 }
 
 export const SITE_CONFIG = {
@@ -118,7 +91,7 @@ export const FLAGSHIP_BOOKS: BookItem[] = [
     slug: "buku-tahfizh-metode-ayat-juz-30",
     title: "Buku Tahfizh Metode Ayat",
     subtitle: "Juz 30 · Hafal Ayatnya, Faham Artinya",
-    seriesTag: "Buku Utama 01 · Juz 30",
+    seriesTag: "Buku Utama · Juz 30",
     edition: "Edisi Resmi · Metode Ayat",
     isbn: "978-602-74490-0-8",
     pages: 210,
@@ -149,51 +122,9 @@ export const FLAGSHIP_BOOKS: BookItem[] = [
     backImage: "/images/cover-juz30-back.jpg",
     imageFit: "cover",
   },
-  {
-    id: "metode-ayat-juz-29",
-    slug: "buku-tahfizh-metode-ayat-juz-29",
-    title: "Buku Tahfizh Metode Ayat",
-    subtitle: "Juz 29 · Cara Mudah Belajar Menghafal Al-Qur'an",
-    seriesTag: "Buku Utama 02 · Juz 29",
-    edition: "Edisi Resmi · Metode Ayat",
-    isbn: "978-602-74490-1-5",
-    pages: 224,
-    format: "Hardcover · Terjemah Perkata & Mutaba'ah",
-    price: 60000,
-    originalPrice: 75000,
-    supportsTrainingBundle: true,
-    onlineBundlePrice: 120000,
-    offlineBundlePrice: 150000,
-    rating: 4.9,
-    reviewCount: 274,
-    coverTone: "maroon",
-    accentHex: "#F2B63D",
-    spineLabel: "BUKU TAHFIZH METODE AYAT JUZ 29 — IMAT RUHIMAT",
-    tagline:
-      "Seri lanjutan Metode Ayat untuk Juz 29 dengan sistem penilaian ayat per ayat, terjemah perkata, dan lembar mutaba'ah.",
-    shortDescription:
-      "Memudahkan santri, sekolah Islam, TPA, dan Rumah Tahfizh melanjutkan hafalan Juz 29 dengan standar metode yang sama.",
-    backSynopsis:
-      "Melanjutkan keberhasilan Juz 30, seri Juz 29 ini menjaga konsistensi hafalan per ayat, pemahaman arti perkata, serta evaluasi muroja'ah terukur.",
-    backQuote: {
-      text: "Sangat memudahkan para pelajar untuk menghafal Al-Qur'an dan mengontrol bacaannya dengan baik dan benar.",
-      author: "Ustadz Abu Ya'la Kurnaedi, Lc.",
-    },
-    badge: "Juz 29",
-  },
 ];
 
 export const FEATURED_BOOK: BookItem = FLAGSHIP_BOOKS[0];
-
-export const FLAGSHIP_DUO_BUNDLE = {
-  id: "metode-ayat-duo",
-  name: "Paket Lengkap 2 Buku (Juz 30 + Juz 29)",
-  subtitle: "Buku Tahfizh Metode Ayat Juz 30 & Juz 29",
-  bookOnlyPrice: 120000,
-  onlineBundlePrice: 180000,
-  offlineBundlePrice: 210000,
-  quantityLabel: "2 Eks. Buku Tahfizh Metode Ayat",
-};
 
 export const BOOK_ADVANTAGES = [
   {
@@ -228,10 +159,10 @@ export const TRAINING_TIERS = [
     id: "book-only",
     badge: "Opsi 01 · Mandiri",
     title: "Buku Tahfizh Metode Ayat",
-    subtitle: "Beli buku fisik saja untuk dipelajari secara mandiri.",
+    subtitle: "Beli buku fisik Juz 30 saja untuk dipelajari secara mandiri.",
     price: 60000,
     perks: [
-      "1 Eksemplar Buku Tahfizh Metode Ayat (Juz 30 atau Juz 29)",
+      "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
       "Terjemah Perkata, Tajwid Praktis, & Lembar Mutaba'ah",
       "Dzikir Pagi Petang & Dzikir Setelah Sholat Fardhu",
       "Konfirmasi pengiriman langsung ke WhatsApp Admin",
@@ -243,11 +174,12 @@ export const TRAINING_TIERS = [
     id: "training-online",
     badge: "Opsi 02 · Terfavorit · Grup WA",
     title: "Buku + Training Online",
-    subtitle: "Buku fisik + pelatihan online interaktif memahami Metode Ayat.",
+    subtitle:
+      "Buku fisik Juz 30 + pelatihan online interaktif memahami Metode Ayat.",
     price: 120000,
     recommended: true,
     perks: [
-      "1 Eksemplar Buku Tahfizh Metode Ayat",
+      "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
       "Sesi Training Online bedah modul & teknik mengajar",
       "Masuk Grup WhatsApp Peserta untuk koordinasi jadwal",
       "Bimbingan praktik & evaluasi bersama tim IMAT Academy",
@@ -259,10 +191,11 @@ export const TRAINING_TIERS = [
     id: "training-offline",
     badge: "Opsi 03 · Tatap Muka · Grup WA",
     title: "Buku + Training Offline",
-    subtitle: "Buku fisik + pelatihan tatap muka langsung bersama pembimbing.",
+    subtitle:
+      "Buku fisik Juz 30 + pelatihan tatap muka langsung bersama pembimbing.",
     price: 150000,
     perks: [
-      "1 Eksemplar Buku Tahfizh Metode Ayat",
+      "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
       "Sesi Training Offline praktik langsung & simulasi mengajar",
       "Masuk Grup WhatsApp Peserta untuk info lokasi & jadwal",
       "Cocok untuk guru tahfizh, pengajar TPA, dan Rumah Tahfizh",
@@ -272,119 +205,153 @@ export const TRAINING_TIERS = [
   },
 ];
 
-export const STANDALONE_SERIES: StandaloneSeries[] = [
+export const CATALOG_CATEGORIES: CatalogCategory[] = [
+  "Semua",
+  "Motivasi & Spiritualitas",
+  "Adab & Akhlak SMP/MTs",
+  "Aqidah SD/MI",
+];
+
+export const CATALOG_BOOKS: CatalogBookItem[] = [
   {
-    id: "andai-ini-ramadhan-terakhirku",
+    id: "airtk-reguler",
     title: "Andai Ini Ramadhan Terakhirku",
+    gradeLabel: "Edisi Reguler",
     subtitle: "Bidang Motivasi & Spiritualitas",
     category: "Motivasi & Spiritualitas",
     description:
       "Refleksi mendalam untuk menyalakan kesungguhan ibadah dan memaknai setiap detik Ramadhan seolah menjadi kesempatan terakhir kita.",
-    format: "Softcover · Penerbit Pustaka Kun 'Aaliman",
-    variants: [
-      {
-        id: "airtk-reguler",
-        label: "Edisi Reguler",
-        shortLabel: "Edisi Reguler",
-        price: 35000,
-        frontImage: "/images/airtk%20-%20depan.jpeg",
-        backImage: "/images/airtk%20-%20belakang.jpeg",
-      },
-    ],
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 35000,
+    frontImage: "/images/covers/airtk-front.jpg",
+    backImage: "/images/covers/airtk-back.jpg",
+    accentColor: "#1E1415",
   },
   {
-    id: "adab-akhlak-smp",
-    title: "Buku Adab & Akhlak",
-    subtitle: "Untuk SMP / MTs Kelas 7, 8 & 9",
-    category: "Pendidikan Akhlak SMP/MTs",
+    id: "akhlak-7",
+    title: "Buku Adab & Akhlak — Kelas 7",
+    gradeLabel: "Kelas 7 · Mustawa Awal",
+    subtitle: "Kurikulum Adab & Akhlak SMP/MTs",
+    category: "Adab & Akhlak SMP/MTs",
     description:
-      "Kurikulum terstruktur pembinaan adab dan akhlak remaja muslim untuk jenjang SMP/MTs (Mustawa Awal, Tsani, dan Tsalis).",
-    format: "Softcover · Penerbit Pustaka Kun 'Aaliman",
-    variants: [
-      {
-        id: "akhlak-7",
-        label: "Kelas 7 (Mustawa Awal)",
-        shortLabel: "Kelas 7",
-        price: 42000,
-        frontImage: "/images/akhlak%207%20-%20depan.jpeg",
-        backImage: "/images/akhlak%207%20-%20belakang.jpeg",
-      },
-      {
-        id: "akhlak-8",
-        label: "Kelas 8 (Mustawa Tsani)",
-        shortLabel: "Kelas 8",
-        price: 45000,
-        frontImage: "/images/akhlak%208%20-%20depan.jpeg",
-        backImage: "/images/akhlak%208%20-%20belakang.jpeg",
-      },
-      {
-        id: "akhlak-9",
-        label: "Kelas 9 (Mustawa Tsalis)",
-        shortLabel: "Kelas 9",
-        price: 45000,
-        frontImage: "/images/akhlak%209%20-%20depan.jpeg",
-        backImage: "/images/akhlak%209%20-%20belakang.jpeg",
-      },
-    ],
+      "Panduan pembinaan adab dan akhlak pelajar SMP/MTs tingkat awal berdasarkan Al-Qur'an dan As-Sunnah.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 42000,
+    frontImage: "/images/covers/akhlak-7-front.jpg",
+    backImage: "/images/covers/akhlak-7-back.jpg",
+    accentColor: "#8A3A1E",
   },
   {
-    id: "aqidah-sd-mi",
-    title: "Buku Aqidah Islami",
-    subtitle: "Untuk SD / MI Kelas 1 s.d. 6",
-    category: "Pendidikan Aqidah SD/MI",
+    id: "akhlak-8",
+    title: "Buku Adab & Akhlak — Kelas 8",
+    gradeLabel: "Kelas 8 · Mustawa Tsani",
+    subtitle: "Kurikulum Adab & Akhlak SMP/MTs",
+    category: "Adab & Akhlak SMP/MTs",
     description:
-      "Panduan tauhid dan aqidah shahihah berjenjang untuk anak usia Sekolah Dasar & Madrasah Ibtidaiyah dari Kelas 1 hingga Kelas 6.",
-    format: "Softcover · Penerbit Pustaka Kun 'Aaliman",
-    variants: [
-      {
-        id: "aqidah-1",
-        label: "Kelas 1 SD/MI",
-        shortLabel: "Kls 1",
-        price: 33000,
-        frontImage: "/images/aqidah%20kls%201%20-%20depan.jpeg",
-        backImage: "/images/aqidah%20kls%201%20-%20belakang.jpeg",
-      },
-      {
-        id: "aqidah-2",
-        label: "Kelas 2 SD/MI",
-        shortLabel: "Kls 2",
-        price: 33000,
-        frontImage: "/images/aqidah%20kls%202%20-%20depan.jpeg",
-        backImage: "/images/aqidah%20kls%202%20-%20belakang.jpeg",
-      },
-      {
-        id: "aqidah-3",
-        label: "Kelas 3 SD/MI",
-        shortLabel: "Kls 3",
-        price: 35000,
-        frontImage: "/images/aqidah%20kls%203%20-%20depan.jpeg",
-        backImage: "/images/aqidah%20kls%203%20-%20belakang.jpeg",
-      },
-      {
-        id: "aqidah-4",
-        label: "Kelas 4 SD/MI",
-        shortLabel: "Kls 4",
-        price: 40000,
-        frontImage: "/images/aqidah%20kls%204%20-%20depan.jpeg",
-        backImage: "/images/aqidah%20kls%204%20-%20belakang.jpeg",
-      },
-      {
-        id: "aqidah-5",
-        label: "Kelas 5 SD/MI",
-        shortLabel: "Kls 5",
-        price: 40000,
-        frontImage: "/images/aqidah%20kls%205%20-%20depan.jpeg",
-        backImage: "/images/aqidah%20kls%205%20-%20belakang.jpeg",
-      },
-      {
-        id: "aqidah-6",
-        label: "Kelas 6 SD/MI",
-        shortLabel: "Kls 6",
-        price: 41000,
-        frontImage: "/images/aqidah%20kls%206%20-%20depan.jpeg",
-        backImage: "/images/aqidah%20kls%206%20-%20belakang.jpeg",
-      },
-    ],
+      "Materi lanjutan pembinaan adab pergaulan, adab menuntut ilmu, dan akhlak mulia untuk siswa kelas 8 SMP/MTs.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 45000,
+    frontImage: "/images/covers/akhlak-8-front.jpg",
+    backImage: "/images/covers/akhlak-8-back.jpg",
+    accentColor: "#185A37",
+  },
+  {
+    id: "akhlak-9",
+    title: "Buku Adab & Akhlak — Kelas 9",
+    gradeLabel: "Kelas 9 · Mustawa Tsalis",
+    subtitle: "Kurikulum Adab & Akhlak SMP/MTs",
+    category: "Adab & Akhlak SMP/MTs",
+    description:
+      "Pemantapan karakter Islami dan tanggung jawab akhlak bagi pelajar SMP/MTs tingkat akhir.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 45000,
+    frontImage: "/images/covers/akhlak-9-front.jpg",
+    backImage: "/images/covers/akhlak-9-back.jpg",
+    accentColor: "#1F4E79",
+  },
+  {
+    id: "aqidah-1",
+    title: "Buku Aqidah Islami — Kelas 1",
+    gradeLabel: "Kelas 1 SD/MI",
+    subtitle: "Kurikulum Pendidikan Aqidah SD/MI",
+    category: "Aqidah SD/MI",
+    description:
+      "Pengenalan dasar-dasar tauhid dan rukun iman dengan bahasa sederhana dan terarah untuk siswa kelas 1 SD/MI.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 33000,
+    frontImage: "/images/covers/aqidah-1-front.jpg",
+    backImage: "/images/covers/aqidah-1-back.jpg",
+    accentColor: "#C8282B",
+  },
+  {
+    id: "aqidah-2",
+    title: "Buku Aqidah Islami — Kelas 2",
+    gradeLabel: "Kelas 2 SD/MI",
+    subtitle: "Kurikulum Pendidikan Aqidah SD/MI",
+    category: "Aqidah SD/MI",
+    description:
+      "Penguatan pemahaman aqidah shahihah, mengenal Allah, Rasul, dan kitab-Nya untuk siswa kelas 2 SD/MI.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 33000,
+    frontImage: "/images/covers/aqidah-2-front.jpg",
+    backImage: "/images/covers/aqidah-2-back.jpg",
+    accentColor: "#7E1B6F",
+  },
+  {
+    id: "aqidah-3",
+    title: "Buku Aqidah Islami — Kelas 3",
+    gradeLabel: "Kelas 3 SD/MI",
+    subtitle: "Kurikulum Pendidikan Aqidah SD/MI",
+    category: "Aqidah SD/MI",
+    description:
+      "Materi aqidah berjenjang untuk membangun keyakinan yang lurus dan kecintaan kepada sunnah pada siswa kelas 3.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 35000,
+    frontImage: "/images/covers/aqidah-3-front.jpg",
+    backImage: "/images/covers/aqidah-3-back.jpg",
+    accentColor: "#1F5E8C",
+  },
+  {
+    id: "aqidah-4",
+    title: "Buku Aqidah Islami — Kelas 4",
+    gradeLabel: "Kelas 4 SD/MI",
+    subtitle: "Kurikulum Pendidikan Aqidah SD/MI",
+    category: "Aqidah SD/MI",
+    description:
+      "Pembahasan lanjutan pokok-pokok keimanan dan pembentengan tauhid untuk siswa kelas 4 SD/MI.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 40000,
+    frontImage: "/images/covers/aqidah-4-front.jpg",
+    backImage: "/images/covers/aqidah-4-back.jpg",
+    accentColor: "#246A46",
+  },
+  {
+    id: "aqidah-5",
+    title: "Buku Aqidah Islami — Kelas 5",
+    gradeLabel: "Kelas 5 SD/MI",
+    subtitle: "Kurikulum Pendidikan Aqidah SD/MI",
+    category: "Aqidah SD/MI",
+    description:
+      "Pendalaman materi aqidah Islamiyah dan aplikasinya dalam keseharian pelajar kelas 5 SD/MI.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 40000,
+    frontImage: "/images/covers/aqidah-5-front.jpg",
+    backImage: "/images/covers/aqidah-5-back.jpg",
+    accentColor: "#8B5420",
+  },
+  {
+    id: "aqidah-6",
+    title: "Buku Aqidah Islami — Kelas 6",
+    gradeLabel: "Kelas 6 SD/MI",
+    subtitle: "Kurikulum Pendidikan Aqidah SD/MI",
+    category: "Aqidah SD/MI",
+    description:
+      "Bekal aqidah paripurna bagi siswa kelas 6 SD/MI sebelum melangkah ke jenjang pendidikan menengah.",
+    format: "Softcover · Pustaka Kun 'Aaliman",
+    price: 41000,
+    frontImage: "/images/covers/aqidah-6-front.jpg",
+    backImage: "/images/covers/aqidah-6-back.jpg",
+    accentColor: "#5E2326",
   },
 ];
 
@@ -445,9 +412,9 @@ export const OTHER_BOOKS: BookItem[] = [
       text: "Menggugah hati agar tidak menyia-nyiakan bulan penuh ampunan.",
       author: "Pembaca IMAT Academy",
     },
-    frontImage: "/images/airtk%20-%20depan.jpeg",
-    backImage: "/images/airtk%20-%20belakang.jpeg",
-    imageFit: "contain",
+    frontImage: "/images/covers/airtk-front.jpg",
+    backImage: "/images/covers/airtk-back.jpg",
+    imageFit: "cover",
   },
   {
     id: "adab-akhlak-smp-7",
@@ -477,9 +444,9 @@ export const OTHER_BOOKS: BookItem[] = [
       text: "Sangat membantu guru dan orang tua membina adab siswa SMP.",
       author: "Pengajar Mitra IMAT Academy",
     },
-    frontImage: "/images/akhlak%207%20-%20depan.jpeg",
-    backImage: "/images/akhlak%207%20-%20belakang.jpeg",
-    imageFit: "contain",
+    frontImage: "/images/covers/akhlak-7-front.jpg",
+    backImage: "/images/covers/akhlak-7-back.jpg",
+    imageFit: "cover",
   },
   {
     id: "aqidah-sd-1",
@@ -509,92 +476,9 @@ export const OTHER_BOOKS: BookItem[] = [
       text: "Bahasa yang mudah dipahami anak-anak tanpa mengurangi kedalaman makna.",
       author: "Kepala Sekolah Mitra",
     },
-    frontImage: "/images/aqidah%20kls%201%20-%20depan.jpeg",
-    backImage: "/images/aqidah%20kls%201%20-%20belakang.jpeg",
-    imageFit: "contain",
-  },
-];
-
-export const CHAPTER_PREVIEWS: ChapterPreview[] = [
-  {
-    id: "bab-1",
-    number: "BAGIAN 01",
-    title: "Kriteria Guru & Kriteria Siswa Tahfizh",
-    pages: "Panduan Awal",
-    summary:
-      "Menetapkan kesiapan pengajar ideal serta tolok ukur kesiapan siswa sebelum memulai setoran hafalan.",
-    excerptHeading: "Membangun Kesiapan Guru dan Murid Sejak Hari Pertama",
-    excerptParagraphs: [
-      "Keberhasilan kelas tahfizh tidak hanya ditentukan oleh banyaknya waktu duduk menghafal, melainkan oleh keselarasan antara kesiapan guru pembimbing dan kondisi murid yang dibimbingnya.",
-      "Dalam Buku Tahfizh Metode Ayat, bagian pembuka merinci kriteria guru yang ideal—mulai dari keteladanan adab, ketelitian bacaan tajwid, hingga kesabaran membimbing—bersanding dengan kriteria kesiapan siswa.",
-      "Dengan patokan yang jelas sejak awal, sekolah Islam, TPA, maupun Rumah Tahfizh dapat menempatkan setiap peserta sesuai kapasitasnya secara tenang dan terukur.",
-    ],
-    keyTakeaway:
-      "Kejelasan kriteria guru dan siswa mencegah kejenuhan serta menjaga mutu bacaan sejak ayat pertama.",
-  },
-  {
-    id: "bab-2",
-    number: "BAGIAN 02",
-    title: "Petunjuk Penggunaan Buku & Metode Mengajar",
-    pages: "Inti Metode",
-    summary:
-      "Langkah demi langkah menerapkan Metode Ayat: Hafal Ayatnya, Faham Artinya di kelas maupun privat.",
-    excerptHeading: "Hafal Ayatnya, Faham Artinya dengan Terjemah Perkata",
-    excerptParagraphs: [
-      "Salah satu kekuatan utama Metode Ayat adalah menyatukan kelancaran lisan dengan pemahaman makna. Setiap ayat dilengkapi terjemah perkata dan panduan tajwid praktis agar penghafal tidak sekadar mengulang bunyi.",
-      "Petunjuk mengajarnya disusun praktis sehingga mudah diterapkan oleh guru sekolah, pengajar TPA, pembina Rumah Tahfizh, maupun guru privat di rumah.",
-      "Untuk memperdalam praktik mengajar ini, peserta juga dapat mengikuti Training Online maupun Training Offline resmi bersama tim IMAT Academy.",
-    ],
-    keyTakeaway:
-      "Memahami arti perkata membuat sambungan antar-ayat jauh lebih mudah diingat dan dihayati.",
-  },
-  {
-    id: "bab-3",
-    number: "BAGIAN 03",
-    title: "Kriteria Penilaian, Mutaba'ah & Dzikir Harian",
-    pages: "Evaluasi",
-    summary:
-      "Kolom penilaian tafshil ayat per ayat untuk guru dan orang tua, plus dzikir pagi petang.",
-    excerptHeading: "Data Hafalan Terukur Ayat per Ayat, Bukan Sekadar Surat",
-    excerptParagraphs: [
-      "Sebagaimana disampaikan para asatidz penguji kitab ini, keunggulan nyata Buku Metode Ayat adalah adanya data hafalan secara tafshil—ayat per ayat—bukan sekadar centang per surat.",
-      "Dengan kolom penilaian objektif dan lembar mutaba'ah di tiap bagiannya, guru dapat memantau kelancaran setiap anak secara presisi, dan wali murid pun dapat ikut mengevaluasi hafalan putra-putrinya di rumah.",
-      "Buku ini juga dilengkapi Dzikir Pagi Petang dan Dzikir Setelah Sholat Fardhu sebagai amalan harian penuntut ilmu.",
-    ],
-    keyTakeaway:
-      "Penilaian ayat per ayat memudahkan guru dan orang tua memantau perkembangan hafalan secara objektif.",
-  },
-];
-
-// Transcribed directly from the real back cover of COVER METODE AYAT JUZ 30.jpg.jpeg
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "t-1",
-    name: "Ust. Abdullah Anwar, Lc.",
-    role: "Komentar Para Ustadz · Sampul Belakang",
-    city: "Jakarta, 26 Maret 2016",
-    rating: 5,
-    quote:
-      "BUKU TAHFIZH METODE AYAT yang telah disusun oleh Al-Ustadz Imat Ruhimat adalah sebuah buku yang sangat bermanfaat bagi para pemula dan lanjutan dalam mempelajari Al-Qur'an, juga memudahkan para pembimbing untuk menilai kemampuan anak dalam menghafal, selain itu buku ini juga mengajak para wali untuk ikut perhatian kepada putra-putri mereka. Dilengkapi kolom penilaian di setiap ayatnya agar lebih mudah bagi guru dalam menilai bacaan anak.",
-    featured: true,
-  },
-  {
-    id: "t-2",
-    name: "Ustadz Abu Ya'la Kurnaedi, Lc.",
-    role: "Komentar Para Ustadz · Sampul Belakang",
-    city: "Tangerang Selatan, 27 Maret 2016",
-    rating: 5,
-    quote:
-      "BUKU TAHFIZH METODE AYAT yang disusun oleh Ustadz Imat Ruhimat S.Sos.I, MM sangatlah memudahkan para pelajar untuk menghafal Al-Qur'an dan mengontrol bacaannya dengan baik dan benar. Semoga bermanfaat untuk kaum muslimin dan menjadikan jerih payah penulis diterima di sisi Allah.",
-  },
-  {
-    id: "t-3",
-    name: "Ustadz Muhtarom Abu Abdil Aziz",
-    role: "Komentar Para Ustadz · Sampul Belakang",
-    city: "Tangerang Selatan, 02 April 2016",
-    rating: 5,
-    quote:
-      "Buku yang ditulis oleh Ustadz Imat ini, menurut saya sangat membantu para guru untuk mengecek dan memperbaiki hafalan anak-anak didiknya, dan para orang tua yang akan mengevaluasi anak-anak mereka, karena ada data hafalan secara tafshil ayat per ayat bukan surat per surat.",
+    frontImage: "/images/covers/aqidah-1-front.jpg",
+    backImage: "/images/covers/aqidah-1-back.jpg",
+    imageFit: "cover",
   },
 ];
 
@@ -675,7 +559,7 @@ export const AUTHOR_PROFILE = {
   bookCategories: [
     {
       category: "1. Bidang Tahfizh Al-Qur'an",
-      items: ["Buku Tahfizh Metode Ayat: Hafal Ayatnya, Faham Artinya (Juz 30 & Juz 29)"],
+      items: ["Buku Tahfizh Metode Ayat: Hafal Ayatnya, Faham Artinya (Juz 30)"],
     },
     {
       category: "2. Bidang Motivasi dan Spiritualitas",

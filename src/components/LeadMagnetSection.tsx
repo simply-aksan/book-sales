@@ -45,14 +45,14 @@ export function LeadMagnetSection() {
       className="relative bg-paper bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-crimson bg-halftone-red p-8 text-cream sm:p-12 lg:p-14 shadow-[8px_8px_0_#1E1415]">
+        <div className="relative overflow-hidden rounded-3xl border border-ink/15 bg-crimson bg-halftone-red p-8 text-cream sm:p-12 lg:p-14 shadow-[0_24px_54px_-18px_rgba(30,20,21,0.34)]">
           <CropMarks tone="light" />
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <RisoSticker tone="gold" tilt="-rotate-2">
+              <RisoSticker tone="gold">
                 <FilePdf size={14} weight="bold" />
-                <span>Gratis · 24 Halaman PDF</span>
+                <span>Gratis · Cuplikan PDF Juz 30</span>
               </RisoSticker>
 
               <h2 className="mt-5 font-editorial font-bold text-4xl leading-[1.04] tracking-[-0.02em] text-cream sm:text-5xl">
@@ -62,15 +62,15 @@ export function LeadMagnetSection() {
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-cream/90 max-w-[44ch]">
-                Kami kirimkan cuplikan Bab 1 buku {FEATURED_BOOK.title} plus
-                lembar peta Rotasi Muroja&apos;ah 7-3-1 langsung ke WhatsApp atau
-                email Anda—gratis.
+                Kami kirimkan cuplikan Bab 1 {FEATURED_BOOK.title} (Juz 30) plus
+                lembar contoh penilaian ayat langsung ke WhatsApp atau email
+                Anda—gratis.
               </p>
             </div>
 
             <div className="lg:col-span-6">
               {submitted ? (
-                <div className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1E1415]">
+                <div className="rounded-2xl border border-ink/15 bg-cream p-6 text-ink space-y-4 shadow-[0_18px_40px_-16px_rgba(30,20,21,0.28)]">
                   <div className="flex items-center gap-3 text-crimson">
                     <CheckCircle size={26} weight="fill" />
                     <span className="font-editorial font-bold text-2xl text-ink">
@@ -88,7 +88,7 @@ export function LeadMagnetSection() {
                       href={sampleWaLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink shadow-[3px_3px_0_#1E1415] hover:bg-gold-soft"
+                      className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink shadow-md hover:bg-gold-soft"
                     >
                       <WhatsappLogo size={17} weight="fill" />
                       <span>Ambil via WhatsApp</span>
@@ -100,7 +100,7 @@ export function LeadMagnetSection() {
                         setContact("");
                         setName("");
                       }}
-                      className="rounded-full border-2 border-ink/30 px-4 py-3 text-xs font-semibold text-ink hover:border-ink cursor-pointer"
+                      className="rounded-full border border-ink/25 px-4 py-3 text-xs font-semibold text-ink hover:border-ink cursor-pointer"
                     >
                       Kirim ke kontak lain
                     </button>
@@ -109,7 +109,7 @@ export function LeadMagnetSection() {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-2xl border-2 border-ink bg-cream p-6 text-ink space-y-4 shadow-[5px_5px_0_#1E1415]"
+                  className="rounded-2xl border border-ink/15 bg-cream p-6 text-ink space-y-4 shadow-[0_18px_40px_-16px_rgba(30,20,21,0.28)]"
                   noValidate
                 >
                   <div className="space-y-1.5">

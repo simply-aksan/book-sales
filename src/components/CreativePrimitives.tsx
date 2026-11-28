@@ -63,7 +63,7 @@ export function EditorialHoverText({
             const globalIdx = startOffset + charIdx;
             const isActive = Boolean(activeChars[globalIdx]);
             const isFirst = accentFirstLetter && globalIdx === 0;
-            const tiltClass = globalIdx % 2 === 0 ? "-rotate-6" : "rotate-6";
+            const tiltClass = globalIdx % 2 === 0 ? "-rotate-3" : "rotate-3";
             return (
               <span
                 key={globalIdx}
@@ -71,7 +71,7 @@ export function EditorialHoverText({
                 onMouseEnter={() => triggerChar(globalIdx)}
                 className={`inline-block transition-all duration-200 will-change-transform ${
                   isActive
-                    ? `italic ${hoverColor} -translate-y-1.5 scale-[1.09] ${tiltClass}`
+                    ? `italic ${hoverColor} -translate-y-1 scale-[1.06] ${tiltClass}`
                     : isFirst
                       ? `italic ${hoverColor}`
                       : ""
@@ -148,30 +148,30 @@ export function MagneticButton({
 
   const variantClasses: Record<string, string> = {
     crimson:
-      "bg-crimson text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-coral-deep hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[5px_5px_0_#1E1415] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1E1415]",
+      "bg-crimson text-cream border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-coral-deep hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(30,20,21,0.42)] active:translate-y-0",
     "red-deep":
-      "bg-red-deep text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-crimson hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[5px_5px_0_#1E1415] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1E1415]",
+      "bg-red-deep text-cream border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-crimson hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(30,20,21,0.42)] active:translate-y-0",
     gold:
-      "bg-gold text-ink border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-gold-soft hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[5px_5px_0_#1E1415] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1E1415]",
+      "bg-gold text-ink border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-gold-soft hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(30,20,21,0.42)] active:translate-y-0",
     cream:
-      "bg-cream text-ink border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-gold active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#1E1415]",
+      "bg-cream text-ink border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.3)] hover:bg-gold hover:-translate-y-0.5 active:translate-y-0",
     "outline-ink":
-      "bg-cream text-ink border-2 border-ink font-semibold shadow-[3px_3px_0_#C8282B] hover:bg-gold active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#C8282B]",
+      "bg-cream text-ink border border-ink/25 font-semibold shadow-[0_10px_24px_-12px_rgba(30,20,21,0.22)] hover:border-crimson hover:bg-gold/90 hover:-translate-y-0.5 active:translate-y-0",
     "outline-cream":
-      "bg-transparent text-cream border-2 border-cream/85 font-semibold shadow-[3px_3px_0_#1E1415] hover:bg-cream hover:text-red-deep active:translate-x-[2px] active:translate-y-[2px]",
+      "bg-red-deep/35 text-cream border border-cream/70 font-semibold shadow-[0_10px_24px_-12px_rgba(30,20,21,0.35)] hover:bg-cream hover:text-red-deep hover:-translate-y-0.5 active:translate-y-0",
     // Legacy aliases mapped cleanly to Red Riso
     coral:
-      "bg-crimson text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-coral-deep active:translate-x-[2px] active:translate-y-[2px]",
+      "bg-crimson text-cream border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-coral-deep hover:-translate-y-0.5 active:translate-y-0",
     teal:
-      "bg-red-deep text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-crimson active:translate-x-[2px] active:translate-y-[2px]",
+      "bg-red-deep text-cream border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-crimson hover:-translate-y-0.5 active:translate-y-0",
     mustard:
-      "bg-gold text-ink border-2 border-ink font-semibold shadow-[4px_4px_0_#1E1415] hover:bg-gold-soft active:translate-x-[2px] active:translate-y-[2px]",
+      "bg-gold text-ink border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-gold-soft hover:-translate-y-0.5 active:translate-y-0",
     "outline-dark":
-      "bg-transparent text-cream border-2 border-cream/85 font-semibold shadow-[3px_3px_0_#F2B63D] hover:bg-cream hover:text-red-deep",
+      "bg-transparent text-cream border border-cream/75 font-semibold shadow-sm hover:bg-cream hover:text-red-deep",
     "outline-light":
-      "bg-cream text-ink border-2 border-ink font-semibold shadow-[3px_3px_0_#C8282B] hover:bg-gold",
+      "bg-cream text-ink border border-ink/25 font-semibold shadow-sm hover:bg-gold",
     ink:
-      "bg-ink text-cream border-2 border-ink font-semibold shadow-[4px_4px_0_#C8282B] hover:bg-red-deep",
+      "bg-ink text-cream border border-ink/20 font-semibold shadow-[0_12px_28px_-10px_rgba(30,20,21,0.34)] hover:bg-red-deep",
   };
 
   const baseClass = `inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm tracking-wide transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${variantClasses[variant]} ${className}`;
@@ -211,8 +211,8 @@ export function MagneticButton({
  * Playful 16-point scalloped riso-print rotating stamp seal.
  */
 export function RotatingSeal({
-  text = "IMAT ACADEMY · AYAT LEARNING · 2 BUKU UTAMA · ",
-  centerLabel = "2",
+  text = "IMAT ACADEMY · METODE AYAT · JUZ 30 · ",
+  centerLabel = "60K",
   size = 114,
   tone = "gold",
 }: {
@@ -237,7 +237,7 @@ export function RotatingSeal({
   return (
     <div
       style={{ width: size, height: size }}
-      className="relative select-none pointer-events-none drop-shadow-[3px_4px_0_rgba(30,20,21,0.35)]"
+      className="relative select-none pointer-events-none drop-shadow-[0_10px_20px_rgba(30,20,21,0.28)]"
       aria-hidden="true"
     >
       <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
@@ -298,7 +298,7 @@ export function RotatingSeal({
 export function RisoSticker({
   children,
   tone = "gold",
-  tilt = "-rotate-2",
+  tilt = "rotate-0",
   className = "",
 }: {
   children: ReactNode;
@@ -307,15 +307,15 @@ export function RisoSticker({
   className?: string;
 }) {
   const toneClass = {
-    gold: "bg-gold text-ink border-ink",
-    crimson: "bg-crimson text-cream border-ink",
-    "red-deep": "bg-red-deep text-cream border-ink",
-    cream: "bg-cream text-ink border-ink",
+    gold: "bg-gold text-ink border-ink/15",
+    crimson: "bg-crimson text-cream border-ink/15",
+    "red-deep": "bg-red-deep text-cream border-ink/15",
+    cream: "bg-cream text-ink border-ink/15",
   }[tone];
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-[3px_3px_0_#1E1415] ${toneClass} ${tilt} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-sm ${toneClass} ${tilt} ${className}`}
     >
       {children}
     </span>
@@ -329,7 +329,7 @@ export function KineticMarquee({ items }: { items: string[] }) {
   const repeated = [...items, ...items, ...items, ...items];
   return (
     <div
-      className="relative w-full overflow-hidden border-y-2 border-ink bg-gold bg-halftone-gold py-3.5 select-none"
+      className="relative w-full overflow-hidden border-y border-ink/15 bg-gold bg-halftone-gold py-3.5 select-none"
       aria-label="Sorotan IMAT Academy Ayat Learning"
     >
       <div className="animate-marquee items-center gap-7">
@@ -366,24 +366,24 @@ export function CropMarks({
 }: {
   tone?: "light" | "dark";
 }) {
-  const color = tone === "light" ? "border-cream/40" : "border-ink/35";
+  const color = tone === "light" ? "border-cream/30" : "border-ink/20";
   return (
     <>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 border-t-2 border-l-2 ${color}`}
+        className={`pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l ${color}`}
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-3 right-3 h-3.5 w-3.5 border-t-2 border-r-2 ${color}`}
+        className={`pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r ${color}`}
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-3 left-3 h-3.5 w-3.5 border-b-2 border-l-2 ${color}`}
+        className={`pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l ${color}`}
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-3 right-3 h-3.5 w-3.5 border-b-2 border-r-2 ${color}`}
+        className={`pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r ${color}`}
       />
     </>
   );

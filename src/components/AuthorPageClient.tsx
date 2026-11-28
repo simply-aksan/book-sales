@@ -59,9 +59,9 @@ export function AuthorPageClient() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="relative lg:col-span-5"
             >
-              <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-cream p-3 shadow-[8px_8px_0_#C8282B] sm:-rotate-1">
+              <div className="relative overflow-hidden rounded-2xl border border-ink/15 bg-cream p-3 shadow-[0_22px_48px_-18px_rgba(30,20,21,0.22)]">
                 <CropMarks tone="dark" />
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-ink/20">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-ink/15">
                   <Image
                     src="/images/author-study.jpg"
                     alt={`Ruang kajian dan naskah ${AUTHOR_PROFILE.fullName}`}
@@ -74,7 +74,7 @@ export function AuthorPageClient() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
                   />
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xl border-2 border-ink bg-gold px-4 py-2.5 shadow-[3px_3px_0_#1E1415]">
+                  <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-ink/15 bg-gold px-4 py-2.5 shadow-md">
                     <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
                       {AUTHOR_PROFILE.birthInfo}
                     </div>
@@ -245,7 +245,7 @@ export function AuthorPageClient() {
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             {/* Left: Pendidikan Formal (6 items) + Fokus Pengabdian (7 items) */}
             <div className="space-y-12 lg:col-span-5">
-              <div className="rounded-3xl border-2 border-ink bg-cream p-7 shadow-[6px_6px_0_#C8282B]">
+              <div className="rounded-3xl border border-ink/15 bg-cream p-7 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)]">
                 <div className="flex items-center gap-2.5 text-crimson">
                   <GraduationCap size={24} weight="bold" />
                   <h2 className="font-editorial font-bold text-3xl text-ink">
@@ -255,7 +255,7 @@ export function AuthorPageClient() {
                 <ol className="mt-6 space-y-3.5 text-sm text-ink">
                   {AUTHOR_PROFILE.education.map((edu, idx) => (
                     <li key={edu} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-gold font-mono text-[11px] font-bold text-ink">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink/20 bg-gold font-mono text-[11px] font-bold text-ink">
                         {idx + 1}
                       </span>
                       <span className="leading-relaxed">{edu}</span>
@@ -264,7 +264,7 @@ export function AuthorPageClient() {
                 </ol>
               </div>
 
-              <div className="rounded-3xl border-2 border-ink bg-cream p-7 shadow-[6px_6px_0_#7E1418]">
+              <div className="rounded-3xl border border-ink/15 bg-cream p-7 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)]">
                 <h3 className="font-editorial font-bold text-2xl text-ink">
                   Fokus Pengabdian &amp; Pengembangan Keilmuan
                 </h3>
@@ -320,7 +320,7 @@ export function AuthorPageClient() {
               </div>
 
               {/* 5 Bidang Karya Tulis */}
-              <div className="relative rounded-3xl border-2 border-ink bg-gold p-7 sm:p-8 shadow-[6px_6px_0_#1E1415]">
+              <div className="relative rounded-3xl border border-ink/15 bg-gold p-7 sm:p-8 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.18)]">
                 <CropMarks tone="dark" />
                 <h3 className="font-editorial font-bold text-3xl text-ink">
                   Karya Tulis &amp; Buku (5 Bidang)
@@ -329,7 +329,7 @@ export function AuthorPageClient() {
                   {AUTHOR_PROFILE.bookCategories.map((cat) => (
                     <div
                       key={cat.category}
-                      className="rounded-xl border-2 border-ink bg-cream p-4"
+                      className="rounded-xl border border-ink/15 bg-cream p-4"
                     >
                       <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-crimson">
                         {cat.category}
@@ -373,11 +373,11 @@ export function AuthorPageClient() {
             </Link>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
             {allBooks.map((book) => (
               <div
                 key={book.id}
-                className="flex flex-col items-center gap-6 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[5px_5px_0_#1E1415] sm:flex-row sm:items-start sm:p-8"
+                className="flex flex-col items-center gap-6 rounded-2xl border border-ink/15 bg-paper p-6 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)] sm:flex-row sm:items-start sm:p-8"
               >
                 <div className="shrink-0">
                   <InteractiveBook3D

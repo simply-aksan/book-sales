@@ -97,10 +97,10 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label="Buka menu navigasi"
-              className={`inline-flex h-[36px] items-center gap-1.5 rounded-full border-2 border-ink px-3 text-[11.5px] font-semibold tracking-[0.02em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden ${
+              className={`inline-flex h-[36px] items-center gap-1.5 rounded-full border border-ink/20 px-3 text-[11.5px] font-semibold tracking-[0.02em] shadow-sm transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden ${
                 menuOpen
-                  ? "bg-red-deep text-cream shadow-[2px_2px_0_#1E1415]"
-                  : "bg-cream/95 text-ink shadow-[2px_2px_0_#1E1415]"
+                  ? "bg-red-deep text-cream"
+                  : "bg-cream/95 text-ink"
               }`}
             >
               {menuOpen ? (
@@ -121,12 +121,12 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`inline-flex h-[34px] items-center rounded-full border-2 px-3 text-[11.5px] font-semibold tracking-[0.02em] whitespace-nowrap transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                    className={`inline-flex h-[34px] items-center rounded-full border px-3.5 text-[11.5px] font-semibold tracking-[0.02em] whitespace-nowrap transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                       active
                         ? isLightBehind
-                          ? "border-ink bg-crimson text-cream shadow-[2px_2px_0_#1E1415]"
-                          : "border-ink bg-gold text-ink shadow-[2px_2px_0_#1E1415]"
-                        : "border-ink/80 bg-cream/95 text-ink shadow-[2px_2px_0_rgba(30,20,21,0.18)] hover:bg-gold-soft"
+                          ? "border-crimson bg-crimson text-cream shadow-sm"
+                          : "border-gold bg-gold text-ink shadow-sm"
+                        : "border-ink/15 bg-cream/95 text-ink shadow-sm hover:bg-gold-soft"
                     }`}
                   >
                     {link.shortLabel}
@@ -191,7 +191,7 @@ export function Navbar() {
               }`}
             >
               <span>{SITE_CONFIG.brandSubline}</span>
-              <span>2 Buku Utama</span>
+              <span>Metode Ayat · Juz 30</span>
             </div>
 
             <button
@@ -212,7 +212,7 @@ export function Navbar() {
                 });
               }}
               aria-label="Pesan Buku Sekarang"
-              className={`group inline-flex h-[36px] sm:h-[34px] shrink-0 items-center gap-1.5 sm:gap-2 rounded-full border-2 border-ink pr-1.5 pl-3 sm:pl-3.5 text-[11.5px] font-semibold tracking-[0.02em] whitespace-nowrap shadow-[3px_3px_0_#1E1415] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              className={`group inline-flex h-[36px] sm:h-[34px] shrink-0 items-center gap-1.5 sm:gap-2 rounded-full border border-ink/20 pr-1.5 pl-3 sm:pl-3.5 text-[11.5px] font-semibold tracking-[0.02em] whitespace-nowrap shadow-md transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 isLightBehind
                   ? "bg-crimson text-cream hover:bg-coral-deep"
                   : "bg-gold text-ink hover:bg-gold-soft"
@@ -222,7 +222,7 @@ export function Navbar() {
                 Pesan<span className="hidden sm:inline"> Buku</span>
               </span>
               <span
-                className={`inline-flex h-[24px] w-[24px] sm:h-[22px] sm:w-[22px] items-center justify-center rounded-full border border-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                className={`inline-flex h-[24px] w-[24px] sm:h-[22px] sm:w-[22px] items-center justify-center rounded-full border border-ink/20 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                   isLightBehind
                     ? "bg-gold text-ink"
                     : "bg-crimson text-cream"
@@ -239,7 +239,7 @@ export function Navbar() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Navigasi seluler"
-            className="pointer-events-auto mt-2.5 w-full max-w-[270px] rounded-2xl border-2 border-ink bg-cream/98 p-2 shadow-[6px_6px_0_#1E1415] backdrop-blur-md lg:hidden"
+            className="pointer-events-auto mt-2.5 w-full max-w-[270px] rounded-2xl border border-ink/20 bg-cream/98 p-2 shadow-xl backdrop-blur-md lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => {

@@ -4,153 +4,126 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowsClockwise,
+  BookOpen,
   ShoppingBagOpen,
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import {
   ADDITIONAL_WORKS,
   AUTHOR_PROFILE,
+  CATALOG_BOOKS,
+  CATALOG_CATEGORIES,
   SITE_CONFIG,
-  STANDALONE_SERIES,
   formatRupiah,
-  type BookItem,
-  type StandaloneSeries,
+  type CatalogBookItem,
+  type CatalogCategory,
 } from "@/data/site-content";
 import { useCheckout } from "@/components/CheckoutContext";
 import {
-  CropMarks,
   EditorialHoverText,
   MagneticButton,
   RisoSticker,
 } from "@/components/CreativePrimitives";
-import { InteractiveBook3D } from "@/components/InteractiveBook3D";
 
-function SeriesCard({
-  series,
-  index,
-}: {
-  series: StandaloneSeries;
-  index: number;
-}) {
+function CatalogBookCard({ book }: { book: CatalogBookItem }) {
   const { openCheckout } = useCheckout();
-  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const variant =
-    series.variants[selectedVariantIdx] ?? series.variants[0];
-
-  const bookModel: BookItem = {
-    id: variant.id,
-    slug: variant.id,
-    title: series.title,
-    subtitle: variant.label,
-    seriesTag: series.category,
-    edition: series.format,
-    isbn: "-",
-    pages: 140,
-    format: series.format,
-    price: variant.price,
-    originalPrice: variant.price,
-    supportsTrainingBundle: false,
-    rating: 4.9,
-    reviewCount: 100,
-    coverTone: index === 0 ? "charcoal" : index === 1 ? "cream" : "crimson",
-    accentHex: "#F2B63D",
-    spineLabel: series.title.toUpperCase(),
-    tagline: series.description,
-    shortDescription: series.description,
-    backSynopsis: series.description,
-    backQuote: { text: "", author: "" },
-    frontImage: variant.frontImage,
-    backImage: variant.backImage,
-    imageFit: "contain",
-  };
+  const [showBack, setShowBack] = useState(false);
 
   return (
-    <article className="relative flex flex-col justify-between rounded-3xl border-2 border-ink bg-cream p-6 sm:p-8 shadow-[6px_6px_0_#1E1415]">
-      <CropMarks tone="dark" />
-
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/15 bg-cream shadow-[0_16px_38px_-18px_rgba(30,20,21,0.18)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_24px_48px_-18px_rgba(30,20,21,0.26)]">
+      {/* Full-Bleed Edge-to-Edge Book Cover Stage (Zero White Background) */}
       <div>
-        <div className="flex justify-center">
-          <InteractiveBook3D
-            key={variant.id}
-            book={bookModel}
-            size="sm"
-            allowFlip
-            buttonTone="light"
-            initialTiltY={index === 1 ? -14 : index === 0 ? -22 : 18}
+        <div className="relative aspect-[5/7] w-full overflow-hidden bg-ink/5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={showBack ? book.backImage : book.frontImage}
+            alt={`${book.title} (${showBack ? "Sampul Belakang" : "Sampul Depan"})`}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
+
+          {/* Subtle tactile spine crease on left edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-3"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(0,0,0,0.22), rgba(255,255,255,0.12) 45%, transparent)",
+            }}
+          />
+
+          {/* Flip Front / Back Cover Toggle */}
+          <button
+            type="button"
+            onClick={() => setShowBack((v) => !v)}
+            aria-label={
+              showBack
+                ? `Lihat sampul depan ${book.title}`
+                : `Lihat sampul belakang ${book.title}`
+            }
+            className="absolute right-2.5 bottom-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-cream/95 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink shadow-md backdrop-blur-sm transition-colors hover:bg-gold cursor-pointer"
+          >
+            <ArrowsClockwise
+              size={12}
+              weight="bold"
+              className={`transition-transform duration-300 ${
+                showBack ? "rotate-180" : ""
+              }`}
+            />
+            <span>{showBack ? "Depan" : "Balik"}</span>
+          </button>
         </div>
 
-        <div className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson">
-          {series.category}
-        </div>
-        <h2 className="mt-1.5 font-editorial font-bold text-3xl text-ink">
-          {series.title}
-        </h2>
-        <p className="mt-1 text-xs font-semibold text-ink-muted">
-          {series.subtitle} · {variant.label}
-        </p>
-
-        {/* Grade / Variant Selector Pills when series has multiple grades */}
-        {series.variants.length > 1 && (
-          <div className="mt-4">
-            <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
-              Pilih Kelas / Jilid:
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {series.variants.map((v, vIdx) => {
-                const active = vIdx === selectedVariantIdx;
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => setSelectedVariantIdx(vIdx)}
-                    className={`rounded-full border-2 px-3 py-1 font-mono text-[11px] font-semibold transition-all cursor-pointer ${
-                      active
-                        ? "border-ink bg-crimson text-cream shadow-[2px_2px_0_#1E1415]"
-                        : "border-ink/25 bg-paper text-ink hover:border-ink"
-                    }`}
-                  >
-                    {v.shortLabel}
-                  </button>
-                );
-              })}
-            </div>
+        {/* Card Metadata */}
+        <div className="p-5 pb-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-crimson">
+              {book.category}
+            </span>
+            <span className="rounded-full bg-paper-deep px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink">
+              {book.gradeLabel}
+            </span>
           </div>
-        )}
 
-        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-          {series.description}
-        </p>
+          <h2 className="mt-2 font-editorial font-bold text-xl leading-snug text-ink">
+            {book.title}
+          </h2>
+
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+            {book.description}
+          </p>
+        </div>
       </div>
 
-      <div className="mt-6 border-t-2 border-ink/12 pt-5">
+      {/* Price & Order Footer */}
+      <div className="mt-auto border-t border-ink/10 px-5 py-4">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="font-mono text-2xl font-bold text-crimson tabular-nums">
-            {formatRupiah(variant.price)}
+          <span className="font-mono text-xl font-bold text-crimson tabular-nums">
+            {formatRupiah(book.price)}
           </span>
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+          <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-ink-muted">
             Buku Saja
           </span>
         </div>
 
         <MagneticButton
           variant="crimson"
-          className="mt-4 w-full"
+          className="mt-3 w-full min-h-[42px] py-2.5 text-xs"
           wrapperClassName="block w-full"
           onClick={() =>
             openCheckout({
-              id: variant.id,
-              name: `${series.title} (${variant.shortLabel})`,
-              subtitle: variant.label,
-              bookOnlyPrice: variant.price,
+              id: book.id,
+              name: book.title,
+              subtitle: book.subtitle,
+              bookOnlyPrice: book.price,
               supportsTrainingBundle: false,
               defaultMode: "book-only",
-              quantityLabel: `1 Eks. ${series.title}`,
+              quantityLabel: `1 Eks. ${book.title}`,
             })
           }
         >
-          <ShoppingBagOpen size={17} weight="bold" />
-          <span>Beli Buku Saja</span>
+          <ShoppingBagOpen size={15} weight="bold" />
+          <span>Pesan Buku</span>
         </MagneticButton>
       </div>
     </article>
@@ -159,6 +132,13 @@ function SeriesCard({
 
 export function OtherBooksPageClient() {
   const { openCheckout } = useCheckout();
+  const [activeCategory, setActiveCategory] =
+    useState<CatalogCategory>("Semua");
+
+  const filteredBooks =
+    activeCategory === "Semua"
+      ? CATALOG_BOOKS
+      : CATALOG_BOOKS.filter((b) => b.category === activeCategory);
 
   return (
     <div className="overflow-x-clip bg-paper bg-halftone-paper text-ink">
@@ -166,31 +146,75 @@ export function OtherBooksPageClient() {
         data-nav-tone="light"
         className="mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 lg:px-8"
       >
-        <RisoSticker tone="crimson" tilt="-rotate-2">
-          <span>Edisi Mandiri · Tanpa Paket Pelatihan</span>
+        <RisoSticker tone="crimson">
+          <BookOpen size={14} weight="bold" />
+          <span>Katalog Lengkap · Edisi Mandiri Tanpa Pelatihan</span>
         </RisoSticker>
 
-        <h1 className="mt-5 font-editorial font-bold text-5xl leading-[1.0] tracking-[-0.02em] text-ink sm:text-6xl">
+        <h1 className="mt-5 font-editorial font-bold text-4xl leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl">
           <EditorialHoverText
-            text="Karya lainnya"
+            text="Katalog buku"
             accentFirstLetter
             hoverColor="text-crimson"
           />{" "}
           <span className="italic text-red-deep">
-            dari {AUTHOR_PROFILE.shortName}.
+            karya {AUTHOR_PROFILE.shortName}.
           </span>
         </h1>
 
-        <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-ink-muted">
-          Selain 2 buku utama <strong>Metode Ayat</strong>, berikut koleksi
-          karya tulis beliau di bidang motivasi, aqidah, adab &amp; akhlak, serta
-          ibadah. Klik sampul untuk membalik dan melihat sampul belakang asli.
+        <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-ink-muted">
+          Selain buku utama <strong>Metode Ayat Juz 30</strong>, Anda dapat
+          memesan seluruh judul karya beliau secara satuan—mulai dari buku
+          motivasi, seri Adab &amp; Akhlak SMP/MTs, hingga seri Aqidah SD/MI
+          Kelas 1–6. Klik tombol <strong>Balik</strong> pada sampul untuk
+          melihat sampul belakangnya.
         </p>
 
-        {/* 3 Interactive Real-Cover Series */}
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {STANDALONE_SERIES.map((series, idx) => (
-            <SeriesCard key={series.id} series={series} index={idx} />
+        {/* Interactive Category Filter Bar */}
+        <div
+          className="mt-8 flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Filter kategori katalog buku"
+        >
+          {CATALOG_CATEGORIES.map((category) => {
+            const active = activeCategory === category;
+            const count =
+              category === "Semua"
+                ? CATALOG_BOOKS.length
+                : CATALOG_BOOKS.filter((b) => b.category === category).length;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveCategory(category)}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-all cursor-pointer ${
+                  active
+                    ? "border-crimson bg-crimson text-cream shadow-md"
+                    : "border-ink/15 bg-cream text-ink hover:border-crimson hover:bg-gold/70"
+                }`}
+              >
+                <span>{category}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
+                    active
+                      ? "bg-red-deep text-gold"
+                      : "bg-paper-deep text-ink-muted"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Full Individual Book Catalog Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredBooks.map((book) => (
+            <CatalogBookCard key={book.id} book={book} />
           ))}
         </div>
 
@@ -204,7 +228,7 @@ export function OtherBooksPageClient() {
               {ADDITIONAL_WORKS.map((work) => (
                 <div
                   key={work.id}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-ink bg-cream p-5 sm:flex-row sm:items-center shadow-[4px_4px_0_#1E1415]"
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-ink/15 bg-cream p-5 sm:flex-row sm:items-center shadow-[0_14px_32px_-16px_rgba(30,20,21,0.16)]"
                 >
                   <div>
                     <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-crimson">
@@ -234,7 +258,7 @@ export function OtherBooksPageClient() {
                             quantityLabel: `1 Eks. ${work.title}`,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-gold px-4 py-2 text-xs font-semibold text-ink shadow-[2px_2px_0_#1E1415] hover:bg-gold-soft cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-gold px-4 py-2 text-xs font-semibold text-ink shadow-sm hover:bg-gold-soft cursor-pointer"
                       >
                         <ShoppingBagOpen size={14} weight="bold" />
                         <span>Pesan</span>
@@ -246,7 +270,7 @@ export function OtherBooksPageClient() {
                         )}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-crimson px-4 py-2 text-xs font-semibold text-cream shadow-[2px_2px_0_#1E1415] hover:bg-coral-deep"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-crimson px-4 py-2 text-xs font-semibold text-cream shadow-sm hover:bg-coral-deep"
                       >
                         <WhatsappLogo size={14} weight="fill" />
                         <span>Tanya WA</span>
@@ -259,11 +283,11 @@ export function OtherBooksPageClient() {
           </div>
 
           {/* Full Catalog Poster */}
-          <div className="rounded-3xl border-2 border-ink bg-cream p-5 shadow-[6px_6px_0_#C8282B] lg:col-span-5">
+          <div className="rounded-3xl border border-ink/15 bg-cream p-5 shadow-[0_20px_44px_-18px_rgba(30,20,21,0.18)] lg:col-span-5">
             <div className="font-mono text-xs font-semibold uppercase tracking-wider text-crimson mb-3">
               Daftar Harga Lengkap Katalog
             </div>
-            <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white">
+            <div className="overflow-hidden rounded-2xl border border-ink/15 bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/katalog%20buku%20dan%20harga.jpeg"
@@ -274,28 +298,29 @@ export function OtherBooksPageClient() {
           </div>
         </div>
 
-        {/* Bottom Back-to-Flagship Banner */}
-        <div className="mt-16 rounded-3xl border-2 border-ink bg-red-deep bg-halftone-red p-7 text-cream sm:p-10 shadow-[7px_7px_0_#F2B63D]">
+        {/* Bottom Back-to-Flagship Banner (Juz 30 Only) */}
+        <div className="mt-16 rounded-3xl border border-ink/15 bg-red-deep bg-halftone-red p-7 text-cream sm:p-10 shadow-[0_24px_54px_-18px_rgba(30,20,21,0.38)]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <div className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                 Program Utama {SITE_CONFIG.brandName}
               </div>
               <h2 className="mt-2 font-editorial font-bold text-3xl text-cream sm:text-4xl">
-                Ingin buku Metode Ayat sekaligus ikut Training Online / Offline?
+                Ingin buku Metode Ayat Juz 30 sekaligus ikut Training Online /
+                Offline?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-                Lihat 2 buku utama <strong>Metode Ayat (Juz 30 &amp; Juz 29)</strong>{" "}
-                dengan pilihan paket buku saja atau bundling pelatihan + Grup
-                WhatsApp peserta.
+                Lihat buku utama <strong>Metode Ayat — Juz 30</strong> dengan
+                pilihan paket buku saja atau bundling pelatihan + Grup WhatsApp
+                peserta.
               </p>
             </div>
             <Link
               href="/"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-ink bg-gold px-6 py-3.5 text-sm font-semibold text-ink shadow-[4px_4px_0_#1E1415] transition-all hover:bg-gold-soft"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-ink/20 bg-gold px-6 py-3.5 text-sm font-semibold text-ink shadow-md transition-all hover:bg-gold-soft"
             >
               <ArrowLeft size={16} weight="bold" />
-              <span>Kembali ke Seri Metode Ayat</span>
+              <span>Kembali ke Metode Ayat Juz 30</span>
             </Link>
           </div>
         </div>

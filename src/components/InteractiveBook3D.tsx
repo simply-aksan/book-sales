@@ -569,10 +569,10 @@ export function InteractiveBook3D({
         <button
           type="button"
           onClick={() => setIsFlipped((v) => !v)}
-          className={`mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-full border-2 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-all active:translate-x-[1px] active:translate-y-[1px] cursor-pointer ${
+          className={`mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink/20 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
             buttonTone === "dark"
-              ? "border-ink bg-cream text-ink shadow-[3px_3px_0_#1E1415] hover:bg-gold"
-              : "border-ink bg-cream text-ink shadow-[3px_3px_0_#1E1415] hover:bg-gold"
+              ? "bg-cream text-ink hover:bg-gold"
+              : "bg-cream text-ink hover:bg-gold"
           }`}
         >
           <ArrowsClockwise

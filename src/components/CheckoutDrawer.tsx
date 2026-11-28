@@ -212,7 +212,7 @@ function CheckoutDrawerPanel({
         className="relative z-10 flex h-[100dvh] w-full max-w-lg flex-col border-l-2 border-ink bg-paper text-ink shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b-2 border-ink bg-red-deep px-6 py-5 text-cream">
+        <div className="flex items-center justify-between border-b border-ink/15 bg-red-deep px-6 py-5 text-cream">
           <div>
             <h2
               id="checkout-drawer-title"
@@ -258,7 +258,7 @@ function CheckoutDrawerPanel({
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {/* Selected Item Summary Card */}
-          <div className="rounded-2xl border-2 border-ink bg-cream p-4 shadow-[4px_4px_0_#1E1415]">
+          <div className="rounded-2xl border border-ink/15 bg-cream p-4 shadow-sm">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="font-editorial font-bold text-xl text-ink">
@@ -705,7 +705,7 @@ function CheckoutDrawerPanel({
           {/* STEP 3: Confirmed & WhatsApp Group / Admin Automation */}
           {step === "done" && (
             <div className="mt-6 space-y-5">
-              <div className="rounded-2xl border-2 border-ink bg-gold p-5 text-center shadow-[5px_5px_0_#1E1415]">
+              <div className="rounded-2xl border border-ink/15 bg-gold p-5 text-center shadow-md">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink bg-cream text-crimson">
                   <CheckCircle size={28} weight="fill" />
                 </div>
