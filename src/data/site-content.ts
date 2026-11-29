@@ -62,17 +62,14 @@ export interface AdditionalWork {
 }
 
 export const SITE_CONFIG = {
-  brandName: "IMAT ACADEMY",
-  brandSubline: "Ayat Learning",
-  brandMonogram: "IA",
-  siteUrl: "https://imatacademy-ayatlearning.vercel.app",
-  publisherName: "IMAT Academy · Pustaka Kun 'Aaliman & MKM",
-  whatsappNumber: "6282211100438",
-  whatsappDisplay: "0822-1110-0438",
-  // Ganti dengan link invite resmi Grup WhatsApp Peserta Pelatihan dari admin pelatihan
-  trainingWhatsappGroupUrl:
-    "https://chat.whatsapp.com/IMATAyatLearningDemoGroup",
-  email: "salam@imatacademy.id",
+  brandName: "Ayat Learning Center",
+  brandSubline: "Metode Ayat",
+  brandMonogram: "ALC",
+  siteUrl: "https://ayatlearningcenter.vercel.app",
+  publisherName: "Ayat Learning Center · Pustaka Kun 'Aaliman & MKM",
+  whatsappNumber: "6282211000438",
+  whatsappDisplay: "0822-1100-0438",
+  email: "salam@ayatlearningcenter.id",
   location: "Jl. Pos Giro III No. 15, Kel. Serpong, Kota Tangerang Selatan",
   instagramHandle: "@imatruhimat_official",
   instagramUrl: "https://www.instagram.com/imatruhimat_official/",
@@ -129,30 +126,180 @@ export const FEATURED_BOOK: BookItem = FLAGSHIP_BOOKS[0];
 export const BOOK_ADVANTAGES = [
   {
     number: "01",
-    title: "Kriteria Guru & Kriteria Siswa",
+    title: "Kriteria Guru & Siswa",
     description:
-      "Dilengkapi kriteria guru yang ideal serta kriteria siswa yang siap dan mampu menghafal Al-Qur'an.",
+      "Menetapkan kesiapan guru dan murid sebelum hafalan dimulai agar proses belajar efektif.",
   },
   {
     number: "02",
-    title: "Petunjuk Penggunaan & Metode Mengajar",
+    title: "Panduan & Metode Mengajar",
     description:
-      "Panduan praktis penggunaan buku dan metode mengajar sistematis—mudah diterapkan di sekolah, TPA, Rumah Tahfizh, maupun privat.",
+      "Arahan praktis penggunaan buku dan teknik membimbing santri menghafal ayat demi ayat.",
   },
   {
     number: "03",
-    title: "Kriteria Penilaian Terukur",
+    title: "Penilaian Adab, Tajwid & Lancar",
     description:
-      "Tersedia kriteria penilaian hafalan secara objektif dan terukur per ayat (tafshil ayat per ayat).",
+      "Kolom evaluasi terukur per ayat untuk memantau adab, tajwid, dan kelancaran bacaan.",
   },
 ];
 
 export const TARGET_AUDIENCE = [
-  "Sekolah Islam",
-  "TPA & TPQ",
+  "Sekolah Islam & Qur'ani",
+  "TPA / TPQ",
   "Rumah Tahfizh",
-  "Guru Privat",
+  "Pondok Pesantren",
+  "Guru Tahfizh & Privat",
+  "Orang Tua Pendamping Anak",
 ];
+
+export const BENEFIT_GROUPS = [
+  {
+    id: "guru",
+    badge: "Untuk Pengajar",
+    title: "Bagi Guru & Pembimbing",
+    items: [
+      "Panduan mengajar terstruktur & seragam.",
+      "Acuan kriteria ideal guru dan siswa.",
+      "Tahapan pembelajaran runtut per pertemuan.",
+      "Evaluasi bacaan objektif ayat per ayat.",
+      "Menjaga konsistensi mutu hafalan santri.",
+    ],
+  },
+  {
+    id: "siswa",
+    badge: "Untuk Peserta Didik",
+    title: "Bagi Penghafal Al-Qur'an",
+    items: [
+      "Menghafal lebih terarah dan bertahap.",
+      "Hafal ayatnya sekaligus faham artinya.",
+      "Target hafalan dan muroja'ah terukur.",
+      "Terbimbing menjaga makhraj & tajwid.",
+      "Motivasi tetap terjaga lewat progres jelas.",
+    ],
+  },
+  {
+    id: "lembaga",
+    badge: "Untuk Institusi",
+    title: "Bagi Lembaga Pendidikan",
+    items: [
+      "Menjadi standar kurikulum tahfizh sekolah.",
+      "Menyeragamkan metode antarguru tahfizh.",
+      "Memudahkan penyusunan target kelulusan.",
+      "Monitoring perkembangan santri lebih cepat.",
+      "Siap diterapkan di Sekolah, TPA & Rumah Tahfizh.",
+    ],
+  },
+] as const;
+
+export const USER_EXPERIENCE_HIGHLIGHTS = [
+  "Guru punya pedoman jelas saat membimbing hafalan.",
+  "Santri mudah mengikuti tahapan ayat demi ayat.",
+  "Hafalan disertai pemahaman arti, bukan sekadar bunyi.",
+  "Progres bacaan terpantau lewat kolom penilaian.",
+  "Kegiatan tahfizh lebih terstruktur & mudah dievaluasi.",
+] as const;
+
+export const TRAINING_CURRICULUM = [
+  "Konsep & filosofi Metode Ayat",
+  "Tahapan praktis menghafal Al-Qur'an",
+  "Praktik hafalan & pemahaman arti",
+  "Teknik membimbing peserta didik",
+  "Penerapan kriteria penilaian ayat",
+  "Simulasi kelas & evaluasi ajar",
+] as const;
+
+export const PROMO_COPY = {
+  headline:
+    "Menghafal Al-Qur'an bukan sekadar mengingat ayat, tetapi juga memahami maknanya.",
+  motto: "METODE AYAT — Hafal Ayatnya, Pahami Artinya.",
+  summary:
+    "Mengintegrasikan kriteria guru & siswa, metode mengajar praktis, serta penilaian terukur—dilengkapi pembekalan bagi guru dan lembaga.",
+  closingTitle:
+    "Hadirkan pembelajaran Al-Qur'an yang lebih bermakna dan terarah.",
+  closingParagraphs: [
+    "Metode Ayat bukan sekadar buku catatan setoran, melainkan panduan membangun sistem belajar tahfizh yang terukur di sekolah maupun di rumah.",
+  ],
+} as const;
+
+export const PAIN_POINTS = [
+  "Santri cepat setor banyak surat, tapi baru sepekan hafalannya mudah lupa?",
+  "Anak lancar melafalkan ayat, tetapi belum memahami arti yang dibacanya?",
+  "Sulit menilai mutu bacaan karena mutaba'ah hanya mencentang lulus per surat?",
+  "Tiap guru mengajar dengan cara berbeda karena belum ada panduan yang seragam?",
+] as const;
+
+export const METHOD_COMPARISON = [
+  {
+    aspect: "Fokus Hafalan",
+    conventional: "Umumnya hanya mengejar setoran bunyi per surat.",
+    metodeAyat:
+      "Hafal ayat sekaligus terjemah perkata agar ingatan jauh lebih kuat.",
+  },
+  {
+    aspect: "Standar Penilaian",
+    conventional: "Sebatas centang selesai tanpa rincian kualitas.",
+    metodeAyat:
+      "Penilaian tafshil per ayat mencakup Adab, Tajwid, dan Kelancaran.",
+  },
+  {
+    aspect: "Kesiapan Kelas",
+    conventional: "Langsung setor tanpa acuan kesiapan guru & siswa.",
+    metodeAyat:
+      "Ada Kriteria Guru Ideal & Siswa Siap sebelum hafalan dimulai.",
+  },
+  {
+    aspect: "Panduan Mengajar",
+    conventional: "Bergantung pada kebiasaan tiap pengajar.",
+    metodeAyat:
+      "Dilengkapi petunjuk mengajar sistematis yang mudah diseragamkan.",
+  },
+  {
+    aspect: "Pendampingan",
+    conventional: "Beli buku lalu belajar sendiri tanpa arahan.",
+    metodeAyat:
+      "Tersedia opsi Training Online / Offline & Grup WA pembimbing.",
+  },
+] as const;
+
+// Contoh data social-proof; siap dihubungkan ke webhook/database order aktual jika dibutuhkan
+export const SOCIAL_PROOF_NOTIFICATIONS = [
+  {
+    id: "sp-1",
+    name: "Ustadzah Annisa Novitasari",
+    city: "Tangerang Selatan",
+    product: "Paket Buku + Training Online",
+    timeAgo: "Baru saja",
+  },
+  {
+    id: "sp-2",
+    name: "Pak Hendra Kusuma",
+    city: "Bekasi",
+    product: "Buku Tahfizh Metode Ayat Juz 30",
+    timeAgo: "4 menit lalu",
+  },
+  {
+    id: "sp-3",
+    name: "Ibu Siti Rahmawati",
+    city: "Depok",
+    product: "Paket Buku + Training Offline",
+    timeAgo: "9 menit lalu",
+  },
+  {
+    id: "sp-4",
+    name: "Rumah Tahfizh Al-Fajr",
+    city: "Bandung",
+    product: "Buku Tahfizh Metode Ayat Juz 30",
+    timeAgo: "14 menit lalu",
+  },
+  {
+    id: "sp-5",
+    name: "Ustadz Ahmad Fauzan",
+    city: "Bogor",
+    product: "Seri Aqidah Islami SD/MI",
+    timeAgo: "21 menit lalu",
+  },
+] as const;
 
 export const TRAINING_TIERS = [
   {
@@ -181,8 +328,8 @@ export const TRAINING_TIERS = [
     perks: [
       "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
       "Sesi Training Online bedah modul & teknik mengajar",
-      "Masuk Grup WhatsApp Peserta untuk koordinasi jadwal",
-      "Bimbingan praktik & evaluasi bersama tim IMAT Academy",
+      "Akses Grup WhatsApp Peserta setelah konfirmasi pembayaran di Admin",
+      "Bimbingan praktik & evaluasi bersama tim Ayat Learning Center",
     ],
     ctaLabel: "Ambil Training Online",
     mode: "training-online" as const,
@@ -197,7 +344,7 @@ export const TRAINING_TIERS = [
     perks: [
       "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
       "Sesi Training Offline praktik langsung & simulasi mengajar",
-      "Masuk Grup WhatsApp Peserta untuk info lokasi & jadwal",
+      "Akses Grup WhatsApp Peserta setelah konfirmasi pembayaran di Admin",
       "Cocok untuk guru tahfizh, pengajar TPA, dan Rumah Tahfizh",
     ],
     ctaLabel: "Ambil Training Offline",
@@ -410,7 +557,7 @@ export const OTHER_BOOKS: BookItem[] = [
       "Mengajak setiap muslim mempersiapkan diri sebaik-baiknya sebelum Ramadhan berlalu.",
     backQuote: {
       text: "Menggugah hati agar tidak menyia-nyiakan bulan penuh ampunan.",
-      author: "Pembaca IMAT Academy",
+      author: "Pembaca Ayat Learning Center",
     },
     frontImage: "/images/covers/airtk-front.jpg",
     backImage: "/images/covers/airtk-back.jpg",
@@ -442,7 +589,7 @@ export const OTHER_BOOKS: BookItem[] = [
       "Membentuk karakter Islami pelajar remaja berdasarkan Al-Qur'an dan As-Sunnah.",
     backQuote: {
       text: "Sangat membantu guru dan orang tua membina adab siswa SMP.",
-      author: "Pengajar Mitra IMAT Academy",
+      author: "Pengajar Mitra Ayat Learning Center",
     },
     frontImage: "/images/covers/akhlak-7-front.jpg",
     backImage: "/images/covers/akhlak-7-back.jpg",
@@ -609,27 +756,25 @@ export function buildWhatsAppOrderUrl(params: {
   customerName: string;
   customerPhone: string;
   shippingAddress: string;
-  paymentMethod: string;
   notes?: string;
   utmSource?: string;
 }): string {
   const modeLabel =
     params.purchaseMode === "training-online"
-      ? "Bundling Buku + Training Online (Masuk Grup WA Pelatihan)"
+      ? "Bundling Buku + Training Online"
       : params.purchaseMode === "training-offline"
-        ? "Bundling Buku + Training Offline (Masuk Grup WA Pelatihan)"
+        ? "Bundling Buku + Training Offline"
         : "Beli Buku Saja (Mandiri)";
 
   const lines = [
     `Assalamu'alaikum Admin ${SITE_CONFIG.brandName},`,
-    `Saya ingin mengonfirmasi pesanan dari website ${SITE_CONFIG.brandSubline}:`,
+    `Saya ingin memesan buku dari website ${SITE_CONFIG.brandName}:`,
     ``,
     `*Kode Pesanan:* ${params.orderCode}`,
     `*Produk:* ${params.itemName}`,
     `*Pilihan Paket:* ${modeLabel}`,
     `*Jumlah:* ${params.quantity} paket`,
-    `*Total Pembayaran:* ${formatRupiah(params.totalPrice)}`,
-    `*Metode Pembayaran:* ${params.paymentMethod}`,
+    `*Total Harga Paket:* ${formatRupiah(params.totalPrice)} (belum termasuk ongkir)`,
     ``,
     `*Nama Pemesan:* ${params.customerName}`,
     `*No. WhatsApp:* ${params.customerPhone}`,
@@ -643,7 +788,12 @@ export function buildWhatsAppOrderUrl(params: {
     lines.push(`*Sumber:* ${params.utmSource}`);
   }
 
-  lines.push(``, `Mohon dibantu prosesnya. Terima kasih.`);
+  const closingLine =
+    params.purchaseMode === "book-only"
+      ? "Mohon informasi ongkir dan nomor rekening/QRIS untuk pembayaran. Terima kasih."
+      : "Mohon informasi ongkir, rekening/QRIS untuk pembayaran, serta akses Grup WA Pelatihan setelah konfirmasi. Terima kasih.";
+
+  lines.push(``, closingLine);
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

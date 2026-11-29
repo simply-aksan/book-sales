@@ -32,14 +32,18 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
+  icons: {
+    icon: "/images/logo-alc-light.png",
+    apple: "/images/logo-alc-light.png",
+  },
   title: {
-    default: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline} | Buku & Pelatihan Tahfidz`,
+    default: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline} | Buku & Pelatihan Tahfizh`,
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description: FEATURED_BOOK.tagline,
   keywords: [
-    "IMAT Academy",
-    "Ayat Learning",
+    "Ayat Learning Center",
+    "Metode Ayat",
     "buku metode tahfidz",
     "pelatihan menghafal al-quran",
     "Ustadz Imat",
@@ -53,7 +57,7 @@ export const metadata: Metadata = {
     description: FEATURED_BOOK.tagline,
     images: [
       {
-        url: "/images/author-study.jpg",
+        url: "/images/cover-juz30-front.jpg",
         width: 1200,
         height: 900,
         alt: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline}`,
@@ -64,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.brandSubline}`,
     description: FEATURED_BOOK.tagline,
-    images: ["/images/author-study.jpg"],
+    images: ["/images/cover-juz30-front.jpg"],
   },
 };
 

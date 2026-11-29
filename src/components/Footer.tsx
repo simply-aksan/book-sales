@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -14,12 +15,18 @@ export function Footer() {
   return (
     <footer className="border-t border-cream/15 bg-red-deep bg-halftone-red text-cream">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
           {/* Brand Column */}
-          <div className="lg:col-span-5">
+          <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 bg-gold font-editorial italic font-bold text-lg text-ink shadow-md">
-                {SITE_CONFIG.brandMonogram}
+              <span className="flex h-12 w-14 shrink-0 items-center justify-center">
+                <Image
+                  src="/images/logo-alc-dark.png"
+                  alt="Logo Ayat Learning Center"
+                  width={56}
+                  height={48}
+                  className="h-full w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
+                />
               </span>
               <div>
                 <div className="font-editorial font-bold text-2xl tracking-wide text-cream">
@@ -41,7 +48,7 @@ export function Footer() {
           </div>
 
           {/* Navigation Column */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-3">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Navigasi
             </h2>
@@ -49,6 +56,14 @@ export function Footer() {
               <li>
                 <Link href="/" className="hover:text-gold transition-colors">
                   Beranda · Metode Ayat Juz 30
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#manfaat-metode-ayat"
+                  className="hover:text-gold transition-colors"
+                >
+                  Keunggulan &amp; Manfaat
                 </Link>
               </li>
               <li>
@@ -95,7 +110,7 @@ export function Footer() {
           </div>
 
           {/* Contact & Real Socials Column */}
-          <div className="lg:col-span-4">
+          <div className="md:col-span-4">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Pemesanan &amp; Media Sosial
             </h2>

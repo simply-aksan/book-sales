@@ -62,10 +62,10 @@ function readCurrentUtm(): string {
     const campaign = params.get("utm_campaign");
     const combined = [source, campaign].filter(Boolean).join(" / ");
     if (combined) {
-      window.sessionStorage.setItem("imat_academy_utm", combined);
+      window.sessionStorage.setItem("ayat_learning_center_utm", combined);
       return combined;
     }
-    return window.sessionStorage.getItem("imat_academy_utm") ?? "";
+    return window.sessionStorage.getItem("ayat_learning_center_utm") ?? "";
   } catch {
     return "";
   }

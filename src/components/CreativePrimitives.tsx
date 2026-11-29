@@ -211,7 +211,7 @@ export function MagneticButton({
  * Playful 16-point scalloped riso-print rotating stamp seal.
  */
 export function RotatingSeal({
-  text = "IMAT ACADEMY · METODE AYAT · JUZ 30 · ",
+  text = "AYAT LEARNING CENTER · METODE AYAT · ",
   centerLabel = "60K",
   size = 114,
   tone = "gold",
@@ -293,17 +293,15 @@ export function RotatingSeal({
 }
 
 /**
- * Playful tilted riso sticker tag for callouts & badges.
+ * Riso sticker tag for callouts & badges (always straight, no tilt).
  */
 export function RisoSticker({
   children,
   tone = "gold",
-  tilt = "rotate-0",
   className = "",
 }: {
   children: ReactNode;
   tone?: "gold" | "crimson" | "red-deep" | "cream";
-  tilt?: string;
   className?: string;
 }) {
   const toneClass = {
@@ -315,7 +313,7 @@ export function RisoSticker({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-sm ${toneClass} ${tilt} ${className}`}
+      className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] shadow-sm sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em] ${toneClass} ${className}`}
     >
       {children}
     </span>
@@ -330,7 +328,7 @@ export function KineticMarquee({ items }: { items: string[] }) {
   return (
     <div
       className="relative w-full overflow-hidden border-y border-ink/15 bg-gold bg-halftone-gold py-3.5 select-none"
-      aria-label="Sorotan IMAT Academy Ayat Learning"
+      aria-label="Sorotan Ayat Learning Center"
     >
       <div className="animate-marquee items-center gap-7">
         {repeated.map((label, idx) => (

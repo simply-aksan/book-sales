@@ -63,10 +63,10 @@ export function ContactPageClient() {
         data-nav-tone="light"
         className="mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-24 lg:px-8"
       >
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 lg:gap-14">
           {/* Left Direct Channels & Context */}
-          <div className="lg:col-span-5">
-            <RisoSticker tone="crimson" tilt="-rotate-2">
+          <div className="md:col-span-5">
+            <RisoSticker tone="crimson">
               <span>Hubungi Tim {SITE_CONFIG.brandName}</span>
             </RisoSticker>
 
@@ -191,7 +191,7 @@ export function ContactPageClient() {
           </div>
 
           {/* Right Interactive Form on Cream Riso Card */}
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7">
             <div className="relative rounded-3xl border border-ink/15 bg-cream p-7 text-ink sm:p-11 shadow-[0_20px_48px_-18px_rgba(30,20,21,0.18)]">
               <CropMarks tone="dark" />
 
@@ -258,7 +258,7 @@ export function ContactPageClient() {
                             key={item}
                             type="button"
                             onClick={() => setTopic(item)}
-                            className={`rounded-full border-2 px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                            className={`min-h-[44px] rounded-full border-2 px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                               active
                                 ? "border-ink bg-crimson text-cream shadow-[2px_2px_0_#1E1415]"
                                 : "border-ink/25 bg-paper text-ink hover:border-ink"

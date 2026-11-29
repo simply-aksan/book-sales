@@ -94,6 +94,7 @@ export function InteractiveBook3D({
   book,
   size = "lg",
   allowFlip = true,
+  showFlipButton = true,
   initialTiltY = -20,
   buttonTone = "light",
   className = "",
@@ -101,6 +102,7 @@ export function InteractiveBook3D({
   book: BookItem;
   size?: "sm" | "md" | "lg";
   allowFlip?: boolean;
+  showFlipButton?: boolean;
   initialTiltY?: number;
   buttonTone?: "light" | "dark";
   className?: string;
@@ -565,7 +567,7 @@ export function InteractiveBook3D({
         </motion.div>
       </div>
 
-      {allowFlip && (
+      {allowFlip && showFlipButton && (
         <button
           type="button"
           onClick={() => setIsFlipped((v) => !v)}

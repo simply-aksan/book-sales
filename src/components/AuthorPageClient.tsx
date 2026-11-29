@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   BookBookmark,
+  CaretDown,
   FacebookLogo,
   GraduationCap,
   InstagramLogo,
@@ -39,6 +41,8 @@ const MILESTONE_PILL_STYLES = [
 
 export function AuthorPageClient() {
   const { openCheckout } = useCheckout();
+  const [eduOpen, setEduOpen] = useState(false);
+  const [focusOpen, setFocusOpen] = useState(false);
   const allBooks = [...FLAGSHIP_BOOKS, ...OTHER_BOOKS];
 
   return (
@@ -51,28 +55,28 @@ export function AuthorPageClient() {
         className="relative bg-paper bg-halftone-paper pt-24 pb-16 text-ink sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center md:gap-8 lg:gap-12">
             {/* Editorial Portrait / Study Visual inside Riso Print Frame (5 cols) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="relative lg:col-span-5"
+              className="relative md:col-span-5"
             >
               <div className="relative overflow-hidden rounded-2xl border border-ink/15 bg-cream p-3 shadow-[0_22px_48px_-18px_rgba(30,20,21,0.22)]">
                 <CropMarks tone="dark" />
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-ink/15">
                   <Image
-                    src="/images/author-study.jpg"
-                    alt={`Ruang kajian dan naskah ${AUTHOR_PROFILE.fullName}`}
+                    src="/images/profil-uz-imat.jpeg"
+                    alt={`Foto resmi ${AUTHOR_PROFILE.fullName}`}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
                   />
                   <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-ink/15 bg-gold px-4 py-2.5 shadow-md">
                     <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
@@ -89,7 +93,7 @@ export function AuthorPageClient() {
               <div className="hidden sm:block absolute -bottom-7 -right-5 z-10">
                 <RotatingSeal
                   text="IMAT RUHIMAT · PENDIDIK · PENULIS · "
-                  centerLabel="IA"
+                  centerLabel="ALC"
                   size={108}
                   tone="crimson"
                 />
@@ -101,13 +105,13 @@ export function AuthorPageClient() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 lg:pl-6"
+              className="md:col-span-7 md:pl-2 lg:pl-6"
             >
-              <RisoSticker tone="red-deep" tilt="-rotate-1">
+              <RisoSticker tone="red-deep">
                 <span>{AUTHOR_PROFILE.role}</span>
               </RisoSticker>
 
-              <h1 className="mt-5 font-editorial font-bold text-4xl leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">
+              <h1 className="mt-5 font-editorial font-bold text-4xl leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl md:text-[2.65rem] lg:text-6xl">
                 <EditorialHoverText
                   text={AUTHOR_PROFILE.fullName}
                   accentFirstLetter
@@ -195,12 +199,12 @@ export function AuthorPageClient() {
         className="border-y-2 border-ink bg-red-deep bg-halftone-red py-16 text-cream sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-10 lg:gap-14">
             {/* Left Sticky Pull Quote */}
-            <div className="lg:col-span-5">
-              <div className="lg:sticky lg:top-28">
+            <div className="md:col-span-5">
+              <div className="md:sticky md:top-28">
                 <Quotes size={36} weight="fill" className="text-gold" />
-                <blockquote className="mt-4 font-editorial italic text-3xl leading-[1.2] text-cream sm:text-4xl">
+                <blockquote className="mt-4 font-editorial italic text-2xl sm:text-3xl leading-[1.2] text-cream lg:text-4xl">
                   &ldquo;{AUTHOR_PROFILE.quote}&rdquo;
                 </blockquote>
                 <div className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-gold">
@@ -210,7 +214,7 @@ export function AuthorPageClient() {
             </div>
 
             {/* Right Long-Form Biography */}
-            <div className="lg:col-span-7">
+            <div className="md:col-span-7">
               <h2 className="font-editorial font-bold text-4xl text-cream sm:text-5xl leading-tight">
                 Komitmen &amp;{" "}
                 <span className="italic text-gold">Orientasi Pengabdian</span>
@@ -239,20 +243,38 @@ export function AuthorPageClient() {
          ================================================================= */}
       <section
         data-nav-tone="light"
-        className="bg-paper bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
+        className="bg-paper bg-halftone-paper py-10 text-ink sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 lg:gap-12">
             {/* Left: Pendidikan Formal (6 items) + Fokus Pengabdian (7 items) */}
-            <div className="space-y-12 lg:col-span-5">
-              <div className="rounded-3xl border border-ink/15 bg-cream p-7 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)]">
-                <div className="flex items-center gap-2.5 text-crimson">
-                  <GraduationCap size={24} weight="bold" />
-                  <h2 className="font-editorial font-bold text-3xl text-ink">
-                    Riwayat Pendidikan Formal
-                  </h2>
-                </div>
-                <ol className="mt-6 space-y-3.5 text-sm text-ink">
+            <div className="space-y-5 sm:space-y-10 md:col-span-5">
+              <div className="rounded-3xl border border-ink/15 bg-cream p-5 sm:p-7 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)]">
+                <button
+                  type="button"
+                  onClick={() => setEduOpen((v) => !v)}
+                  aria-expanded={eduOpen}
+                  className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left md:pointer-events-none cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5 text-crimson">
+                    <GraduationCap size={24} weight="bold" className="shrink-0" />
+                    <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-ink">
+                      Riwayat Pendidikan Formal
+                    </h2>
+                  </div>
+                  <CaretDown
+                    size={18}
+                    weight="bold"
+                    className={`shrink-0 text-crimson transition-transform duration-200 md:hidden ${
+                      eduOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                <ol
+                  className={`${
+                    eduOpen ? "mt-5 block" : "hidden md:block md:mt-6"
+                  } space-y-3.5 text-sm text-ink`}
+                >
                   {AUTHOR_PROFILE.education.map((edu, idx) => (
                     <li key={edu} className="flex items-start gap-3">
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink/20 bg-gold font-mono text-[11px] font-bold text-ink">
@@ -264,11 +286,29 @@ export function AuthorPageClient() {
                 </ol>
               </div>
 
-              <div className="rounded-3xl border border-ink/15 bg-cream p-7 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)]">
-                <h3 className="font-editorial font-bold text-2xl text-ink">
-                  Fokus Pengabdian &amp; Pengembangan Keilmuan
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
+              <div className="rounded-3xl border border-ink/15 bg-cream p-5 sm:p-7 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)]">
+                <button
+                  type="button"
+                  onClick={() => setFocusOpen((v) => !v)}
+                  aria-expanded={focusOpen}
+                  className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left md:pointer-events-none cursor-pointer"
+                >
+                  <h3 className="font-editorial font-bold text-xl sm:text-2xl text-ink">
+                    Fokus Pengabdian &amp; Pengembangan Keilmuan
+                  </h3>
+                  <CaretDown
+                    size={18}
+                    weight="bold"
+                    className={`shrink-0 text-crimson transition-transform duration-200 md:hidden ${
+                      focusOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                <ul
+                  className={`${
+                    focusOpen ? "mt-4 block" : "hidden md:block md:mt-4"
+                  } space-y-2.5 text-sm text-ink-muted`}
+                >
                   {AUTHOR_PROFILE.focusAreas.map((area, idx) => (
                     <li key={area} className="flex items-start gap-2.5">
                       <span className="font-mono text-xs font-bold text-crimson mt-0.5">
@@ -282,7 +322,7 @@ export function AuthorPageClient() {
             </div>
 
             {/* Right: Pengalaman & Rekam Jejak Profesional (5 items) + 5 Kategori Karya */}
-            <div className="space-y-12 lg:col-span-7">
+            <div className="space-y-12 md:col-span-7">
               <div>
                 <h2 className="font-editorial font-bold text-4xl text-ink sm:text-5xl">
                   Rekam jejak{" "}
@@ -354,11 +394,11 @@ export function AuthorPageClient() {
       <section
         id="karya-penulis"
         data-nav-tone="light"
-        className="border-t-2 border-ink bg-cream bg-halftone-paper py-16 text-ink sm:py-24 lg:py-28"
+        className="border-t-2 border-ink bg-cream bg-halftone-paper py-10 text-ink sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-editorial font-bold text-4xl text-ink sm:text-5xl">
+            <h2 className="font-editorial font-bold text-3xl text-ink sm:text-5xl">
               Etalase karya{" "}
               <span className="italic text-crimson">
                 {AUTHOR_PROFILE.shortName}
@@ -366,18 +406,18 @@ export function AuthorPageClient() {
             </h2>
             <Link
               href="/karya-lain"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-deep underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-red-deep underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson"
             >
               <span>Buka katalog lengkap Karya Lainnya</span>
               <ArrowRight size={15} weight="bold" />
             </Link>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
             {allBooks.map((book) => (
               <div
                 key={book.id}
-                className="flex flex-col items-center gap-6 rounded-2xl border border-ink/15 bg-paper p-6 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)] sm:flex-row sm:items-start sm:p-8"
+                className="flex flex-col items-center gap-5 sm:gap-6 rounded-2xl border border-ink/15 bg-paper p-5 shadow-[0_18px_40px_-18px_rgba(30,20,21,0.16)] sm:flex-row sm:items-start sm:p-8"
               >
                 <div className="shrink-0">
                   <InteractiveBook3D
@@ -393,13 +433,13 @@ export function AuthorPageClient() {
                     <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-crimson">
                       {book.seriesTag}
                     </div>
-                    <h3 className="mt-1.5 font-editorial font-bold text-3xl text-ink">
+                    <h3 className="mt-1.5 font-editorial font-bold text-2xl sm:text-3xl text-ink">
                       {book.title}
                     </h3>
                     <p className="mt-1 text-xs font-medium text-ink-muted">
                       {book.subtitle}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                    <p className="mt-2.5 sm:mt-3 text-sm leading-relaxed text-ink-muted">
                       {book.tagline}
                     </p>
                   </div>
@@ -426,7 +466,7 @@ export function AuthorPageClient() {
                           quantityLabel: `1 Eks. ${book.title}`,
                         })
                       }
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-4 py-2 text-xs font-semibold text-ink shadow-[3px_3px_0_#1E1415] transition-all hover:bg-gold-soft active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-ink bg-gold px-5 py-2 text-xs font-semibold text-ink shadow-[3px_3px_0_#1E1415] transition-all hover:bg-gold-soft active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
                     >
                       <ShoppingBagOpen size={14} weight="bold" />
                       <span>
