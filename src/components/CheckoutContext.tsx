@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { FLAGSHIP_BOOKS } from "@/data/site-content";
+import { sanitizeUtmValue } from "@/lib/order-security";
 
 export type PurchaseMode =
   | "book-only"
@@ -58,14 +59,18 @@ function readCurrentUtm(): string {
   if (typeof window === "undefined") return "";
   try {
     const params = new URLSearchParams(window.location.search);
-    const source = params.get("utm_source");
-    const campaign = params.get("utm_campaign");
-    const combined = [source, campaign].filter(Boolean).join(" / ");
+    const source = sanitizeUtmValue(params.get("utm_source"));
+    const campaign = sanitizeUtmValue(params.get("utm_campaign"));
+    const combined = sanitizeUtmValue(
+      [source, campaign].filter(Boolean).join(" / ")
+    );
     if (combined) {
       window.sessionStorage.setItem("ayat_learning_center_utm", combined);
       return combined;
     }
-    return window.sessionStorage.getItem("ayat_learning_center_utm") ?? "";
+    return sanitizeUtmValue(
+      window.sessionStorage.getItem("ayat_learning_center_utm")
+    );
   } catch {
     return "";
   }

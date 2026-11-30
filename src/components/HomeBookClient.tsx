@@ -1053,7 +1053,7 @@ export function HomeBookClient() {
           <div className="mt-4 flex items-center justify-center gap-2 text-xs text-cream-muted">
             <ShieldCheck size={16} weight="bold" className="text-gold shrink-0" />
             <span>
-              Garansi ganti buku baru jika rusak saat pengiriman · Admin resmi{" "}
+              Pemesanan &amp; konfirmasi paket langsung melalui Admin resmi{" "}
               {SITE_CONFIG.whatsappDisplay}
             </span>
           </div>

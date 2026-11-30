@@ -96,7 +96,6 @@ export function InteractiveBook3D({
   allowFlip = true,
   showFlipButton = true,
   initialTiltY = -20,
-  buttonTone = "light",
   className = "",
 }: {
   book: BookItem;
@@ -571,11 +570,7 @@ export function InteractiveBook3D({
         <button
           type="button"
           onClick={() => setIsFlipped((v) => !v)}
-          className={`mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink/20 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-md transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
-            buttonTone === "dark"
-              ? "bg-cream text-ink hover:bg-gold"
-              : "bg-cream text-ink hover:bg-gold"
-          }`}
+          className={`mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink/20 bg-cream px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink shadow-md transition-all hover:bg-gold hover:-translate-y-0.5 active:translate-y-0 cursor-pointer`}
         >
           <ArrowsClockwise
             size={14}

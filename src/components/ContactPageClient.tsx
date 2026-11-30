@@ -15,6 +15,7 @@ import {
   SITE_CONFIG,
   buildWhatsAppContactUrl,
 } from "@/data/site-content";
+import { sanitizeMultiline, sanitizeSingleLine } from "@/lib/order-security";
 import {
   CropMarks,
   EditorialHoverText,
@@ -39,20 +40,24 @@ export function ContactPageClient() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2) {
+    const cleanName = sanitizeSingleLine(name, 100);
+    const cleanInstitution = sanitizeSingleLine(institution, 120);
+    const cleanMessage = sanitizeMultiline(message, 600);
+
+    if (cleanName.length < 2) {
       setError("Mohon tuliskan nama lengkap Anda.");
       return;
     }
-    if (message.trim().length < 10) {
+    if (cleanMessage.replace(/\s+/g, "").length < 10) {
       setError("Tuliskan detail keperluan Anda minimal 10 karakter.");
       return;
     }
     setError("");
     const url = buildWhatsAppContactUrl({
       topic,
-      name: name.trim(),
-      institution: institution.trim(),
-      message: message.trim(),
+      name: cleanName,
+      institution: cleanInstitution,
+      message: cleanMessage,
     });
     setSubmittedUrl(url);
   };
@@ -282,8 +287,12 @@ export function ContactPageClient() {
                       <input
                         id="ct-name"
                         type="text"
+                        maxLength={100}
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (error) setError("");
+                        }}
                         placeholder="Nama Anda"
                         className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                       />
@@ -299,6 +308,7 @@ export function ContactPageClient() {
                       <input
                         id="ct-inst"
                         type="text"
+                        maxLength={120}
                         value={institution}
                         onChange={(e) => setInstitution(e.target.value)}
                         placeholder="Contoh: Rumah Tahfizh Al-Fajr"
@@ -317,8 +327,12 @@ export function ContactPageClient() {
                     <textarea
                       id="ct-msg"
                       rows={4}
+                      maxLength={600}
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (error) setError("");
+                      }}
                       placeholder="Tuliskan jumlah pesanan buku, rencana jadwal training, atau pertanyaan Anda..."
                       className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none resize-none"
                     />

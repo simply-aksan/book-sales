@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle, WhatsappLogo } from "@phosphor-icons/react";
 import { SITE_CONFIG, FEATURED_BOOK } from "@/data/site-content";
+import { sanitizeSingleLine } from "@/lib/order-security";
 import {
   CropMarks,
   MagneticButton,
@@ -24,7 +25,8 @@ export function LeadMagnetSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2) {
+    const cleanName = sanitizeSingleLine(name, 80);
+    if (cleanName.length < 2) {
       setError("Tuliskan nama panggilan Anda terlebih dahulu.");
       return;
     }
@@ -32,8 +34,10 @@ export function LeadMagnetSection() {
     setSubmitted(true);
   };
 
+  const cleanName = sanitizeSingleLine(name, 80) || "calon pembaca";
+  const cleanContact = sanitizeSingleLine(contact, 120);
   const sampleWaLink = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Assalamu'alaikum Admin ${SITE_CONFIG.brandName}, saya ${name.trim() || "calon pembaca"}${contact.trim() ? ` (${contact.trim()})` : ""} ingin berkonsultasi mengenai ${topic} untuk ${FEATURED_BOOK.title} (Juz 30).`
+    `Assalamu'alaikum Admin ${SITE_CONFIG.brandName}, saya ${cleanName}${cleanContact ? ` (${cleanContact})` : ""} ingin berkonsultasi mengenai ${topic} untuk ${FEATURED_BOOK.title} (Juz 30).`
   )}`;
 
   return (
@@ -83,7 +87,7 @@ export function LeadMagnetSection() {
                     <a
                       href={sampleWaLink}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink shadow-md hover:bg-gold-soft"
                     >
                       <WhatsappLogo size={17} weight="fill" />
@@ -91,11 +95,7 @@ export function LeadMagnetSection() {
                     </a>
                     <button
                       type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setContact("");
-                        setName("");
-                      }}
+                      onClick={() => setSubmitted(false)}
                       className="min-h-[44px] rounded-full border border-ink/25 px-4 py-2.5 text-xs font-semibold text-ink hover:border-ink cursor-pointer"
                     >
                       Ubah Detail Konsultasi
@@ -143,8 +143,12 @@ export function LeadMagnetSection() {
                     <input
                       id="lead-name"
                       type="text"
+                      maxLength={80}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (error) setError("");
+                      }}
                       placeholder="Contoh: Ibu Rina / Ustadz Farhan"
                       className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                     />
@@ -160,6 +164,7 @@ export function LeadMagnetSection() {
                     <input
                       id="lead-contact"
                       type="text"
+                      maxLength={120}
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="Contoh: TPA Al-Huda · Bekasi"

@@ -1,3 +1,9 @@
+import {
+  sanitizeMultiline,
+  sanitizeSingleLine,
+  sanitizeUtmValue,
+} from "@/lib/order-security";
+
 export interface BookItem {
   id: string;
   slug: string;
@@ -70,7 +76,8 @@ export const SITE_CONFIG = {
   whatsappNumber: "6282211000438",
   whatsappDisplay: "0822-1100-0438",
   email: "salam@ayatlearningcenter.id",
-  location: "Jl. Pos Giro III No. 15, Kel. Serpong, Kota Tangerang Selatan",
+  location:
+    "JL.Masjid Al Barkah Gg H.Mail Cluster Lotus No. 11A Kp Ceger 01/05 Jurangmangu Barat Pondok Aren Tangerang Selatan 15223",
   instagramHandle: "@imatruhimat_official",
   instagramUrl: "https://www.instagram.com/imatruhimat_official/",
   facebookName: "Imat Abuwafa",
@@ -259,45 +266,6 @@ export const METHOD_COMPARISON = [
     conventional: "Beli buku lalu belajar sendiri tanpa arahan.",
     metodeAyat:
       "Tersedia opsi Training Online / Offline & Grup WA pembimbing.",
-  },
-] as const;
-
-// Contoh data social-proof; siap dihubungkan ke webhook/database order aktual jika dibutuhkan
-export const SOCIAL_PROOF_NOTIFICATIONS = [
-  {
-    id: "sp-1",
-    name: "Ustadzah Annisa Novitasari",
-    city: "Tangerang Selatan",
-    product: "Paket Buku + Training Online",
-    timeAgo: "Baru saja",
-  },
-  {
-    id: "sp-2",
-    name: "Pak Hendra Kusuma",
-    city: "Bekasi",
-    product: "Buku Tahfizh Metode Ayat Juz 30",
-    timeAgo: "4 menit lalu",
-  },
-  {
-    id: "sp-3",
-    name: "Ibu Siti Rahmawati",
-    city: "Depok",
-    product: "Paket Buku + Training Offline",
-    timeAgo: "9 menit lalu",
-  },
-  {
-    id: "sp-4",
-    name: "Rumah Tahfizh Al-Fajr",
-    city: "Bandung",
-    product: "Buku Tahfizh Metode Ayat Juz 30",
-    timeAgo: "14 menit lalu",
-  },
-  {
-    id: "sp-5",
-    name: "Ustadz Ahmad Fauzan",
-    city: "Bogor",
-    product: "Seri Aqidah Islami SD/MI",
-    timeAgo: "21 menit lalu",
   },
 ] as const;
 
@@ -766,26 +734,36 @@ export function buildWhatsAppOrderUrl(params: {
         ? "Bundling Buku + Training Offline"
         : "Beli Buku Saja (Mandiri)";
 
+  const safeOrderCode = sanitizeSingleLine(params.orderCode, 32);
+  const safeItemName = sanitizeSingleLine(params.itemName, 120);
+  const safeQty = Math.max(1, Math.min(20, Math.floor(Number(params.quantity) || 1)));
+  const safeTotal = Math.max(0, Math.floor(Number(params.totalPrice) || 0));
+  const safeName = sanitizeSingleLine(params.customerName, 100) || "Calon Pembaca";
+  const safePhone = sanitizeSingleLine(params.customerPhone, 30) || "-";
+  const safeAddress = sanitizeMultiline(params.shippingAddress, 320).replace(/\n+/g, ", ") || "-";
+  const safeNotes = sanitizeSingleLine(params.notes ?? "", 160);
+  const safeUtm = sanitizeUtmValue(params.utmSource);
+
   const lines = [
     `Assalamu'alaikum Admin ${SITE_CONFIG.brandName},`,
     `Saya ingin memesan buku dari website ${SITE_CONFIG.brandName}:`,
     ``,
-    `*Kode Pesanan:* ${params.orderCode}`,
-    `*Produk:* ${params.itemName}`,
+    `*Kode Pesanan:* ${safeOrderCode}`,
+    `*Produk:* ${safeItemName}`,
     `*Pilihan Paket:* ${modeLabel}`,
-    `*Jumlah:* ${params.quantity} paket`,
-    `*Total Harga Paket:* ${formatRupiah(params.totalPrice)} (belum termasuk ongkir)`,
+    `*Jumlah:* ${safeQty} paket`,
+    `*Total Harga Paket:* ${formatRupiah(safeTotal)} (belum termasuk ongkir)`,
     ``,
-    `*Nama Pemesan:* ${params.customerName}`,
-    `*No. WhatsApp:* ${params.customerPhone}`,
-    `*Alamat Pengiriman:* ${params.shippingAddress}`,
+    `*Nama Pemesan:* ${safeName}`,
+    `*No. WhatsApp:* ${safePhone}`,
+    `*Alamat Pengiriman:* ${safeAddress}`,
   ];
 
-  if (params.notes?.trim()) {
-    lines.push(`*Catatan:* ${params.notes.trim()}`);
+  if (safeNotes) {
+    lines.push(`*Catatan:* ${safeNotes}`);
   }
-  if (params.utmSource) {
-    lines.push(`*Sumber:* ${params.utmSource}`);
+  if (safeUtm) {
+    lines.push(`*Sumber:* ${safeUtm}`);
   }
 
   const closingLine =
@@ -804,15 +782,20 @@ export function buildWhatsAppContactUrl(params: {
   institution?: string;
   message: string;
 }): string {
+  const safeTopic = sanitizeSingleLine(params.topic, 120);
+  const safeName = sanitizeSingleLine(params.name, 100);
+  const safeInstitution = sanitizeSingleLine(params.institution ?? "", 120);
+  const safeMessage = sanitizeMultiline(params.message, 600);
+
   const lines = [
     `Assalamu'alaikum Tim ${SITE_CONFIG.brandName},`,
-    `*Keperluan:* ${params.topic}`,
-    `*Nama:* ${params.name}`,
+    `*Keperluan:* ${safeTopic}`,
+    `*Nama:* ${safeName}`,
   ];
-  if (params.institution?.trim()) {
-    lines.push(`*Lembaga/Instansi:* ${params.institution.trim()}`);
+  if (safeInstitution) {
+    lines.push(`*Lembaga/Instansi:* ${safeInstitution}`);
   }
-  lines.push(``, `*Pesan:*`, params.message.trim());
+  lines.push(``, `*Pesan:*`, safeMessage);
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

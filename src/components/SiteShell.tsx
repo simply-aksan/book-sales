@@ -5,7 +5,6 @@ import { CheckoutProvider } from "@/components/CheckoutContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CheckoutDrawer } from "@/components/CheckoutDrawer";
-import { SocialProofToast } from "@/components/SocialProofToast";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -16,7 +15,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Footer />
       <CheckoutDrawer />
       <MobileStickyBar />
-      <SocialProofToast />
     </CheckoutProvider>
   );
 }

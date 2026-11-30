@@ -245,21 +245,23 @@ export function OtherBooksPageClient() {
                   <span className="font-mono text-base font-bold text-crimson tabular-nums">
                     {work.priceNote}
                   </span>
-                  {work.price ? (
+                  {typeof work.price === "number" ? (
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        const unitPrice = work.price;
+                        if (typeof unitPrice !== "number") return;
                         openCheckout({
                           id: work.id,
                           name: work.title,
                           subtitle: work.subtitle,
-                          bookOnlyPrice: work.price!,
+                          bookOnlyPrice: unitPrice,
                           supportsTrainingBundle: false,
                           defaultMode: "book-only",
                           quantityLabel: `1 Eks. ${work.title}`,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-gold px-4 py-2 text-xs font-semibold text-ink shadow-sm hover:bg-gold-soft cursor-pointer"
+                        });
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/20 bg-gold px-4 py-2 text-xs font-semibold text-ink shadow-sm hover:bg-gold-soft cursor-pointer"
                     >
                       <ShoppingBagOpen size={14} weight="bold" />
                       <span>Pesan</span>
@@ -270,8 +272,8 @@ export function OtherBooksPageClient() {
                         `Assalamu'alaikum Admin, saya ingin menanyakan ketersediaan dan harga buku "${work.title}".`
                       )}`}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-crimson px-4 py-2 text-xs font-semibold text-cream shadow-sm hover:bg-coral-deep"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/20 bg-crimson px-4 py-2 text-xs font-semibold text-cream shadow-sm hover:bg-coral-deep"
                     >
                       <WhatsappLogo size={14} weight="fill" />
                       <span>Tanya WA</span>

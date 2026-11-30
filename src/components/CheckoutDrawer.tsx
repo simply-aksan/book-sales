@@ -21,6 +21,16 @@ import {
   buildWhatsAppOrderUrl,
   formatRupiah,
 } from "@/data/site-content";
+import {
+  resolveAuthoritativeUnitPrice,
+  resolveCatalogEntry,
+} from "@/lib/catalog";
+import {
+  MAX_ORDER_QUANTITY,
+  sanitizeMultiline,
+  sanitizeSingleLine,
+  validateOrderInput,
+} from "@/lib/order-security";
 
 type Step = "form" | "confirm";
 
@@ -42,7 +52,6 @@ export function CheckoutDrawer() {
       {isOpen && (
         <CheckoutDrawerPanel
           key={sessionKey}
-          sessionKey={sessionKey}
           selectedItem={selectedItem}
           utmSource={utmSource}
           closeCheckout={closeCheckout}
@@ -53,17 +62,33 @@ export function CheckoutDrawer() {
 }
 
 function CheckoutDrawerPanel({
-  sessionKey,
   selectedItem,
   utmSource,
   closeCheckout,
 }: {
-  sessionKey: number;
   selectedItem: ReturnType<typeof useCheckout>["selectedItem"];
   utmSource: string;
   closeCheckout: () => void;
 }) {
-  const initialMode: PurchaseMode = selectedItem.supportsTrainingBundle
+  const authoritativeEntry = useMemo(
+    () => resolveCatalogEntry(selectedItem.id),
+    [selectedItem.id]
+  );
+
+  const supportsTrainingBundle = authoritativeEntry
+    ? authoritativeEntry.supportsTrainingBundle
+    : selectedItem.supportsTrainingBundle;
+  const bookOnlyPrice = authoritativeEntry
+    ? authoritativeEntry.bookOnlyPrice
+    : selectedItem.bookOnlyPrice;
+  const onlineBundlePrice = authoritativeEntry
+    ? authoritativeEntry.onlineBundlePrice
+    : selectedItem.onlineBundlePrice;
+  const offlineBundlePrice = authoritativeEntry
+    ? authoritativeEntry.offlineBundlePrice
+    : selectedItem.offlineBundlePrice;
+
+  const initialMode: PurchaseMode = supportsTrainingBundle
     ? selectedItem.defaultMode ?? "training-online"
     : "book-only";
 
@@ -75,18 +100,22 @@ function CheckoutDrawerPanel({
   const [shippingAddress, setShippingAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-
-  const orderCode = `ALC-2026-${String(4100 + ((sessionKey * 373) % 5800))}`;
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [allocatedOrderCode, setAllocatedOrderCode] = useState<string | null>(
+    null
+  );
 
   const isTraining =
     purchaseMode === "training-online" || purchaseMode === "training-offline";
 
-  const unitPrice =
-    purchaseMode === "training-online" && selectedItem.onlineBundlePrice
-      ? selectedItem.onlineBundlePrice
-      : purchaseMode === "training-offline" && selectedItem.offlineBundlePrice
-        ? selectedItem.offlineBundlePrice
-        : selectedItem.bookOnlyPrice;
+  const unitPrice = authoritativeEntry
+    ? resolveAuthoritativeUnitPrice(authoritativeEntry, purchaseMode).unitPrice
+    : purchaseMode === "training-online" && onlineBundlePrice
+      ? onlineBundlePrice
+      : purchaseMode === "training-offline" && offlineBundlePrice
+        ? offlineBundlePrice
+        : bookOnlyPrice;
 
   const totalPrice = unitPrice * quantity;
 
@@ -100,19 +129,19 @@ function CheckoutDrawerPanel({
   const whatsappUrl = useMemo(
     () =>
       buildWhatsAppOrderUrl({
-        orderCode,
+        orderCode: allocatedOrderCode ?? "",
         itemName: selectedItem.name,
         purchaseMode,
         quantity,
         totalPrice,
-        customerName: customerName.trim() || "Calon Pembaca",
-        customerPhone: customerPhone.trim() || "-",
-        shippingAddress: shippingAddress.trim() || "-",
+        customerName: sanitizeSingleLine(customerName, 100) || "Calon Pembaca",
+        customerPhone: sanitizeSingleLine(customerPhone, 30) || "-",
+        shippingAddress: sanitizeMultiline(shippingAddress, 320) || "-",
         notes,
         utmSource,
       }),
     [
-      orderCode,
+      allocatedOrderCode,
       selectedItem.name,
       purchaseMode,
       quantity,
@@ -125,25 +154,83 @@ function CheckoutDrawerPanel({
     ]
   );
 
-  const validateAndProceed = (e: React.FormEvent) => {
+  const clearFieldError = (field: string) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+    if (submitError) setSubmitError(null);
+  };
+
+  const validateAndProceed = async (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors: Record<string, string> = {};
-    if (customerName.trim().length < 2) {
-      nextErrors.customerName = "Tuliskan nama lengkap penerima paket.";
-    }
-    const cleanPhone = customerPhone.replace(/\D/g, "");
-    if (cleanPhone.length < 9) {
-      nextErrors.customerPhone =
-        "Masukkan nomor WhatsApp aktif (minimal 9 digit).";
-    }
-    if (shippingAddress.trim().length < 10) {
-      nextErrors.shippingAddress =
-        "Lengkapi alamat pengiriman termasuk kecamatan dan kota.";
+    if (isSubmitting) return;
+
+    const validation = validateOrderInput({
+      itemId: selectedItem.id,
+      purchaseMode,
+      quantity,
+      customerName,
+      customerPhone,
+      shippingAddress,
+      notes,
+    });
+
+    setErrors(validation.errors);
+    setSubmitError(null);
+
+    if (!validation.valid) {
+      return;
     }
 
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    // Reuse the session's already-allocated sequential code if the user edited details
+    if (allocatedOrderCode) {
       setStep("confirm");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/orders/sequence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          itemId: selectedItem.id,
+          purchaseMode,
+          quantity: validation.sanitized.quantity,
+          customerName: validation.sanitized.customerName,
+          customerPhone: validation.sanitized.customerPhone,
+          shippingAddress: validation.sanitized.shippingAddress,
+          notes: validation.sanitized.notes,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        orderCode?: string;
+        error?: string;
+        fields?: Record<string, string>;
+      };
+
+      if (!response.ok || !data.orderCode) {
+        if (data.fields) {
+          setErrors(data.fields);
+        }
+        setSubmitError(
+          data.error ?? "Gagal membuat kode pesanan. Silakan coba lagi."
+        );
+        return;
+      }
+
+      setAllocatedOrderCode(data.orderCode);
+      setStep("confirm");
+    } catch {
+      setSubmitError(
+        "Koneksi terputus saat membuat kode pesanan. Silakan periksa jaringan Anda dan coba lagi."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -261,7 +348,7 @@ function CheckoutDrawerPanel({
                   </span>
                   <button
                     type="button"
-                    onClick={() => setQuantity((q) => Math.min(20, q + 1))}
+                    onClick={() => setQuantity((q) => Math.min(MAX_ORDER_QUANTITY, q + 1))}
                     className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:text-crimson cursor-pointer"
                     aria-label="Tambah jumlah"
                   >
@@ -275,9 +362,9 @@ function CheckoutDrawerPanel({
           {/* 3-OPTION MODE SWITCHER (Step 1) */}
           {step === "form" && (
             <div className="mt-4 sm:mt-5">
-              {selectedItem.supportsTrainingBundle &&
-              selectedItem.onlineBundlePrice &&
-              selectedItem.offlineBundlePrice ? (
+              {supportsTrainingBundle &&
+              onlineBundlePrice &&
+              offlineBundlePrice ? (
                 <div className="space-y-2">
                   <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     Pilih Paket Pembelian
@@ -310,7 +397,7 @@ function CheckoutDrawerPanel({
                         />
                       </div>
                       <div className="mt-1.5 font-mono text-xs sm:text-sm font-bold text-ink tabular-nums">
-                        {formatRupiah(selectedItem.bookOnlyPrice)}
+                        {formatRupiah(bookOnlyPrice)}
                       </div>
                       <div className="mt-0.5 text-[9.5px] sm:text-[10px] text-ink-muted">
                         Mandiri
@@ -344,7 +431,7 @@ function CheckoutDrawerPanel({
                         />
                       </div>
                       <div className="mt-1.5 font-mono text-xs sm:text-sm font-bold text-red-deep tabular-nums">
-                        {formatRupiah(selectedItem.onlineBundlePrice)}
+                        {formatRupiah(onlineBundlePrice)}
                       </div>
                       <div className="mt-0.5 text-[9.5px] sm:text-[10px] font-medium text-ink">
                         Grup WA
@@ -378,7 +465,7 @@ function CheckoutDrawerPanel({
                         />
                       </div>
                       <div className="mt-1.5 font-mono text-xs sm:text-sm font-bold text-red-deep tabular-nums">
-                        {formatRupiah(selectedItem.offlineBundlePrice)}
+                        {formatRupiah(offlineBundlePrice)}
                       </div>
                       <div className="mt-0.5 text-[9.5px] sm:text-[10px] font-medium text-ink">
                         Tatap Muka
@@ -413,8 +500,12 @@ function CheckoutDrawerPanel({
                 <input
                   id="co-name"
                   type="text"
+                  maxLength={100}
                   value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
+                  onChange={(e) => {
+                    setCustomerName(e.target.value);
+                    clearFieldError("customerName");
+                  }}
                   placeholder="Contoh: Hendra Kusuma"
                   className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                 />
@@ -435,8 +526,12 @@ function CheckoutDrawerPanel({
                 <input
                   id="co-phone"
                   type="tel"
+                  maxLength={24}
                   value={customerPhone}
-                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  onChange={(e) => {
+                    setCustomerPhone(e.target.value);
+                    clearFieldError("customerPhone");
+                  }}
                   placeholder="Contoh: 0812-3456-7890"
                   className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                 />
@@ -462,8 +557,12 @@ function CheckoutDrawerPanel({
                 <textarea
                   id="co-address"
                   rows={3}
+                  maxLength={320}
                   value={shippingAddress}
-                  onChange={(e) => setShippingAddress(e.target.value)}
+                  onChange={(e) => {
+                    setShippingAddress(e.target.value);
+                    clearFieldError("shippingAddress");
+                  }}
                   placeholder="Nama jalan, nomor rumah, kecamatan, kota/kabupaten, kode pos"
                   className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none resize-none"
                 />
@@ -484,12 +583,22 @@ function CheckoutDrawerPanel({
                 <input
                   id="co-notes"
                   type="text"
+                  maxLength={160}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Contoh: Rumah Tahfizh / kelas akhir pekan"
                   className="w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus:border-crimson focus:outline-none"
                 />
               </div>
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-crimson bg-red-soft px-3.5 py-2.5 text-xs font-medium text-red-deep"
+                >
+                  {submitError}
+                </div>
+              )}
 
               <div className="rounded-xl border-2 border-ink/20 bg-red-soft/65 p-3.5 text-xs text-ink flex items-start gap-2.5">
                 <ShieldCheck
@@ -500,8 +609,7 @@ function CheckoutDrawerPanel({
                 <span>
                   Pembayaran &amp; ongkir dikonfirmasi langsung lewat WhatsApp
                   Admin resmi (<strong>{SITE_CONFIG.whatsappDisplay}</strong>)
-                  tanpa biaya admin tambahan. Garansi ganti buku baru jika rusak
-                  di perjalanan.
+                  tanpa biaya admin tambahan.
                 </span>
               </div>
             </form>
@@ -522,7 +630,7 @@ function CheckoutDrawerPanel({
                     <>
                       Kode pesanan{" "}
                       <span className="font-mono font-bold text-red-deep">
-                        {orderCode}
+                        {allocatedOrderCode}
                       </span>
                       . Kirim pesanan ini ke WhatsApp Admin (
                       {SITE_CONFIG.whatsappDisplay}) untuk mendapatkan rincian
@@ -534,7 +642,7 @@ function CheckoutDrawerPanel({
                     <>
                       Kode pesanan{" "}
                       <span className="font-mono font-bold text-red-deep">
-                        {orderCode}
+                        {allocatedOrderCode}
                       </span>
                       . Kirim pesanan ini ke WhatsApp Admin (
                       {SITE_CONFIG.whatsappDisplay}) untuk mendapatkan rincian
@@ -601,7 +709,7 @@ function CheckoutDrawerPanel({
               <a
                 href={whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-ink bg-crimson px-6 py-4 text-sm font-semibold text-cream shadow-[4px_4px_0_#1E1415] transition-colors hover:bg-coral-deep active:translate-x-[1px] active:translate-y-[1px]"
               >
                 <WhatsappLogo size={20} weight="fill" className="text-gold" />
@@ -644,10 +752,15 @@ function CheckoutDrawerPanel({
             <button
               type="submit"
               form="checkout-form"
-              className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-crimson px-6 py-3.5 text-sm font-semibold text-cream shadow-[4px_4px_0_#1E1415] transition-all hover:bg-coral-deep active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+              disabled={isSubmitting}
+              className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-crimson px-6 py-3.5 text-sm font-semibold text-cream shadow-[4px_4px_0_#1E1415] transition-all hover:bg-coral-deep active:translate-x-[1px] active:translate-y-[1px] disabled:opacity-60 disabled:cursor-wait cursor-pointer"
             >
               <WhatsappLogo size={18} weight="fill" className="text-gold" />
-              <span>Lanjut ke Ringkasan Pesanan</span>
+              <span>
+                {isSubmitting
+                  ? "Menyiapkan Kode Pesanan..."
+                  : "Lanjut ke Ringkasan Pesanan"}
+              </span>
             </button>
           </div>
         )}
