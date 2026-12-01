@@ -37,7 +37,7 @@ export function LeadMagnetSection() {
   const cleanName = sanitizeSingleLine(name, 80) || "calon pembaca";
   const cleanContact = sanitizeSingleLine(contact, 120);
   const sampleWaLink = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Assalamu'alaikum Admin ${SITE_CONFIG.brandName}, saya ${cleanName}${cleanContact ? ` (${cleanContact})` : ""} ingin berkonsultasi mengenai ${topic} untuk ${FEATURED_BOOK.title} (Juz 30).`
+    `Assalamu'alaikum Admin ${SITE_CONFIG.brandName}, saya ${cleanName}${cleanContact ? ` (${cleanContact})` : ""} ingin berkonsultasi mengenai ${topic} untuk ${FEATURED_BOOK.title}.`
   )}`;
 
   return (

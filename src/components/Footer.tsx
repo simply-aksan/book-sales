@@ -55,7 +55,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-cream-muted">
               <li>
                 <Link href="/" className="hover:text-gold transition-colors">
-                  Beranda · Metode Ayat Juz 30
+                  Beranda · Metode Ayat
                 </Link>
               </li>
               <li>

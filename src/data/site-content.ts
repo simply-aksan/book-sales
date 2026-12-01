@@ -91,11 +91,11 @@ export const SITE_CONFIG = {
 
 export const FLAGSHIP_BOOKS: BookItem[] = [
   {
-    id: "metode-ayat-juz-30",
-    slug: "buku-tahfizh-metode-ayat-juz-30",
+    id: "metode-ayat",
+    slug: "buku-tahfizh-metode-ayat",
     title: "Buku Tahfizh Metode Ayat",
-    subtitle: "Juz 30 · Hafal Ayatnya, Faham Artinya",
-    seriesTag: "Buku Utama · Juz 30",
+    subtitle: "Hafal Ayatnya, Faham Artinya",
+    seriesTag: "Buku Utama",
     edition: "Edisi Resmi · Metode Ayat",
     isbn: "978-602-74490-0-8",
     pages: 210,
@@ -274,10 +274,10 @@ export const TRAINING_TIERS = [
     id: "book-only",
     badge: "Opsi 01 · Mandiri",
     title: "Buku Tahfizh Metode Ayat",
-    subtitle: "Beli buku fisik Juz 30 saja untuk dipelajari secara mandiri.",
+    subtitle: "Beli buku fisik saja untuk dipelajari secara mandiri.",
     price: 60000,
     perks: [
-      "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
+      "1 Eksemplar Buku Tahfizh Metode Ayat",
       "Terjemah Perkata, Tajwid Praktis, & Lembar Mutaba'ah",
       "Dzikir Pagi Petang & Dzikir Setelah Sholat Fardhu",
       "Konfirmasi pengiriman langsung ke WhatsApp Admin",
@@ -290,11 +290,11 @@ export const TRAINING_TIERS = [
     badge: "Opsi 02 · Terfavorit · Grup WA",
     title: "Buku + Training Online",
     subtitle:
-      "Buku fisik Juz 30 + pelatihan online interaktif memahami Metode Ayat.",
+      "Buku fisik + pelatihan online interaktif memahami Metode Ayat.",
     price: 120000,
     recommended: true,
     perks: [
-      "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
+      "1 Eksemplar Buku Tahfizh Metode Ayat",
       "Sesi Training Online bedah modul & teknik mengajar",
       "Akses Grup WhatsApp Peserta setelah konfirmasi pembayaran di Admin",
       "Bimbingan praktik & evaluasi bersama tim Ayat Learning Center",
@@ -307,10 +307,10 @@ export const TRAINING_TIERS = [
     badge: "Opsi 03 · Tatap Muka · Grup WA",
     title: "Buku + Training Offline",
     subtitle:
-      "Buku fisik Juz 30 + pelatihan tatap muka langsung bersama pembimbing.",
+      "Buku fisik + pelatihan tatap muka langsung bersama pembimbing.",
     price: 150000,
     perks: [
-      "1 Eksemplar Buku Tahfizh Metode Ayat — Juz 30",
+      "1 Eksemplar Buku Tahfizh Metode Ayat",
       "Sesi Training Offline praktik langsung & simulasi mengajar",
       "Akses Grup WhatsApp Peserta setelah konfirmasi pembayaran di Admin",
       "Cocok untuk guru tahfizh, pengajar TPA, dan Rumah Tahfizh",
@@ -674,7 +674,7 @@ export const AUTHOR_PROFILE = {
   bookCategories: [
     {
       category: "1. Bidang Tahfizh Al-Qur'an",
-      items: ["Buku Tahfizh Metode Ayat: Hafal Ayatnya, Faham Artinya (Juz 30)"],
+      items: ["Buku Tahfizh Metode Ayat: Hafal Ayatnya, Faham Artinya"],
     },
     {
       category: "2. Bidang Motivasi dan Spiritualitas",

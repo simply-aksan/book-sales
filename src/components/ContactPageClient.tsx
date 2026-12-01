@@ -105,7 +105,7 @@ export function ContactPageClient() {
                     Pengadaan Sekolah Islam, TPA &amp; Rumah Tahfizh
                   </div>
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                    Melayani pengadaan Metode Ayat Juz 30 serta buku kurikulum
+                    Melayani pengadaan Metode Ayat serta buku kurikulum
                     Aqidah SD &amp; Adab Akhlak SMP.
                   </p>
                 </div>

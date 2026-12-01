@@ -60,7 +60,7 @@ export function MobileStickyBar() {
           <div className="mx-auto flex max-w-lg items-center justify-between gap-2.5">
             <div className="min-w-0 flex-1">
               <div className="font-editorial text-sm font-bold leading-tight text-cream truncate">
-                Metode Ayat · Juz 30
+                Metode Ayat
               </div>
               <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-gold truncate">
                 Buku &amp; Paket Training

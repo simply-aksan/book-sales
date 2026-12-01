@@ -163,7 +163,7 @@ export function OtherBooksPageClient() {
         </h1>
 
         <p className="mt-3 sm:mt-4 max-w-[62ch] text-sm sm:text-base leading-relaxed text-ink-muted">
-          Selain buku utama <strong>Metode Ayat Juz 30</strong>, Anda dapat
+          Selain buku utama <strong>Metode Ayat</strong>, Anda dapat
           memesan seluruh judul karya beliau secara satuan—mulai dari buku
           motivasi, seri Adab &amp; Akhlak SMP/MTs, hingga seri Aqidah SD/MI
           Kelas 1–6. Klik tombol <strong>Balik</strong> pada sampul untuk
@@ -285,7 +285,7 @@ export function OtherBooksPageClient() {
           </div>
         </div>
 
-        {/* Bottom Back-to-Flagship Banner (Juz 30 Only) */}
+        {/* Bottom Back-to-Flagship Banner */}
         <div className="mt-16 rounded-3xl border border-ink/15 bg-red-deep bg-halftone-red p-7 text-cream sm:p-10 shadow-[0_24px_54px_-18px_rgba(30,20,21,0.38)]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
@@ -293,11 +293,11 @@ export function OtherBooksPageClient() {
                 Program Utama {SITE_CONFIG.brandName}
               </div>
               <h2 className="mt-2 font-editorial font-bold text-3xl text-cream sm:text-4xl">
-                Ingin buku Metode Ayat Juz 30 sekaligus ikut Training Online /
+                Ingin buku Metode Ayat sekaligus ikut Training Online /
                 Offline?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-                Lihat buku utama <strong>Metode Ayat — Juz 30</strong> dengan
+                Lihat buku utama <strong>Metode Ayat</strong> dengan
                 pilihan paket buku saja atau bundling pelatihan + Grup WhatsApp
                 peserta.
               </p>
@@ -307,7 +307,7 @@ export function OtherBooksPageClient() {
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-ink/20 bg-gold px-6 py-3.5 text-sm font-semibold text-ink shadow-md transition-all hover:bg-gold-soft"
             >
               <ArrowLeft size={16} weight="bold" />
-              <span>Kembali ke Metode Ayat Juz 30</span>
+              <span>Kembali ke Metode Ayat</span>
             </Link>
           </div>
         </div>

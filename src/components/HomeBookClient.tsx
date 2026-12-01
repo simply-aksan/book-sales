@@ -55,7 +55,7 @@ const MARQUEE_ITEMS = [
   "PENILAIAN TAFSHIL AYAT PER AYAT",
   "ADAB · TAJWID · KELANCARAN",
   "TERJEMAH PERKATA + MUTABA'AH",
-  "AYAT LEARNING CENTER · JUZ 30",
+  "AYAT LEARNING CENTER",
 ];
 
 const VIDEO_HIGHLIGHTS = [
@@ -242,7 +242,7 @@ export function HomeBookClient() {
 
               <h1 className="mt-3.5 sm:mt-4 font-editorial font-bold text-[1.95rem] leading-[1.0] tracking-[-0.025em] text-cream sm:text-5xl md:text-[2.65rem] lg:text-[4.15rem]">
                 <EditorialHoverText
-                  text="Hafal Juz 30 Lebih Kuat,"
+                  text="Hafal Jadi Lebih Kuat,"
                   accentFirstLetter
                   hoverColor="text-gold"
                 />
@@ -803,7 +803,7 @@ export function HomeBookClient() {
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-ink/20 bg-cream px-5 py-2 text-xs font-semibold text-ink transition-colors hover:border-crimson hover:bg-gold/75"
                   >
                     <BookOpen size={15} weight="bold" className="text-crimson" />
-                    <span>Lihat Etalase Buku Juz 30</span>
+                    <span>Lihat Etalase Buku</span>
                   </a>
                 </div>
               </div>
